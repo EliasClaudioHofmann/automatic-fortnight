@@ -232,6 +232,7 @@ export default function App() {
               {[
                 ['/n2-japanese-grammar-notes.html', '逐课语法笔记', '按课复习接续、语感和例句'],
                 ['/n2-grammar-map.html', '语法整书记忆地图', '按语义归类，对照相近表达'],
+                ['/n2-grammar-by-particle.html', 'N2 文法：助词索引与相似句型', '按开头查，按用法对照，汉字带假名'],
                 ['/n2-vocabulary-practice.html', '真题词汇遮盖练习', '分列遮盖，练读音、释义和例句'],
                 ['/japanese-grammar-foundations-3days.html', '三天语法基础重建', '复习助词、活用和句子结构'],
                 ['/n2-grammar-frequency.html', '真题语法候选频次', '机器抽取记录，未经逐题核验'],

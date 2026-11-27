@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>N2 完全掌握｜助词索引与相似句型</title><style>
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#202832;--muted:#65717d;--line:#e1e6eb;--blue:#315b7b;--soft:#edf3f7;--note:#f7f4ec}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
+.page{max-width:1120px;margin:auto;padding:30px 20px 60px}header,.guide,nav,.card,.end{background:var(--paper);border:1px solid var(--line);border-radius:13px}
+header{padding:32px 36px;margin-bottom:20px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:700}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.25;margin:9px 0 14px}.lead{font-size:16px;color:#46515d;max-width:850px}.meta{font-size:13px;color:var(--muted);margin-top:16px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start}nav{position:sticky;top:16px;padding:18px}nav h2{font-size:15px;margin:0 0 10px}nav ol{padding-left:20px;margin:0}nav li{margin:7px 0;font-size:13px;color:var(--muted)}nav a{color:#344c61;text-decoration:none}nav a:hover{text-decoration:underline}
+main{min-width:0}.guide{padding:20px 24px;margin-bottom:24px}.guide h2,.end h2{font-size:19px;margin:0 0 8px}.guide p,.end p{margin:7px 0;color:#46515d}.mini{background:var(--soft);padding:11px 14px;border-radius:8px;margin-top:12px;color:#40505e}
+.chapter{margin:0 0 28px;scroll-margin-top:18px}.chapter>h2{font-size:23px;margin:0 0 7px;padding-bottom:9px;border-bottom:2px solid #cbd8e2}.intro{color:var(--muted);margin:0 0 14px}
+.card{padding:19px 22px;margin:11px 0;break-inside:avoid}.card h3{font-size:18px;line-height:1.4;margin:0 0 11px;color:#1e3b52}
+.field{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;margin:7px 0}.field b,.examples>b{font-size:12px;color:var(--blue);background:var(--soft);border-radius:4px;padding:1px 7px;align-self:start;white-space:nowrap}
+.examples{margin-top:12px}.ex{border-left:2px solid #d5e0e8;padding:5px 0 5px 12px;margin:6px 0}.jp{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}.cn{font-size:13px;color:var(--muted)}
+.note{background:var(--note);border:1px solid #e9e1cf;border-radius:8px;padding:9px 12px;margin-top:13px;font-size:13px;color:#504a3d}.note b{color:#6a5b38}
+.end{padding:21px 24px;margin-top:25px}footer{font-size:12px;color:var(--muted);padding:20px 4px}
+@media(max-width:800px){.page{padding:12px}header{padding:23px 20px}.layout{grid-template-columns:1fr}nav{position:static}nav ol{columns:2}.card{padding:16px}.field{grid-template-columns:1fr;gap:3px}}
+@media print{body{background:#fff;font-size:11pt}.page{max-width:none;padding:0}.layout{display:block}nav{position:static;margin-bottom:18px}nav ol{columns:3}.chapter{break-before:page}.card{break-inside:avoid}}
+
+:root{--bg:#f2f5f6;--ink:#172b30;--blue:#265b5e;--soft:#eaf3f2;--line:#d7e4e3}
+[hidden]{display:none!important}a{color:#245c61}a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #14666f;outline-offset:2px}
+header{background:#163538;color:#f1f8f7}header .eyebrow,header .lead,header .meta{color:#c6ddda}
+.search{width:100%;min-height:44px;border:1px solid #9db6b6;padding:8px 12px;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.searchbar{margin:0 0 18px}.searchbar label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}
+.navgrp{font-size:12px;color:#4b6464;margin:.8em 0 .35em}.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips a{display:inline-block;padding:3px 7px;border-radius:5px;background:var(--soft);outline-offset:1px;font-size:13px}
+.chips small{opacity:.8}.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.card{padding:0}.card summary{padding:12px 16px;cursor:pointer;color:#183b40;font-weight:700}
+.card summary .number{font-weight:400;color:#5b6969;font-size:12px;margin-left:8px;white-space:nowrap}
+.card .copy{padding:0 16px 15px}.full{color:#50615e;font-size:13px}
+.jump{font-size:12px;margin-top:10px}.jump a{margin-right:9px}.chapter{scroll-margin-top:12px}
+@media(max-width:800px){nav{margin-bottom:4px}.field{grid-template-columns:1fr;gap:3px}.card .copy{padding-bottom:12px}}
+@media print{.chapter{break-before:auto}header{background:white;color:#000}header .eyebrow,header .lead,header .meta{color:#333}.searchbar,.jump{display:none!important}}
+
+.jp,.card summary,.copy{line-height:1.85}
+ruby{ruby-position:over;font-variant-east-asian:ruby}
+rt{font-size:.55em;color:var(--blue);line-height:1.1;font-weight:500}
+.hide-ruby rt{display:none}
+.fold-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fold-group{margin:0 0 10px}
+.fold-controls button{font:inherit;font-size:13px;min-height:36px;padding:4px 11px;border:1px solid #9db6b6;border-radius:7px;color:var(--blue);background:#fff;cursor:pointer}
+.fold-controls button:hover{background:var(--soft)}
+.fold-controls button:focus-visible{outline:2px solid #14666f;outline-offset:2px}
+@media(max-width:800px){.fold-controls button{min-height:44px}}
+@media print{.fold-controls{display:none!important}}
+</style></head><body><div class="page" id="top">
+<header><div class="eyebrow">JLPT N2 · 开头索引</div><h1>完全掌握 N2 文法<br/>助词索引与相似句型</h1>
+<div class="lead">に、 と、 を、 の、から按开头查；其余按用法或句型相似度归在一起。点标题看接续、例句和辨析。</div>
+<div class="meta">原整理 117 组全保留｜127 个索引项</div></header><div class="layout"><nav aria-label="句型分组"><h2>文法目录</h2><h3 class="navgrp">按开头查</h3><div class="chips"><a href="#ni">に <small>27</small></a><a href="#to">と <small>17</small></a><a href="#wo">を <small>6</small></a><a href="#no">の <small>3</small></a><a href="#kara">から <small>3</small></a></div><h3 class="navgrp">相似句型放一块</h3><div class="chips"><a href="#timing">时机与先后 <small>15</small></a><a href="#progress">动作进行与变化 <small>5</small></a><a href="#conditions">条件、前提与范围 <small>7</small></a><a href="#addition">列举、追加与举例 <small>5</small></a><a href="#degree-pair">程度、强调与对照 <small>12</small></a><a href="#cause">原因、结果与相称 <small>4</small></a><a href="#modal">推测、可能与做不到 <small>10</small></a><a href="#stance">建议、义务与意愿 <small>8</small></a><a href="#tone">常态、反问与感叹 <small>5</small></a></div></nav><main>
+<div class="guide">
+<p>知道句型开头，就先翻对应的助词组；想比较相近用法，就翻后面的主题组。少数句型的不同写法仍有交叉入口。</p>
+<p class="legend">保留原整理编号。不同卡片有同一句型时不强行合并，因为原来的讲解角度可能不同。</p>
+</div><div class="searchbar" hidden=""><label for="search">搜句型或原整理编号</label><input autocomplete="off" class="search" id="search" placeholder="例如：によって / としても / 72" type="search"/><div class="legend" id="results" role="status"></div></div><div class="fold-controls fold-all" hidden=""><button data-fold="open" type="button">全部展开</button><button data-fold="close" type="button">全部收起</button><button aria-pressed="true" id="ruby-toggle" type="button">隐藏假名</button></div><section class="chapter" id="ni"><h2>に <small>· 27 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="2" data-term="に際して／にあたって" id="ni-g2"><summary><span lang="ja">に<ruby lang="ja">際<rt>さい</rt></ruby>して／にあたって</span><span class="number">原 #002</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／N＋に<ruby lang="ja">際<rt>さい</rt></ruby>して・にあたって</span></div>
+<div class="field"><b>核心意思</b><span>值……之际；在开始某项重要活动时。</span></div>
+<div class="field"><b>理解逻辑</b><span>把某件事看作重要节点，说明节点前后要做什么。常见于入学、就职、出发、建设等。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">留学<rt>りゅうがく</rt></ruby>に<ruby lang="ja">際<rt>さい</rt></ruby>して、<ruby lang="ja">必要<rt>ひつよう</rt></ruby>な<ruby lang="ja">書類<rt>しょるい</rt></ruby>を<ruby lang="ja">準備<rt>じゅんび</rt></ruby>した。</div><div class="cn">赴留学之际，准备了必要文件。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说「にあたって」只用于一次性的好事，过窄。重点是重要节点，不要求一定是好事；「に<ruby lang="ja">際<rt>さい</rt></ruby>して」更书面。</div>
+</div></details><details class="card" data-num="22" data-term="にわたって／にわたる" id="ni-g22"><summary><span lang="ja">にわたって／にわたる</span><span class="number">原 #022</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋にわたって＋V；N＋にわたる＋N</span></div>
+<div class="field"><b>核心意思</b><span>历经……；范围涉及……；长达……。</span></div>
+<div class="field"><b>理解逻辑</b><span>强调覆盖的跨度或范围，可以是时间、空间或领域。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">会議<rt>かいぎ</rt></ruby>は<ruby lang="ja">三<rt>さん</rt></ruby><ruby lang="ja">時間<rt>じかん</rt></ruby>にわたって<ruby lang="ja">行<rt>おこな</rt></ruby>われた。</div><div class="cn">会议持续了三个小时。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「にわたって」后接谓语；「にわたる」修饰名词。</div>
+</div></details><details class="card" data-num="24" data-term="に関して" id="ni-g24"><summary><span lang="ja">に<ruby lang="ja">関<rt>かん</rt></ruby>して</span><span class="number">原 #024</span></summary><div class="copy"><div class="full">原条目：に<ruby lang="ja">関<rt>かん</rt></ruby>して／をめぐって</div>
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">関<rt>かん</rt></ruby>して；N＋をめぐって</span></div>
+<div class="field"><b>核心意思</b><span>关于……；围绕……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「に<ruby lang="ja">関<rt>かん</rt></ruby>して」把主题设为讨论范围；「をめぐって」常暗示围绕它出现多方意见、利益或争议。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">入学<rt>にゅうがく</rt></ruby><ruby lang="ja">手続<rt>てつづ</rt></ruby>きに<ruby lang="ja">関<rt>かん</rt></ruby>して<ruby lang="ja">質問<rt>しつもん</rt></ruby>があります。</div><div class="cn">关于入学手续有问题。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">建設<rt>けんせつ</rt></ruby>をめぐって<ruby lang="ja">議論<rt>ぎろん</rt></ruby>が<ruby lang="ja">続<rt>つづ</rt></ruby>いている。</div><div class="cn">围绕建设问题的讨论仍在继续。</div></div></div>
+<div class="note"><b>辨析／注意：</b>前者偏主题，后者更容易带出争论或多方关系。</div>
+<div class="jump"><a href="#wo-g24">去 を 组看另一写法</a></div></div></details><details class="card" data-num="25" data-term="にかけては" id="ni-g25"><summary><span lang="ja">にかけては</span><span class="number">原 #025</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋にかけては</span></div>
+<div class="field"><b>核心意思</b><span>在……方面；论……的话。</span></div>
+<div class="field"><b>理解逻辑</b><span>把某个领域作为评价范围，强调某人在该领域突出。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>は<ruby lang="ja">記憶<rt>きおく</rt></ruby><ruby lang="ja">力<rt>りょく</rt></ruby>にかけては<ruby lang="ja">誰<rt>だれ</rt></ruby>にも<ruby lang="ja">負<rt>ま</rt></ruby>けない。</div><div class="cn">论记忆力，他不输给任何人。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不一定是客观第一名，也可表达说话者的高度评价。</div>
+</div></details><details class="card" data-num="26" data-term="に対して" id="ni-g26"><summary><span lang="ja">に<ruby lang="ja">対<rt>たい</rt></ruby>して</span><span class="number">原 #026</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">対<rt>たい</rt></ruby>して</span></div>
+<div class="field"><b>核心意思</b><span>①对……；②与……相对、形成对比。</span></div>
+<div class="field"><b>理解逻辑</b><span>①把某人或某事设为态度、行为对象；②把两项并列比较，突出差异。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">質問<rt>しつもん</rt></ruby>に<ruby lang="ja">対<rt>たい</rt></ruby>して<ruby lang="ja">丁寧<rt>ていねい</rt></ruby>に<ruby lang="ja">答<rt>こた</rt></ruby>えた。</div><div class="cn">认真回答了问题。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">兄<rt>あに</rt></ruby>は<ruby lang="ja">社交<rt>しゃこう</rt></ruby><ruby lang="ja">的<rt>てき</rt></ruby>なのに<ruby lang="ja">対<rt>たい</rt></ruby>して、<ruby lang="ja">弟<rt>おとうと</rt></ruby>は<ruby lang="ja">静<rt>しず</rt></ruby>かだ。</div><div class="cn">哥哥善于交际，弟弟则安静。</div></div></div>
+<div class="note"><b>辨析／注意：</b>第一种是对象关系，第二种是对照关系。</div>
+</div></details><details class="card" data-num="27" data-term="にこたえて" id="ni-g27"><summary><span lang="ja">にこたえて</span><span class="number">原 #027</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋にこたえて</span></div>
+<div class="field"><b>核心意思</b><span>响应……；满足……；回应……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项通常是期待、要求、呼声或支持，后项是对此作出的回应。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">市民<rt>しみん</rt></ruby>の<ruby lang="ja">要望<rt>ようぼう</rt></ruby>にこたえて、<ruby lang="ja">開館<rt>かいかん</rt></ruby><ruby lang="ja">時間<rt>じかん</rt></ruby>が<ruby lang="ja">延長<rt>えんちょう</rt></ruby>された。</div><div class="cn">响应市民要求，延长了开放时间。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常与「<ruby lang="ja">期待<rt>きたい</rt></ruby>・<ruby lang="ja">要望<rt>ようぼう</rt></ruby>・<ruby lang="ja">声援<rt>せいえん</rt></ruby>・アンコール」等搭配。</div>
+</div></details><details class="card" data-num="28" data-term="に基づいて" id="ni-g28"><summary><span lang="ja">に<ruby lang="ja">基<rt>もと</rt></ruby>づいて</span><span class="number">原 #028</span></summary><div class="copy"><div class="full">原条目：をもとに／に<ruby lang="ja">基<rt>もと</rt></ruby>づいて</div>
+<div class="field"><b>接续</b><span>N＋をもとに；N＋に<ruby lang="ja">基<rt>もと</rt></ruby>づいて</span></div>
+<div class="field"><b>核心意思</b><span>以……为基础；依据……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「をもとに」偏素材、原型；「に<ruby lang="ja">基<rt>もと</rt></ruby>づいて」偏规则、事实、证据或标准。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">実際<rt>じっさい</rt></ruby>の<ruby lang="ja">事件<rt>じけん</rt></ruby>をもとに<ruby lang="ja">映画<rt>えいが</rt></ruby>が<ruby lang="ja">作<rt>つく</rt></ruby>られた。</div><div class="cn">电影以真实事件为素材。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">法律<rt>ほうりつ</rt></ruby>に<ruby lang="ja">基<rt>もと</rt></ruby>づいて<ruby lang="ja">判断<rt>はんだん</rt></ruby>する。</div><div class="cn">依据法律判断。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料把「をもとに」限制为文学创作、把「に<ruby lang="ja">基<rt>もと</rt></ruby>づいて」限制为不产生新事物，均过窄。</div>
+<div class="jump"><a href="#wo-g28">去 を 组看另一写法</a></div></div></details><details class="card" data-num="29" data-term="に沿って" id="ni-g29"><summary><span lang="ja">に<ruby lang="ja">沿<rt>そ</rt></ruby>って</span><span class="number">原 #029</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">沿<rt>そ</rt></ruby>って／に<ruby lang="ja">沿<rt>そ</rt></ruby>う＋N</span></div>
+<div class="field"><b>核心意思</b><span>沿着……；按照……、遵循……。</span></div>
+<div class="field"><b>理解逻辑</b><span>具体空间中表示沿着某条线；抽象语境中表示按方针、计划或要求推进。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">計画<rt>けいかく</rt></ruby>に<ruby lang="ja">沿<rt>そ</rt></ruby>って<ruby lang="ja">作業<rt>さぎょう</rt></ruby>を<ruby lang="ja">進<rt>すす</rt></ruby>める。</div><div class="cn">按照计划推进工作。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常搭配「方針・計画・期待・要求」。</div>
+</div></details><details class="card" data-num="32" data-term="によって" id="ni-g32"><summary><span lang="ja">によって</span><span class="number">原 #032</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋によって</span></div>
+<div class="field"><b>核心意思</b><span>因……而不同；原因；手段；依据；被动句动作主体。</span></div>
+<div class="field"><b>理解逻辑</b><span>它把前面的名词接入后项关系：变化条件、原因、实现手段、判断依据或动作来源。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">人<rt>ひと</rt></ruby>によって<ruby lang="ja">考<rt>かんが</rt></ruby>え<ruby lang="ja">方<rt>かた</rt></ruby>が<ruby lang="ja">違<rt>ちが</rt></ruby>う。</div><div class="cn">因人而异。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">大雨<rt>おおあめ</rt></ruby>によって<ruby lang="ja">電車<rt>でんしゃ</rt></ruby>が<ruby lang="ja">止<rt>と</rt></ruby>まった。</div><div class="cn">因大雨停运。</div></div><div class="ex"><div class="jp" lang="ja">この<ruby lang="ja">曲<rt>きょく</rt></ruby>は<ruby lang="ja">作曲<rt>さっきょく</rt></ruby><ruby lang="ja">家<rt>か</rt></ruby>によって<ruby lang="ja">書<rt>か</rt></ruby>かれた。</div><div class="cn">这首曲子由作曲家创作。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料将原因、手段限定为“非个人”不准确；被动句动作主体也可以是人。必须看后项关系。</div>
+</div></details><details class="card" data-num="33" data-term="に応じて" id="ni-g33"><summary><span lang="ja">に<ruby lang="ja">応<rt>おう</rt></ruby>じて</span><span class="number">原 #033</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">応<rt>おう</rt></ruby>じて／に<ruby lang="ja">応<rt>おう</rt></ruby>じた＋N</span></div>
+<div class="field"><b>核心意思</b><span>根据……作相应调整；按照……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是标准、需求、程度或条件，后项随之作对应变化。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">能力<rt>のうりょく</rt></ruby>に<ruby lang="ja">応<rt>おう</rt></ruby>じてクラスを<ruby lang="ja">分<rt>わ</rt></ruby>ける。</div><div class="cn">根据能力分班。</div></div></div>
+<div class="note"><b>辨析／注意：</b>重点是对应调整，不是单纯原因。</div>
+</div></details><details class="card" data-num="34" data-term="につれて／にしたがって" id="ni-g34"><summary><span lang="ja">につれて／にしたがって</span><span class="number">原 #034</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／N＋につれて・にしたがって</span></div>
+<div class="field"><b>核心意思</b><span>随着……，……也逐渐变化。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项变化推进时，后项也跟着发生变化。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">気温<rt>きおん</rt></ruby>が<ruby lang="ja">上<rt>あ</rt></ruby>がるにしたがって、<ruby lang="ja">雪<rt>ゆき</rt></ruby>が<ruby lang="ja">溶<rt>と</rt></ruby>ける。</div><div class="cn">随着气温升高，积雪融化。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说「にしたがって」没有同向变化要求，容易误导；表示“随着”时，后项通常也随前项变化。「にしたがって」另有“按照、遵从”。</div>
+</div></details><details class="card" data-num="35" data-term="に伴って" id="ni-g35"><summary><span lang="ja">に<ruby lang="ja">伴<rt>ともな</rt></ruby>って</span><span class="number">原 #035</span></summary><div class="copy"><div class="full">原条目：とともに／に<ruby lang="ja">伴<rt>ともな</rt></ruby>って</div>
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／N＋とともに・に<ruby lang="ja">伴<rt>ともな</rt></ruby>って</span></div>
+<div class="field"><b>核心意思</b><span>随着……；伴随……；与……同时。</span></div>
+<div class="field"><b>理解逻辑</b><span>指出一个变化发生时，另一个变化或事件同步出现。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">経済<rt>けいざい</rt></ruby>の<ruby lang="ja">発展<rt>はってん</rt></ruby>とともに、<ruby lang="ja">生活<rt>せいかつ</rt></ruby>も<ruby lang="ja">便利<rt>べんり</rt></ruby>になった。</div><div class="cn">随着经济发展，生活也变得便利。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「とともに」还可表示“与……一起”；「に<ruby lang="ja">伴<rt>ともな</rt></ruby>って」更强调伴随关系。</div>
+<div class="jump"><a href="#to-g35">去 と 组看另一写法</a></div></div></details><details class="card" data-num="36" data-term="につけて" id="ni-g36"><summary><span lang="ja">につけて</span><span class="number">原 #036</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋につけて</span></div>
+<div class="field"><b>核心意思</b><span>每当……就……；一……便引发某种感情或联想。</span></div>
+<div class="field"><b>理解逻辑</b><span>某个场景或事件一出现，就自然引出后面的感受、联想或评价。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">この<ruby lang="ja">写真<rt>しゃしん</rt></ruby>を<ruby lang="ja">見<rt>み</rt></ruby>るにつけて、<ruby lang="ja">学生<rt>がくせい</rt></ruby><ruby lang="ja">時代<rt>じだい</rt></ruby>を<ruby lang="ja">思<rt>おも</rt></ruby>い<ruby lang="ja">出<rt>だ</rt></ruby>す。</div><div class="cn">每当看到这张照片，就想起学生时代。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常接「<ruby lang="ja">思<rt>おも</rt></ruby>い<ruby lang="ja">出<rt>だ</rt></ruby>す・<ruby lang="ja">感<rt>かん</rt></ruby>じる・<ruby lang="ja">考<rt>かんが</rt></ruby>える」等心理活动。</div>
+</div></details><details class="card" data-num="40" data-term="にとって" id="ni-g40"><summary><span lang="ja">にとって</span><span class="number">原 #040</span></summary><div class="copy"><div class="full">原条目：として／にとって</div>
+<div class="field"><b>接续</b><span>N＋として；N＋にとって</span></div>
+<div class="field"><b>核心意思</b><span>「として」作为某种身份；「にとって」对……而言。</span></div>
+<div class="field"><b>理解逻辑</b><span>前者说明以什么身份参与；后者说明从谁的立场评价某事。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">研究<rt>けんきゅう</rt></ruby><ruby lang="ja">者<rt>しゃ</rt></ruby>として<ruby lang="ja">働<rt>はたら</rt></ruby>いている。</div><div class="cn">以研究人员身份工作。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">私<rt>わたし</rt></ruby>にとって<ruby lang="ja">音楽<rt>おんがく</rt></ruby>は<ruby lang="ja">大切<rt>たいせつ</rt></ruby>だ。</div><div class="cn">对我而言音乐很重要。</div></div></div>
+<div class="note"><b>辨析／注意：</b>身份角色与评价立场要分开。</div>
+<div class="jump"><a href="#to-g40">去 と 组看另一写法</a></div></div></details><details class="card" data-num="41" data-term="にしたら／にすれば／にしてみれば／にしても" id="ni-g41"><summary><span lang="ja">にしたら／にすれば／にしてみれば／にしても</span><span class="number">原 #041</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋にしたら・にすれば・にしてみれば・にしても</span></div>
+<div class="field"><b>核心意思</b><span>从……的立场来看。</span></div>
+<div class="field"><b>理解逻辑</b><span>把某个人放到观察位置，推测其感受、判断或处境。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">親<rt>おや</rt></ruby>にしてみれば、<ruby lang="ja">子<rt>こ</rt></ruby>どもの<ruby lang="ja">将来<rt>しょうらい</rt></ruby>が<ruby lang="ja">心配<rt>しんぱい</rt></ruby>だろう。</div><div class="cn">站在父母立场，大概会担心孩子的未来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常用于说话者以外的人；「にしても」还可表示让步，要看后项。</div>
+</div></details><details class="card" data-num="44" data-term="にかかわらず／にかかわりなく" id="ni-g44"><summary><span lang="ja">にかかわらず／にかかわりなく</span><span class="number">原 #044</span></summary><div class="copy"><div class="full">原条目：を<ruby lang="ja">問<rt>と</rt></ruby>わず／にかかわらず／にかかわりなく</div>
+<div class="field"><b>接续</b><span>N＋を<ruby lang="ja">問<rt>と</rt></ruby>わず；N／<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋にかかわらず</span></div>
+<div class="field"><b>核心意思</b><span>不论……；与……无关。</span></div>
+<div class="field"><b>理解逻辑</b><span>表示前项条件不构成限制。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">経験<rt>けいけん</rt></ruby>の<ruby lang="ja">有無<rt>うむ</rt></ruby>を<ruby lang="ja">問<rt>と</rt></ruby>わず<ruby lang="ja">応募<rt>おうぼ</rt></ruby>できます。</div><div class="cn">不论是否有经验都可以应聘。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">天候<rt>てんこう</rt></ruby>にかかわらず<ruby lang="ja">行<rt>おこな</rt></ruby>います。</div><div class="cn">不论天气如何都会举行。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「を<ruby lang="ja">問<rt>と</rt></ruby>わず」常接类别或条件；「にかかわらず」更容易接完整条件句或「かどうか」。</div>
+<div class="jump"><a href="#wo-g44">去 を 组看另一写法</a></div></div></details><details class="card" data-num="61" data-term="にもかかわらず" id="ni-g61"><summary><span lang="ja">にもかかわらず</span><span class="number">原 #061</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋にもかかわらず；N／Aな＋にもかかわらず</span></div>
+<div class="field"><b>核心意思</b><span>尽管……却……；虽然……仍然……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项通常会影响后项，但后项仍然出现，形成反预期关系。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">雨<rt>あめ</rt></ruby>が<ruby lang="ja">降<rt>ふ</rt></ruby>っているにもかかわらず、<ruby lang="ja">多<rt>おお</rt></ruby>くの<ruby lang="ja">人<rt>ひと</rt></ruby>が<ruby lang="ja">集<rt>あつ</rt></ruby>まった。</div><div class="cn">尽管下雨，仍有很多人聚集。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说多用于表扬不准确；可用于中性、负面或正面事实。</div>
+</div></details><details class="card" data-num="72" data-term="にしても／にしろ／にせよ" id="ni-g72"><summary><span lang="ja">にしても／にしろ／にせよ</span><span class="number">原 #072</span></summary><div class="copy"><div class="full">原条目：としても／にしても／にしろ／にせよ</div>
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋としても；N／<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋にしても・にしろ・にせよ</span></div>
+<div class="field"><b>核心意思</b><span>即使……也……；就算……也……。</span></div>
+<div class="field"><b>理解逻辑</b><span>先承认前项假设成立，再说明后项判断仍不改变。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">失敗<rt>しっぱい</rt></ruby>したとしても、<ruby lang="ja">挑戦<rt>ちょうせん</rt></ruby>した<ruby lang="ja">価値<rt>かち</rt></ruby>はある。</div><div class="cn">即使失败，挑战本身也有价值。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「にしても／にしろ／にせよ」还可表示“不论哪一种情况”，例如「<ruby lang="ja">行<rt>い</rt></ruby>くにしろ<ruby lang="ja">行<rt>い</rt></ruby>かないにしろ、<ruby lang="ja">返事<rt>へんじ</rt></ruby>をください」（不管去不去，都请回复）；也可表示让步，要看后项。</div>
+<div class="jump"><a href="#to-g72">去 と 组看另一写法</a></div></div></details><details class="card" data-num="76" data-term="につき" id="ni-g76"><summary><span lang="ja">につき</span><span class="number">原 #076</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋につき</span></div>
+<div class="field"><b>核心意思</b><span>①由于……（公告通知）；②每……（单位数量）。</span></div>
+<div class="field"><b>理解逻辑</b><span>①把原因压缩成正式告知语；②表示按某单位计算。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">工事<rt>こうじ</rt></ruby><ruby lang="ja">中<rt>ちゅう</rt></ruby>につき、<ruby lang="ja">通行<rt>つうこう</rt></ruby><ruby lang="ja">止<rt>と</rt></ruby>め。</div><div class="cn">施工中，禁止通行。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">一人<rt>ひとり</rt></ruby>につき<ruby lang="ja">一枚<rt>いちまい</rt></ruby>まで。</div><div class="cn">每人限领一张。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料只列公告原因，遗漏“每……”这一常见用法。</div>
+</div></details><details class="card" data-num="80" data-term="に違いない／に相違ない／にきまっている" id="ni-g80"><summary><span lang="ja">に<ruby lang="ja">違<rt>ちが</rt></ruby>いない／に<ruby lang="ja">相違<rt>そうい</rt></ruby>ない／にきまっている</span><span class="number">原 #080</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋に<ruby lang="ja">違<rt>ちが</rt></ruby>いない／に<ruby lang="ja">相違<rt>そうい</rt></ruby>ない／にきまっている</span></div>
+<div class="field"><b>核心意思</b><span>一定……；肯定……。</span></div>
+<div class="field"><b>理解逻辑</b><span>都表达强判断，但依据与语气不同。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">帰<rt>かえ</rt></ruby>ったに<ruby lang="ja">違<rt>ちが</rt></ruby>いない。</div><div class="cn">一定已经回去了。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">本人<rt>ほんにん</rt></ruby>のものに<ruby lang="ja">相違<rt>そうい</rt></ruby>ない。</div><div class="cn">肯定是本人的。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">成功<rt>せいこう</rt></ruby>するに<ruby lang="ja">決<rt>き</rt></ruby>まっている。</div><div class="cn">肯定会成功。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「に<ruby lang="ja">違<rt>ちが</rt></ruby>いない」常基于迹象推断；「に<ruby lang="ja">相違<rt>そうい</rt></ruby>ない」更正式；「にきまっている」更主观、口语。</div>
+</div></details><details class="card" data-num="82" data-term="にしては" id="ni-g82"><summary><span lang="ja">にしては</span><span class="number">原 #082</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋にしては</span></div>
+<div class="field"><b>核心意思</b><span>以……来说；从……标准来看，却……。</span></div>
+<div class="field"><b>理解逻辑</b><span>把前项当作评价标准，指出后项和该标准通常带来的预期不一致。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">初<rt>はじ</rt></ruby>めて<ruby lang="ja">作<rt>つく</rt></ruby>ったにしては、よくできている。</div><div class="cn">作为第一次做的作品，完成得很好。</div></div></div>
+<div class="note"><b>辨析／注意：</b>与「わりに」接近；「にしては」更明确把前项设为标准或身份。</div>
+</div></details><details class="card" data-num="84" data-term="にとって" id="ni-g84"><summary><span lang="ja">にとって</span><span class="number">原 #084</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋にとって</span></div>
+<div class="field"><b>核心意思</b><span>对……而言；从……的立场来看。</span></div>
+<div class="field"><b>理解逻辑</b><span>明确评价主体或立场，后面常接重要性、难易、价值、必要性等判断。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">学生<rt>がくせい</rt></ruby>にとって、<ruby lang="ja">時間<rt>じかん</rt></ruby>は<ruby lang="ja">大切<rt>たいせつ</rt></ruby>だ。</div><div class="cn">对学生而言，时间很重要。</div></div></div>
+<div class="note"><b>辨析／注意：</b>说明谁的评价标准，不是行为对象；行为对象常用「に<ruby lang="ja">対<rt>たい</rt></ruby>して」。</div>
+</div></details><details class="card" data-num="85" data-term="にしたら／にすれば／にしてみれば／にしても" id="ni-g85"><summary><span lang="ja">にしたら／にすれば／にしてみれば／にしても</span><span class="number">原 #085</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋にしたら・にすれば・にしてみれば・にしても</span></div>
+<div class="field"><b>核心意思</b><span>站在……立场上；对……来说。</span></div>
+<div class="field"><b>理解逻辑</b><span>把某个人放到观察位置，推测其感受、判断或处境。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">親<rt>おや</rt></ruby>にしたら、<ruby lang="ja">子<rt>こ</rt></ruby>どもが<ruby lang="ja">心配<rt>しんぱい</rt></ruby>なのは<ruby lang="ja">当然<rt>とうぜん</rt></ruby>だ。</div><div class="cn">站在父母立场，担心孩子很正常。</div></div></div>
+<div class="note"><b>辨析／注意：</b>与「にとって」相近，但更常用于推测他人心理或处境。</div>
+</div></details><details class="card" data-num="86" data-term="にすぎない／にほかならない" id="ni-g86"><summary><span lang="ja">にすぎない／にほかならない</span><span class="number">原 #086</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋にすぎない；N／<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋にほかならない</span></div>
+<div class="field"><b>核心意思</b><span>只不过是……；正是……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「にすぎない」把意义限定在较小范围；「にほかならない」强调本质或真正原因正是前项。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">これは<ruby lang="ja">一<rt>ひと</rt></ruby>つの<ruby lang="ja">例<rt>れい</rt></ruby>にすぎない。</div><div class="cn">这只不过是一个例子。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">成功<rt>せいこう</rt></ruby>の<ruby lang="ja">理由<rt>りゆう</rt></ruby>は<ruby lang="ja">努力<rt>どりょく</rt></ruby>にほかならない。</div><div class="cn">成功的原因正是努力。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料把「にほかならない」写成≈です是错误的，它强调“正是、无非就是”。</div>
+</div></details><details class="card" data-num="87" data-term="に越したことはない" id="ni-g87"><summary><span lang="ja">に<ruby lang="ja">越<rt>こ</rt></ruby>したことはない</span><span class="number">原 #087</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／N／Aい／Aな＋に<ruby lang="ja">越<rt>こ</rt></ruby>したことはない</span></div>
+<div class="field"><b>核心意思</b><span>最好……；……当然更好。</span></div>
+<div class="field"><b>理解逻辑</b><span>表达某种选择更理想、更稳妥，但不代表其他选择绝对不行。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">早<rt>はや</rt></ruby>めに<ruby lang="ja">準備<rt>じゅんび</rt></ruby>するに<ruby lang="ja">越<rt>こ</rt></ruby>したことはない。</div><div class="cn">最好提前准备。</div></div></div>
+<div class="note"><b>辨析／注意：</b>是“有条件的话这样最好”，不是强制义务。</div>
+</div></details><details class="card" data-num="105" data-term="に限り／に限って" id="ni-g105"><summary><span lang="ja">に<ruby lang="ja">限<rt>かぎ</rt></ruby>り／に<ruby lang="ja">限<rt>かぎ</rt></ruby>って</span><span class="number">原 #105</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">限<rt>かぎ</rt></ruby>り；N＋に<ruby lang="ja">限<rt>かぎ</rt></ruby>って</span></div>
+<div class="field"><b>核心意思</b><span>仅限……；偏偏……；唯独……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「に<ruby lang="ja">限<rt>かぎ</rt></ruby>り」限定适用范围；「に<ruby lang="ja">限<rt>かぎ</rt></ruby>って」把某对象特别挑出来，常表示反预期或特殊信任。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">本日<rt>ほんじつ</rt></ruby>に<ruby lang="ja">限<rt>かぎ</rt></ruby>り<ruby lang="ja">無料<rt>むりょう</rt></ruby>です。</div><div class="cn">仅限今天免费。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">急<rt>いそ</rt></ruby>ぐ<ruby lang="ja">日<rt>ひ</rt></ruby>に<ruby lang="ja">限<rt>かぎ</rt></ruby>って<ruby lang="ja">電車<rt>でんしゃ</rt></ruby>が<ruby lang="ja">遅<rt>おく</rt></ruby>れる。</div><div class="cn">偏偏赶时间时电车晚点。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「に<ruby lang="ja">限<rt>かぎ</rt></ruby>って」还可表示“唯独某人不会做那种事”的信任。</div>
+</div></details><details class="card" data-num="106" data-term="に限らず" id="ni-g106"><summary><span lang="ja">に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず</span><span class="number">原 #106</span></summary><div class="copy"><div class="full">原条目：に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず／のみならず</div>
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋のみならず</span></div>
+<div class="field"><b>核心意思</b><span>不仅限于……；不只是……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず」否定范围限制；「のみならず」在前项之外追加后项。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">若者<rt>わかもの</rt></ruby>に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず、すべての<ruby lang="ja">世代<rt>せだい</rt></ruby>に<ruby lang="ja">関係<rt>かんけい</rt></ruby>する。</div><div class="cn">不只年轻人，所有世代都有关。</div></div></div>
+<div class="note"><b>辨析／注意：</b>前者重在范围不止于此；后者重在“不仅A而且B”。</div>
+<div class="jump"><a href="#nomi-g106">去 列举、追加与举例 组看另一写法</a></div></div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="to"><h2>と <small>· 17 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="35" data-term="とともに" id="to-g35"><summary><span lang="ja">とともに</span><span class="number">原 #035</span></summary><div class="copy"><div class="full">原条目：とともに／に<ruby lang="ja">伴<rt>ともな</rt></ruby>って</div>
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／N＋とともに・に<ruby lang="ja">伴<rt>ともな</rt></ruby>って</span></div>
+<div class="field"><b>核心意思</b><span>随着……；伴随……；与……同时。</span></div>
+<div class="field"><b>理解逻辑</b><span>指出一个变化发生时，另一个变化或事件同步出现。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">経済<rt>けいざい</rt></ruby>の<ruby lang="ja">発展<rt>はってん</rt></ruby>とともに、<ruby lang="ja">生活<rt>せいかつ</rt></ruby>も<ruby lang="ja">便利<rt>べんり</rt></ruby>になった。</div><div class="cn">随着经济发展，生活也变得便利。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「とともに」还可表示“与……一起”；「に<ruby lang="ja">伴<rt>ともな</rt></ruby>って」更强调伴随关系。</div>
+<div class="jump"><a href="#ni-g35">去 に 组看另一写法</a></div></div></details><details class="card" data-num="37" data-term="といった" id="to-g37"><summary><span lang="ja">といった</span><span class="number">原 #037</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N1、N2＋といった＋类别名词</span></div>
+<div class="field"><b>核心意思</b><span>……之类的；像……这样的。</span></div>
+<div class="field"><b>理解逻辑</b><span>前面列举具体例子，后面用上位类别概括。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">ケーキやハンバーガーといった<ruby lang="ja">食<rt>た</rt></ruby>べ<ruby lang="ja">物<rt>もの</rt></ruby>。</div><div class="cn">蛋糕、汉堡之类的食物。</div></div></div>
+<div class="note"><b>辨析／注意：</b>结构方向是“具体例子→类别概括”。</div>
+</div></details><details class="card" data-num="40" data-term="として" id="to-g40"><summary><span lang="ja">として</span><span class="number">原 #040</span></summary><div class="copy"><div class="full">原条目：として／にとって</div>
+<div class="field"><b>接续</b><span>N＋として；N＋にとって</span></div>
+<div class="field"><b>核心意思</b><span>「として」作为某种身份；「にとって」对……而言。</span></div>
+<div class="field"><b>理解逻辑</b><span>前者说明以什么身份参与；后者说明从谁的立场评价某事。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">研究<rt>けんきゅう</rt></ruby><ruby lang="ja">者<rt>しゃ</rt></ruby>として<ruby lang="ja">働<rt>はたら</rt></ruby>いている。</div><div class="cn">以研究人员身份工作。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">私<rt>わたし</rt></ruby>にとって<ruby lang="ja">音楽<rt>おんがく</rt></ruby>は<ruby lang="ja">大切<rt>たいせつ</rt></ruby>だ。</div><div class="cn">对我而言音乐很重要。</div></div></div>
+<div class="note"><b>辨析／注意：</b>身份角色与评价立场要分开。</div>
+<div class="jump"><a href="#ni-g40">去 に 组看另一写法</a></div></div></details><details class="card" data-num="43" data-term="というか～というか" id="to-g43"><summary><span lang="ja">というか～というか</span><span class="number">原 #043</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋というか、<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋というか</span></div>
+<div class="field"><b>核心意思</b><span>说是……呢，还是……呢。</span></div>
+<div class="field"><b>理解逻辑</b><span>说话者觉得一个词不足以准确描述，于是并列近似说法修正表达。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">親切<rt>しんせつ</rt></ruby>というか、おせっかいというか、<ruby lang="ja">少<rt>すこ</rt></ruby>し<ruby lang="ja">困<rt>こま</rt></ruby>る。</div><div class="cn">说是热心呢，还是爱管闲事呢，确实有点困扰。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不是单纯列举，而是在寻找更贴切的描述。</div>
+</div></details><details class="card" data-num="50" data-term="として～ない" id="to-g50"><summary><span lang="ja">として～ない</span><span class="number">原 #050</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>最小数量名词＋として＋<ruby lang="ja">否定<rt>ひてい</rt></ruby></span></div>
+<div class="field"><b>核心意思</b><span>一个也不……；连一个……都不……。</span></div>
+<div class="field"><b>理解逻辑</b><span>拿出最小单位，再用否定表示连最低限度都没有。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">その<ruby lang="ja">説明<rt>せつめい</rt></ruby>に<ruby lang="ja">納得<rt>なっとく</rt></ruby>した<ruby lang="ja">人<rt>ひと</rt></ruby>は<ruby lang="ja">一人<rt>ひとり</rt></ruby>としていない。</div><div class="cn">没有一个人接受那种解释。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常见「<ruby lang="ja">一人<rt>ひとり</rt></ruby>として～ない」「<ruby lang="ja">一<rt>ひと</rt></ruby>つとして～ない」。</div>
+</div></details><details class="card" data-num="55" data-term="というものではない" id="to-g55"><summary><span lang="ja">というものではない</span><span class="number">原 #055</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋というものではない</span></div>
+<div class="field"><b>核心意思</b><span>并不是……就……；不能简单认为……。</span></div>
+<div class="field"><b>理解逻辑</b><span>否定“只要满足某条件，结果就必然成立”的简单判断。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">資格<rt>しかく</rt></ruby>を<ruby lang="ja">取<rt>と</rt></ruby>れば<ruby lang="ja">仕事<rt>しごと</rt></ruby>ができるというものではない。</div><div class="cn">并不是取得资格就能胜任工作。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常用于纠正过度简单化、绝对化的判断。</div>
+</div></details><details class="card" data-num="57" data-term="とは" id="to-g57"><summary><span lang="ja">とは</span><span class="number">原 #057</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋とは；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋とは</span></div>
+<div class="field"><b>核心意思</b><span>①所谓……是……；②竟然……（惊讶）。</span></div>
+<div class="field"><b>理解逻辑</b><span>①提出概念并给定义；②把某事实作为出乎意料的信息。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">音響<rt>おんきょう</rt></ruby><ruby lang="ja">設計<rt>せっけい</rt></ruby>とは、<ruby lang="ja">音<rt>おと</rt></ruby>の<ruby lang="ja">伝<rt>つた</rt></ruby>わり<ruby lang="ja">方<rt>かた</rt></ruby>や<ruby lang="ja">聞<rt>き</rt></ruby>こえ<ruby lang="ja">方<rt>かた</rt></ruby>を<ruby lang="ja">設計<rt>せっけい</rt></ruby>することだ。</div><div class="cn">所谓音响设计，就是设计声音的传播方式和听感。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>が<ruby lang="ja">辞<rt>や</rt></ruby>めるとは<ruby lang="ja">思<rt>おも</rt></ruby>わなかった。</div><div class="cn">没想到他竟然辞职。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料只列定义用法；惊讶用法也常见。</div>
+</div></details><details class="card" data-num="58" data-term="といえば／というと／といったら" id="to-g58"><summary><span lang="ja">といえば／というと／といったら</span><span class="number">原 #058</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋といえば／というと／といったら</span></div>
+<div class="field"><b>核心意思</b><span>说到……；提起……；要说……。</span></div>
+<div class="field"><b>理解逻辑</b><span>提出话题，再引出相关典型事物、印象或评价。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">京都<rt>きょうと</rt></ruby>といえば、<ruby lang="ja">古<rt>ふる</rt></ruby>い<ruby lang="ja">寺<rt>てら</rt></ruby>を<ruby lang="ja">思<rt>おも</rt></ruby>い<ruby lang="ja">浮<rt>う</rt></ruby>かべる。</div><div class="cn">说到京都就想到古老的寺庙。</div></div><div class="ex"><div class="jp" lang="ja">あの<ruby lang="ja">景色<rt>けしき</rt></ruby>といったら、<ruby lang="ja">本当<rt>ほんとう</rt></ruby>にすばらしかった。</div><div class="cn">说起那片景色，真是美极了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「といえば／というと」常用于话题联想；「といったら」常带较强感叹或评价。</div>
+</div></details><details class="card" data-num="59" data-term="といえば：让步式评价" id="to-g59"><summary><span lang="ja">といえば：让步式评价</span><span class="number">原 #059</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>AといえばAが／AといえばA</span></div>
+<div class="field"><b>核心意思</b><span>要说……倒也……，不过……。</span></div>
+<div class="field"><b>理解逻辑</b><span>先承认某评价有一定道理，再补充限制或不足。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">この<ruby lang="ja">店<rt>みせ</rt></ruby>は<ruby lang="ja">高<rt>たか</rt></ruby>いといえば<ruby lang="ja">高<rt>たか</rt></ruby>いが、<ruby lang="ja">味<rt>あじ</rt></ruby>は<ruby lang="ja">確<rt>たし</rt></ruby>かだ。</div><div class="cn">这家店要说贵也确实贵，不过味道有保证。</div></div></div>
+<div class="note"><b>辨析／注意：</b>这是「といえば」的另一结构，不要与话题联想混淆。</div>
+</div></details><details class="card" data-num="60" data-term="となると" id="to-g60"><summary><span lang="ja">となると</span><span class="number">原 #060</span></summary><div class="copy"><div class="full">原条目：となると／のこととなると</div>
+<div class="field"><b>接续</b><span>N＋となると；N＋のこととなると</span></div>
+<div class="field"><b>核心意思</b><span>一提到……；如果涉及……；说到……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>某个主题一旦成为现实议题或具体对象，判断、态度或问题随之变化。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">進学<rt>しんがく</rt></ruby>のこととなると、<ruby lang="ja">彼<rt>かれ</rt></ruby>は<ruby lang="ja">急<rt>きゅう</rt></ruby>に<ruby lang="ja">真剣<rt>しんけん</rt></ruby>になる。</div><div class="cn">一谈到升学，他就突然认真起来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常强调“话题具体化后，情况就不同了”。</div>
+<div class="jump"><a href="#no-g60">去 の 组看另一写法</a></div></div></details><details class="card" data-num="62" data-term="とはいうものの" id="to-g62"><summary><span lang="ja">とはいうものの</span><span class="number">原 #062</span></summary><div class="copy"><div class="full">原条目：ものの／とはいうものの</div>
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ものの；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋とはいうものの</span></div>
+<div class="field"><b>核心意思</b><span>虽然……但是……；虽说……可是……。</span></div>
+<div class="field"><b>理解逻辑</b><span>承认前项事实成立，同时指出后项仍有问题、限制或与预期不同。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">日本<rt>にほん</rt></ruby><ruby lang="ja">語<rt>ご</rt></ruby>を<ruby lang="ja">勉強<rt>べんきょう</rt></ruby>しているものの、<ruby lang="ja">会話<rt>かいわ</rt></ruby>はまだ<ruby lang="ja">苦手<rt>にがて</rt></ruby>だ。</div><div class="cn">虽然在学日语，但会话仍不擅长。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「ものの」较书面；「とはいうものの」有“话虽如此”的回转感。</div>
+<div class="jump"><a href="#mono-g62">去 程度、强调与对照 组看另一写法</a></div></div></details><details class="card" data-num="64" data-term="といっても" id="to-g64"><summary><span lang="ja">といっても</span><span class="number">原 #064</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋といっても；N＋といっても</span></div>
+<div class="field"><b>核心意思</b><span>虽说……，但实际……；话虽如此……。</span></div>
+<div class="field"><b>理解逻辑</b><span>先承认一个名称或说法，再修正听者可能产生的过高或错误想象。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">留学<rt>りゅうがく</rt></ruby>するといっても、<ruby lang="ja">半年<rt>はんとし</rt></ruby>だけです。</div><div class="cn">虽说是留学，也只有半年。</div></div></div>
+<div class="note"><b>辨析／注意：</b>重点是前项说法需要限定。</div>
+</div></details><details class="card" data-num="66" data-term="としたら／とすれば／とすると" id="to-g66"><summary><span lang="ja">としたら／とすれば／とすると</span><span class="number">原 #066</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋としたら／とすれば／とすると</span></div>
+<div class="field"><b>核心意思</b><span>如果……的话；假设……。</span></div>
+<div class="field"><b>理解逻辑</b><span>先把前项当作假设，再讨论假设成立时的结果。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">日本<rt>にほん</rt></ruby>に<ruby lang="ja">住<rt>す</rt></ruby>むとしたら、どの<ruby lang="ja">町<rt>まち</rt></ruby>がいいですか。</div><div class="cn">如果要住在日本，你觉得哪个城市好？</div></div><div class="ex"><div class="jp" lang="ja">この<ruby lang="ja">数字<rt>すうじ</rt></ruby>が<ruby lang="ja">正<rt>ただ</rt></ruby>しいとすると、<ruby lang="ja">計算<rt>けいさん</rt></ruby>が<ruby lang="ja">合<rt>あ</rt></ruby>わない。</div><div class="cn">如果数字正确，计算就对不上。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「としたら」较开放、口语；「とすれば」常用于推论；「とすると」常接逻辑结果。</div>
+</div></details><details class="card" data-num="67" data-term="となったら／となれば／となると" id="to-g67"><summary><span lang="ja">となったら／となれば／となると</span><span class="number">原 #067</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋となったら・となれば・となると</span></div>
+<div class="field"><b>核心意思</b><span>如果真的到了……情况；一旦涉及……。</span></div>
+<div class="field"><b>理解逻辑</b><span>比单纯假设更容易把某种情况当作现实议题，讨论后果、应对或态度。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">海外<rt>かいがい</rt></ruby>で<ruby lang="ja">働<rt>はたら</rt></ruby>くとなったら、<ruby lang="ja">語学<rt>ごがく</rt></ruby><ruby lang="ja">力<rt>りょく</rt></ruby>が<ruby lang="ja">必要<rt>ひつよう</rt></ruby>だ。</div><div class="cn">如果真的要去海外工作，就需要语言能力。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「となると」常引出推论或态度变化，通常不直接接命令、请求等意志表达；不要绝对化。</div>
+</div></details><details class="card" data-num="72" data-term="としても" id="to-g72"><summary><span lang="ja">としても</span><span class="number">原 #072</span></summary><div class="copy"><div class="full">原条目：としても／にしても／にしろ／にせよ</div>
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋としても；N／<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋にしても・にしろ・にせよ</span></div>
+<div class="field"><b>核心意思</b><span>即使……也……；就算……也……。</span></div>
+<div class="field"><b>理解逻辑</b><span>先承认前项假设成立，再说明后项判断仍不改变。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">失敗<rt>しっぱい</rt></ruby>したとしても、<ruby lang="ja">挑戦<rt>ちょうせん</rt></ruby>した<ruby lang="ja">価値<rt>かち</rt></ruby>はある。</div><div class="cn">即使失败，挑战本身也有价值。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「にしても／にしろ／にせよ」还可表示“不论哪一种情况”，例如「<ruby lang="ja">行<rt>い</rt></ruby>くにしろ<ruby lang="ja">行<rt>い</rt></ruby>かないにしろ、<ruby lang="ja">返事<rt>へんじ</rt></ruby>をください」（不管去不去，都请回复）；也可表示让步，要看后项。</div>
+<div class="jump"><a href="#ni-g72">去 に 组看另一写法</a></div></div></details><details class="card" data-num="78" data-term="とみえる" id="to-g78"><summary><span lang="ja">とみえる</span><span class="number">原 #078</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋とみえる；N／Aな＋とみえる</span></div>
+<div class="field"><b>核心意思</b><span>看来……；似乎……。</span></div>
+<div class="field"><b>理解逻辑</b><span>根据眼前可观察到的迹象推测某个情况。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">電気<rt>でんき</rt></ruby>がついている。まだ<ruby lang="ja">起<rt>お</rt></ruby>きているとみえる。</div><div class="cn">灯还亮着，看来还没睡。</div></div></div>
+<div class="note"><b>辨析／注意：</b>基于迹象推测，不是直接确认。</div>
+</div></details><details class="card" data-num="114" data-term="というものだ／というものではない" id="to-g114"><summary><span lang="ja">というものだ／というものではない</span><span class="number">原 #114</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋というものだ／というものではない</span></div>
+<div class="field"><b>核心意思</b><span>这才叫……；并不是……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前者对某行为或状态作概括性评价；后者否定简单化判断。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">助<rt>たす</rt></ruby>け<ruby lang="ja">合<rt>あ</rt></ruby>うのが<ruby lang="ja">本当<rt>ほんとう</rt></ruby>の<ruby lang="ja">親切<rt>しんせつ</rt></ruby>というものだ。</div><div class="cn">互相帮助才是真正的善良。</div></div></div>
+<div class="note"><b>辨析／注意：</b>前者肯定评价，后者否定“满足某条件就必然成立”。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="wo"><h2>を <small>· 6 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="20" data-term="をはじめ（として）" id="wo-g20"><summary><span lang="ja">をはじめ（として）</span><span class="number">原 #020</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋をはじめ（として）</span></div>
+<div class="field"><b>核心意思</b><span>以……为首；以……为代表。</span></div>
+<div class="field"><b>理解逻辑</b><span>先提出一个有代表性的成员，再暗示还有同类成员。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">京都<rt>きょうと</rt></ruby>をはじめ、<ruby lang="ja">多<rt>おお</rt></ruby>くの<ruby lang="ja">都市<rt>とし</rt></ruby>に<ruby lang="ja">観光<rt>かんこう</rt></ruby><ruby lang="ja">客<rt>きゃく</rt></ruby>が<ruby lang="ja">訪<rt>おとず</rt></ruby>れている。</div><div class="cn">以京都为首，许多城市都有游客到访。</div></div></div>
+<div class="note"><b>辨析／注意：</b>后面通常接同一类别的其他成员。</div>
+</div></details><details class="card" data-num="23" data-term="を通じて／を通して" id="wo-g23"><summary><span lang="ja">を<ruby lang="ja">通<rt>つう</rt></ruby>じて／を<ruby lang="ja">通<rt>とお</rt></ruby>して</span><span class="number">原 #023</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋を<ruby lang="ja">通<rt>つう</rt></ruby>じて／を<ruby lang="ja">通<rt>とお</rt></ruby>して</span></div>
+<div class="field"><b>核心意思</b><span>通过……；整个……期间。</span></div>
+<div class="field"><b>理解逻辑</b><span>①某个人、组织或媒介作为中介；②某段期间从头到尾都成立。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">友人<rt>ゆうじん</rt></ruby>を<ruby lang="ja">通<rt>つう</rt></ruby>じて<ruby lang="ja">紹介<rt>しょうかい</rt></ruby>してもらった。</div><div class="cn">通过朋友介绍认识了对方。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">一年<rt>いちねん</rt></ruby>を<ruby lang="ja">通<rt>つう</rt></ruby>じて<ruby lang="ja">温暖<rt>おんだん</rt></ruby>だ。</div><div class="cn">全年都很温暖。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说不能用于直接方法手段过于绝对；它更常强调中介、渠道或贯穿期间，直接工具常用「で」。</div>
+</div></details><details class="card" data-num="24" data-term="をめぐって" id="wo-g24"><summary><span lang="ja">をめぐって</span><span class="number">原 #024</span></summary><div class="copy"><div class="full">原条目：に<ruby lang="ja">関<rt>かん</rt></ruby>して／をめぐって</div>
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">関<rt>かん</rt></ruby>して；N＋をめぐって</span></div>
+<div class="field"><b>核心意思</b><span>关于……；围绕……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「に<ruby lang="ja">関<rt>かん</rt></ruby>して」把主题设为讨论范围；「をめぐって」常暗示围绕它出现多方意见、利益或争议。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">入学<rt>にゅうがく</rt></ruby><ruby lang="ja">手続<rt>てつづ</rt></ruby>きに<ruby lang="ja">関<rt>かん</rt></ruby>して<ruby lang="ja">質問<rt>しつもん</rt></ruby>があります。</div><div class="cn">关于入学手续有问题。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">建設<rt>けんせつ</rt></ruby>をめぐって<ruby lang="ja">議論<rt>ぎろん</rt></ruby>が<ruby lang="ja">続<rt>つづ</rt></ruby>いている。</div><div class="cn">围绕建设问题的讨论仍在继续。</div></div></div>
+<div class="note"><b>辨析／注意：</b>前者偏主题，后者更容易带出争论或多方关系。</div>
+<div class="jump"><a href="#ni-g24">去 に 组看另一写法</a></div></div></details><details class="card" data-num="28" data-term="をもとに" id="wo-g28"><summary><span lang="ja">をもとに</span><span class="number">原 #028</span></summary><div class="copy"><div class="full">原条目：をもとに／に<ruby lang="ja">基<rt>もと</rt></ruby>づいて</div>
+<div class="field"><b>接续</b><span>N＋をもとに；N＋に<ruby lang="ja">基<rt>もと</rt></ruby>づいて</span></div>
+<div class="field"><b>核心意思</b><span>以……为基础；依据……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「をもとに」偏素材、原型；「に<ruby lang="ja">基<rt>もと</rt></ruby>づいて」偏规则、事实、证据或标准。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">実際<rt>じっさい</rt></ruby>の<ruby lang="ja">事件<rt>じけん</rt></ruby>をもとに<ruby lang="ja">映画<rt>えいが</rt></ruby>が<ruby lang="ja">作<rt>つく</rt></ruby>られた。</div><div class="cn">电影以真实事件为素材。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">法律<rt>ほうりつ</rt></ruby>に<ruby lang="ja">基<rt>もと</rt></ruby>づいて<ruby lang="ja">判断<rt>はんだん</rt></ruby>する。</div><div class="cn">依据法律判断。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料把「をもとに」限制为文学创作、把「に<ruby lang="ja">基<rt>もと</rt></ruby>づいて」限制为不产生新事物，均过窄。</div>
+<div class="jump"><a href="#ni-g28">去 に 组看另一写法</a></div></div></details><details class="card" data-num="44" data-term="を問わず" id="wo-g44"><summary><span lang="ja">を<ruby lang="ja">問<rt>と</rt></ruby>わず</span><span class="number">原 #044</span></summary><div class="copy"><div class="full">原条目：を<ruby lang="ja">問<rt>と</rt></ruby>わず／にかかわらず／にかかわりなく</div>
+<div class="field"><b>接续</b><span>N＋を<ruby lang="ja">問<rt>と</rt></ruby>わず；N／<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋にかかわらず</span></div>
+<div class="field"><b>核心意思</b><span>不论……；与……无关。</span></div>
+<div class="field"><b>理解逻辑</b><span>表示前项条件不构成限制。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">経験<rt>けいけん</rt></ruby>の<ruby lang="ja">有無<rt>うむ</rt></ruby>を<ruby lang="ja">問<rt>と</rt></ruby>わず<ruby lang="ja">応募<rt>おうぼ</rt></ruby>できます。</div><div class="cn">不论是否有经验都可以应聘。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">天候<rt>てんこう</rt></ruby>にかかわらず<ruby lang="ja">行<rt>おこな</rt></ruby>います。</div><div class="cn">不论天气如何都会举行。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「を<ruby lang="ja">問<rt>と</rt></ruby>わず」常接类别或条件；「にかかわらず」更容易接完整条件句或「かどうか」。</div>
+<div class="jump"><a href="#ni-g44">去 に 组看另一写法</a></div></div></details><details class="card" data-num="71" data-term="を抜きにしては" id="wo-g71"><summary><span lang="ja">を<ruby lang="ja">抜<rt>ぬ</rt></ruby>きにしては</span><span class="number">原 #071</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋を<ruby lang="ja">抜<rt>ぬ</rt></ruby>きにしては</span></div>
+<div class="field"><b>核心意思</b><span>如果不考虑／不包括……，就……不了。</span></div>
+<div class="field"><b>理解逻辑</b><span>把前项从整体中拿掉，说明后项无法成立。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">努力<rt>どりょく</rt></ruby>を<ruby lang="ja">抜<rt>ぬ</rt></ruby>きにしては、<ruby lang="ja">成功<rt>せいこう</rt></ruby>はあり<ruby lang="ja">得<rt>え</rt></ruby>ない。</div><div class="cn">不付出努力，就不可能成功。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常用于强调某因素不可缺少。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="no"><h2>の <small>· 3 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="30" data-term="のもとで／のもとに" id="no-g30"><summary><span lang="ja">のもとで／のもとに</span><span class="number">原 #030</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋のもとで／のもとに</span></div>
+<div class="field"><b>核心意思</b><span>在……之下；在……指导、管理或条件之下。</span></div>
+<div class="field"><b>理解逻辑</b><span>把某人、制度、环境或条件设为行为发生的背景。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">先生<rt>せんせい</rt></ruby>の<ruby lang="ja">指導<rt>しどう</rt></ruby>のもとで<ruby lang="ja">研究<rt>けんきゅう</rt></ruby>を<ruby lang="ja">進<rt>すす</rt></ruby>めた。</div><div class="cn">在老师指导下推进研究。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说必须是“好的影响”不准确，也可用于严格、困难或限制性条件。</div>
+</div></details><details class="card" data-num="60" data-term="のこととなると" id="no-g60"><summary><span lang="ja">のこととなると</span><span class="number">原 #060</span></summary><div class="copy"><div class="full">原条目：となると／のこととなると</div>
+<div class="field"><b>接续</b><span>N＋となると；N＋のこととなると</span></div>
+<div class="field"><b>核心意思</b><span>一提到……；如果涉及……；说到……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>某个主题一旦成为现实议题或具体对象，判断、态度或问题随之变化。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">進学<rt>しんがく</rt></ruby>のこととなると、<ruby lang="ja">彼<rt>かれ</rt></ruby>は<ruby lang="ja">急<rt>きゅう</rt></ruby>に<ruby lang="ja">真剣<rt>しんけん</rt></ruby>になる。</div><div class="cn">一谈到升学，他就突然认真起来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常强调“话题具体化后，情况就不同了”。</div>
+<div class="jump"><a href="#to-g60">去 と 组看另一写法</a></div></div></details><details class="card" data-num="109" data-term="のことだから" id="no-g109"><summary><span lang="ja">のことだから</span><span class="number">原 #109</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">人<rt>ひと</rt></ruby>／组织等＋のことだから</span></div>
+<div class="field"><b>核心意思</b><span>因为是……，所以……；以……的性格来看……。</span></div>
+<div class="field"><b>理解逻辑</b><span>根据对某人的性格、习惯或一贯行为的了解，推测其行动或结果。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>のことだから、きっと<ruby lang="ja">時間<rt>じかん</rt></ruby>どおりに<ruby lang="ja">来<rt>く</rt></ruby>る。</div><div class="cn">以他的性格，一定会准时来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常用于熟悉的人或具有稳定特征的对象。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="kara"><h2>から <small>· 3 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="21" data-term="からして" id="kara-g21"><summary><span lang="ja">からして</span><span class="number">原 #021</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋からして</span></div>
+<div class="field"><b>核心意思</b><span>单从……就……；从……这一点来看就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>选一个有代表性的细节作为判断依据，说明仅凭这一点就能看出整体特征。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>は<ruby lang="ja">服装<rt>ふくそう</rt></ruby>からして<ruby lang="ja">個性<rt>こせい</rt></ruby><ruby lang="ja">的<rt>てき</rt></ruby>だ。</div><div class="cn">单从穿着就能看出他很有个性。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不只表示细枝末节；核心是把某个部分当作判断依据，也可表示“连……都”。</div>
+</div></details><details class="card" data-num="65" data-term="からといって" id="kara-g65"><summary><span lang="ja">からといって</span><span class="number">原 #065</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋からといって</span></div>
+<div class="field"><b>核心意思</b><span>不能因为……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>否定从前项理由直接推出后项结论的合理性。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">安<rt>やす</rt></ruby>いからといって、<ruby lang="ja">必要<rt>ひつよう</rt></ruby>のないものまで<ruby lang="ja">買<rt>か</rt></ruby>うべきではない。</div><div class="cn">不能因为便宜就连不需要的东西也买。</div></div></div>
+<div class="note"><b>辨析／注意：</b>后项常接否定、禁止、判断或义务表达。</div>
+</div></details><details class="card" data-num="103" data-term="からには" id="kara-g103"><summary><span lang="ja">からには</span><span class="number">原 #103</span></summary><div class="copy"><div class="full">原条目：からには／<ruby lang="ja">以上<rt>いじょう</rt></ruby>は／<ruby lang="ja">上<rt>うえ</rt></ruby>は</div>
+<div class="field"><b>接续</b><span>V<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋からには／<ruby lang="ja">以上<rt>いじょう</rt></ruby>は／<ruby lang="ja">上<rt>うえ</rt></ruby>は</span></div>
+<div class="field"><b>核心意思</b><span>既然……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项一旦成立，后项就提出相应责任、决心、判断或要求。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">約束<rt>やくそく</rt></ruby>したからには、<ruby lang="ja">最後<rt>さいご</rt></ruby>まで<ruby lang="ja">守<rt>まも</rt></ruby>る。</div><div class="cn">既然约好了，就要遵守到底。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「からには」常见于决心或责任；「<ruby lang="ja">以上<rt>いじょう</rt></ruby>は／<ruby lang="ja">上<rt>うえ</rt></ruby>は」更正式。</div>
+<div class="jump"><a href="#ue-g103">去 条件、前提与范围 组看另一写法</a></div></div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="timing"><h2>时机与先后 <small>· 15 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="1" data-term="際に" id="time-g1"><summary><span lang="ja"><ruby lang="ja">際<rt>さい</rt></ruby>に</span><span class="number">原 #001</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／Vた<ruby lang="ja">形<rt>けい</rt></ruby>＋<ruby lang="ja">際<rt>さい</rt></ruby>に；N＋の＋<ruby lang="ja">際<rt>さい</rt></ruby>に</span></div>
+<div class="field"><b>核心意思</b><span>在……之际、……的时候。偏正式，用来说明某个事件发生的场合。</span></div>
+<div class="field"><b>理解逻辑</b><span>把后项动作放进一个明确的场合。<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>常指动作发生时或之前，た<ruby lang="ja">形<rt>けい</rt></ruby>常指动作完成后的场合。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">日本<rt>にほん</rt></ruby>へ<ruby lang="ja">行<rt>い</rt></ruby>った<ruby lang="ja">際<rt>さい</rt></ruby>に、<ruby lang="ja">京都<rt>きょうと</rt></ruby>にも<ruby lang="ja">立<rt>た</rt></ruby>ち<ruby lang="ja">寄<rt>よ</rt></ruby>りました。</div><div class="cn">去日本时，也顺道去了京都。</div></div></div>
+<div class="note"><b>辨析／注意：</b>比「とき」正式，不是所有日常场景都必须用它。</div>
+</div></details><details class="card" data-num="3" data-term="たとたん（に）" id="ta-g3"><summary><span lang="ja">たとたん（に）</span><span class="number">原 #003</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vた<ruby lang="ja">形<rt>けい</rt></ruby>＋とたん（に）</span></div>
+<div class="field"><b>核心意思</b><span>刚一……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项刚完成，后项立刻发生；常带意外感，尤其常接突发变化。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">ドアを<ruby lang="ja">開<rt>あ</rt></ruby>けたとたん、<ruby lang="ja">猫<rt>ねこ</rt></ruby>が<ruby lang="ja">飛<rt>と</rt></ruby>び<ruby lang="ja">出<rt>だ</rt></ruby>してきた。</div><div class="cn">刚一开门，猫就冲了出来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>意外感是常见倾向，不是硬性条件；后项通常不是主体有计划安排的动作。</div>
+</div></details><details class="card" data-num="4" data-term="かと思うと／かと思ったら" id="ka-g4"><summary><span lang="ja">かと<ruby lang="ja">思<rt>おも</rt></ruby>うと／かと<ruby lang="ja">思<rt>おも</rt></ruby>ったら</span><span class="number">原 #004</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vた<ruby lang="ja">形<rt>けい</rt></ruby>＋かと<ruby lang="ja">思<rt>おも</rt></ruby>うと／かと<ruby lang="ja">思<rt>おも</rt></ruby>ったら</span></div>
+<div class="field"><b>核心意思</b><span>刚觉得……，马上又……。</span></div>
+<div class="field"><b>理解逻辑</b><span>说话者观察到前项刚发生，后项紧接着出现；常用于第三者或自然现象的快速变化。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">空<rt>そら</rt></ruby>が<ruby lang="ja">暗<rt>くら</rt></ruby>くなったかと<ruby lang="ja">思<rt>おも</rt></ruby>うと、<ruby lang="ja">急<rt>きゅう</rt></ruby>に<ruby lang="ja">雨<rt>あめ</rt></ruby>が<ruby lang="ja">降<rt>ふ</rt></ruby>り<ruby lang="ja">出<rt>だ</rt></ruby>した。</div><div class="cn">天刚暗下来，突然就下起雨了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>与「たとたん」相近；「かと<ruby lang="ja">思<rt>おも</rt></ruby>うと」更有观察连续变化的语气。</div>
+</div></details><details class="card" data-num="5" data-term="か～ないかのうちに" id="ka-g5"><summary><span lang="ja">か～ないかのうちに</span><span class="number">原 #005</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋か＋Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋かのうちに</span></div>
+<div class="field"><b>核心意思</b><span>刚要……还没完全……就……；几乎同时。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是否已经完成都难以分清，后项就发生了，强调间隔极短。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">家<rt>いえ</rt></ruby>に<ruby lang="ja">帰<rt>かえ</rt></ruby>るか<ruby lang="ja">帰<rt>かえ</rt></ruby>らないかのうちに、<ruby lang="ja">電話<rt>でんわ</rt></ruby>が<ruby lang="ja">鳴<rt>な</rt></ruby>った。</div><div class="cn">刚到家，电话就响了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>通常用同一个动词的肯定与否定形式构成。</div>
+</div></details><details class="card" data-num="6" data-term="最中だ" id="time-g6"><summary><span lang="ja"><ruby lang="ja">最中<rt>さいちゅう</rt></ruby>だ</span><span class="number">原 #006</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vている＋<ruby lang="ja">最中<rt>さいちゅう</rt></ruby>だ；N＋の＋<ruby lang="ja">最中<rt>さいちゅう</rt></ruby>だ</span></div>
+<div class="field"><b>核心意思</b><span>正在……当中。</span></div>
+<div class="field"><b>理解逻辑</b><span>把事情定位在进行过程的正中央。后面常接打断或突发事件，但被打扰不是语法本身的必要条件。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">会議<rt>かいぎ</rt></ruby>の<ruby lang="ja">最中<rt>さいちゅう</rt></ruby>に、<ruby lang="ja">火災<rt>かさい</rt></ruby><ruby lang="ja">報知<rt>ほうち</rt></ruby><ruby lang="ja">器<rt>き</rt></ruby>が<ruby lang="ja">鳴<rt>な</rt></ruby>った。</div><div class="cn">会议进行到一半时，火灾警报响了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「<ruby lang="ja">最中<rt>さいちゅう</rt></ruby>」强调正在进行；「うちに」强调某段状态持续的窗口。</div>
+</div></details><details class="card" data-num="7" data-term="うちに" id="time-g7"><summary><span lang="ja">うちに</span><span class="number">原 #007</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vている／Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋うちに；Aい／Aな＋うちに；N＋の＋うちに</span></div>
+<div class="field"><b>核心意思</b><span>趁着……；在……期间；不知不觉间……。</span></div>
+<div class="field"><b>理解逻辑</b><span>①状态还持续时趁机做事；②在一段时间里，某种变化逐渐出现。核心是状态或时间窗口还在不在。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">若<rt>わか</rt></ruby>いうちに、いろいろな<ruby lang="ja">経験<rt>けいけん</rt></ruby>をしたほうがいい。</div><div class="cn">趁年轻，最好多积累经验。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">使<rt>つか</rt></ruby>っているうちに<ruby lang="ja">慣<rt>な</rt></ruby>れてきた。</div><div class="cn">用着用着就习惯了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料把变化限定为不可控不准确；主动行为也可以发生在「うちに」。</div>
+</div></details><details class="card" data-num="8" data-term="てはじめて" id="te-g8"><summary><span lang="ja">てはじめて</span><span class="number">原 #008</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vて<ruby lang="ja">形<rt>けい</rt></ruby>＋はじめて</span></div>
+<div class="field"><b>核心意思</b><span>只有……之后才……；经历……才意识到……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是后项成立或被认识到的必要经历，不只是普通的时间先后。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">親<rt>おや</rt></ruby>になってはじめて、<ruby lang="ja">親<rt>おや</rt></ruby>の<ruby lang="ja">苦労<rt>くろう</rt></ruby>が<ruby lang="ja">分<rt>わ</rt></ruby>かった。</div><div class="cn">自己做了父母之后，才理解父母的辛苦。</div></div></div>
+<div class="note"><b>辨析／注意：</b>后项常是理解、认识、发现或结果。</div>
+</div></details><details class="card" data-num="9" data-term="て以来／てこのかた" id="te-g9"><summary><span lang="ja">て<ruby lang="ja">以来<rt>いらい</rt></ruby>／てこのかた</span><span class="number">原 #009</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vて<ruby lang="ja">形<rt>けい</rt></ruby>＋<ruby lang="ja">以来<rt>いらい</rt></ruby>／このかた</span></div>
+<div class="field"><b>核心意思</b><span>自从……以来，一直……。</span></div>
+<div class="field"><b>理解逻辑</b><span>把前项设为时间起点，后项描述从那时持续到现在的状态。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">日本<rt>にほん</rt></ruby>に<ruby lang="ja">来<rt>き</rt></ruby>て<ruby lang="ja">以来<rt>いらい</rt></ruby>、<ruby lang="ja">毎日<rt>まいにち</rt></ruby><ruby lang="ja">日本<rt>にほん</rt></ruby><ruby lang="ja">語<rt>ご</rt></ruby>を<ruby lang="ja">使<rt>つか</rt></ruby>っている。</div><div class="cn">自从来到日本以来，每天都在使用日语。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「てこのかた」更书面、语气更强，通常用于较长跨度；“不能用于短时间”不宜当绝对规则。</div>
+</div></details><details class="card" data-num="10" data-term="てからでないと／てからでなければ" id="te-g10"><summary><span lang="ja">てからでないと／てからでなければ</span><span class="number">原 #010</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vて<ruby lang="ja">形<rt>けい</rt></ruby>＋からでないと／からでなければ</span></div>
+<div class="field"><b>核心意思</b><span>不先……就不能……；只有……之后才……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是后项成立的必要前提，后项通常是否定、困难或无法成立的内容。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">実物<rt>じつぶつ</rt></ruby>を<ruby lang="ja">見<rt>み</rt></ruby>てからでないと、<ruby lang="ja">買<rt>か</rt></ruby>うかどうか<ruby lang="ja">決<rt>き</rt></ruby>められない。</div><div class="cn">不先看实物，就无法决定买不买。</div></div></div>
+<div class="note"><b>辨析／注意：</b>可拆为「てから」先后关系＋「でないと」否则不成立。</div>
+</div></details><details class="card" data-num="11" data-term="次第" id="time-g11"><summary><span lang="ja"><ruby lang="ja">次第<rt>しだい</rt></ruby></span><span class="number">原 #011</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋<ruby lang="ja">次第<rt>しだい</rt></ruby>；N＋<ruby lang="ja">次第<rt>しだい</rt></ruby>；<ruby lang="ja">次第<rt>しだい</rt></ruby>に</span></div>
+<div class="field"><b>核心意思</b><span>①一……就……；②取决于……；③渐渐地。</span></div>
+<div class="field"><b>理解逻辑</b><span>「<ruby lang="ja">分<rt>わ</rt></ruby>かり<ruby lang="ja">次第<rt>しだい</rt></ruby>」表示前项一完成就执行；「努力次第」表示结果取决于某因素；「<ruby lang="ja">次第<rt>しだい</rt></ruby>に」是副词。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">詳<rt>くわ</rt></ruby>しいことが<ruby lang="ja">分<rt>わ</rt></ruby>かり<ruby lang="ja">次第<rt>しだい</rt></ruby>、ご<ruby lang="ja">連絡<rt>れんらく</rt></ruby>します。</div><div class="cn">一旦了解详情，就会联系您。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">合格<rt>ごうかく</rt></ruby>できるかは<ruby lang="ja">努力<rt>どりょく</rt></ruby><ruby lang="ja">次第<rt>しだい</rt></ruby>だ。</div><div class="cn">能否合格取决于努力。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「<ruby lang="ja">次第<rt>しだい</rt></ruby>では」表示视具体情况而定，后面提出可能结果之一，如「<ruby lang="ja">予算<rt>よさん</rt></ruby><ruby lang="ja">次第<rt>しだい</rt></ruby>では<ruby lang="ja">中止<rt>ちゅうし</rt></ruby>することもある」。原资料的「<ruby lang="ja">次第<rt>しだい</rt></ruby>だ」也不只表示“全靠”，还可说明经过、缘由，如「このような<ruby lang="ja">次第<rt>しだい</rt></ruby>で」。</div>
+</div></details><details class="card" data-num="16" data-term="たところ" id="ta-g16"><summary><span lang="ja">たところ</span><span class="number">原 #016</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vた<ruby lang="ja">形<rt>けい</rt></ruby>＋ところ</span></div>
+<div class="field"><b>核心意思</b><span>做了……之后，结果发现……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是实际进行的动作，后项报告动作后得到的结果或发现。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">調<rt>しら</rt></ruby>べたところ、<ruby lang="ja">原因<rt>げんいん</rt></ruby>が<ruby lang="ja">分<rt>わ</rt></ruby>かった。</div><div class="cn">调查之后，发现了原因。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不等于单纯“尝试”；「てみたところ」才更明确表示试着做。</div>
+</div></details><details class="card" data-num="17" data-term="きり" id="time-g17"><summary><span lang="ja">きり</span><span class="number">原 #017</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vた<ruby lang="ja">形<rt>けい</rt></ruby>＋きり；N＋きり</span></div>
+<div class="field"><b>核心意思</b><span>自从……之后就一直……；只有……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「Vたきり」把某次动作当作最后一次；「<ruby lang="ja">二人<rt>ふたり</rt></ruby>きり」表示只有两个人。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>は<ruby lang="ja">出<rt>で</rt></ruby>かけたきり、まだ<ruby lang="ja">帰<rt>かえ</rt></ruby>ってこない。</div><div class="cn">他出去之后就一直没回来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>两个用法要分开记。</div>
+</div></details><details class="card" data-num="18" data-term="あげく／末に" id="time-g18"><summary><span lang="ja">あげく／<ruby lang="ja">末<rt>まつ</rt></ruby>に</span><span class="number">原 #018</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vた<ruby lang="ja">形<rt>けい</rt></ruby>＋あげく／<ruby lang="ja">末<rt>まつ</rt></ruby>に；N＋の＋あげく／<ruby lang="ja">末<rt>まつ</rt></ruby>に</span></div>
+<div class="field"><b>核心意思</b><span>经过……之后，最终……。</span></div>
+<div class="field"><b>理解逻辑</b><span>都把一段过程收束到结果；前项通常是较长、复杂或反复的过程。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">何<rt>なん</rt></ruby><ruby lang="ja">度<rt>ど</rt></ruby>も<ruby lang="ja">話<rt>はな</rt></ruby>し<ruby lang="ja">合<rt>あ</rt></ruby>ったあげく、<ruby lang="ja">計画<rt>けいかく</rt></ruby>を<ruby lang="ja">中止<rt>ちゅうし</rt></ruby>した。</div><div class="cn">多次讨论之后，最终中止了计划。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">研究<rt>けんきゅう</rt></ruby>の<ruby lang="ja">末<rt>すえ</rt></ruby>に、<ruby lang="ja">新<rt>あたら</rt></ruby>しい<ruby lang="ja">方法<rt>ほうほう</rt></ruby>が<ruby lang="ja">見<rt>み</rt></ruby>つかった。</div><div class="cn">经过研究，最终找到了新方法。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「あげく」后项多为不理想结果；「<ruby lang="ja">末<rt>すえ</rt></ruby>に」结果可好可坏。</div>
+</div></details><details class="card" data-num="19" data-term="ところだった／ずじまいだ" id="negative-g19"><summary><span lang="ja">ところだった／ずじまいだ</span><span class="number">原 #019</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋ところだった；Vない<ruby lang="ja">形<rt>けい</rt></ruby>去ない＋ずじまい（する→せずじまい）</span></div>
+<div class="field"><b>核心意思</b><span>差一点就……；最终没能……就结束了。</span></div>
+<div class="field"><b>理解逻辑</b><span>「ところだった」把动作放在临界点；「ずじまい」回顾一段时间，说明最终没做成。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">もう<ruby lang="ja">少<rt>すこ</rt></ruby>しで<ruby lang="ja">乗<rt>の</rt></ruby>り<ruby lang="ja">遅<rt>おく</rt></ruby>れるところだった。</div><div class="cn">差一点就没赶上车。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">映画<rt>えいが</rt></ruby>を<ruby lang="ja">見<rt>み</rt></ruby>ずじまいだった。</div><div class="cn">最终没能看那部电影。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「ずじまい」含有事情结束、机会错过的意味。</div>
+<div class="jump"></div></div></details><details class="card" data-num="101" data-term="上で：完成A之后再做B" id="ue-g101"><summary><span lang="ja"><ruby lang="ja">上<rt>うえ</rt></ruby>で：完成A之后再做B</span><span class="number">原 #101</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vた<ruby lang="ja">形<rt>けい</rt></ruby>＋<ruby lang="ja">上<rt>うえ</rt></ruby>で；N＋の＋<ruby lang="ja">上<rt>じょう</rt></ruby>で</span></div>
+<div class="field"><b>核心意思</b><span>在……之后；先……再……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是后项的准备、确认或必要步骤，强调先完成前项。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">内容<rt>ないよう</rt></ruby>を<ruby lang="ja">確認<rt>かくにん</rt></ruby>した<ruby lang="ja">上<rt>うえ</rt></ruby>で、<ruby lang="ja">署名<rt>しょめい</rt></ruby>してください。</div><div class="cn">确认内容之后，请签名。</div></div></div>
+<div class="note"><b>辨析／注意：</b>比「てから」正式，常表示有意识地完成前置步骤。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="progress"><h2>动作进行与变化 <small>· 5 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="12" data-term="ばかりだ／一方だ" id="bakari-g12"><summary><span lang="ja">ばかりだ／<ruby lang="ja">一方<rt>いっぽう</rt></ruby>だ</span><span class="number">原 #012</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋ばかりだ／<ruby lang="ja">一方<rt>いっぽう</rt></ruby>だ</span></div>
+<div class="field"><b>核心意思</b><span>越来越……；不断朝某个方向发展。</span></div>
+<div class="field"><b>理解逻辑</b><span>描述持续推进的变化趋势。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">物価<rt>ぶっか</rt></ruby>は<ruby lang="ja">上<rt>あ</rt></ruby>がるばかりだ。</div><div class="cn">物价不断上涨。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">人口<rt>じんこう</rt></ruby>は<ruby lang="ja">減少<rt>げんしょう</rt></ruby>する<ruby lang="ja">一方<rt>いっぽう</rt></ruby>だ。</div><div class="cn">人口持续减少。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「ばかりだ」常用于不理想趋势；「<ruby lang="ja">一方<rt>いっぽう</rt></ruby>だ」较中性，但也常描述负面变化。</div>
+<div class="jump"></div></div></details><details class="card" data-num="13" data-term="ようとしている" id="other-g13"><summary><span lang="ja">ようとしている</span><span class="number">原 #013</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">意向形<rt>いこうけい</rt></ruby>＋としている</span></div>
+<div class="field"><b>核心意思</b><span>正要……；眼看就要……；试图……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「ようとする」表示意图或即将发生；「ようとしている」把它呈现为正在形成或临近。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">電車<rt>でんしゃ</rt></ruby>が<ruby lang="ja">発車<rt>はっしゃ</rt></ruby>しようとしている。</div><div class="cn">电车眼看就要发车了。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">何<rt>なん</rt></ruby>か<ruby lang="ja">言<rt>い</rt></ruby>おうとしている。</div><div class="cn">正想说些什么。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说只能接非意志动词不准确。意志动词可表示试图，非意志动词常表示即将发生。</div>
+</div></details><details class="card" data-num="14" data-term="つつある" id="other-g14"><summary><span lang="ja">つつある</span><span class="number">原 #014</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋つつある</span></div>
+<div class="field"><b>核心意思</b><span>正在逐渐……；处于……的发展过程中。</span></div>
+<div class="field"><b>理解逻辑</b><span>强调变化已经开始且仍在持续，常见于书面说明。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">町<rt>まち</rt></ruby>の<ruby lang="ja">景色<rt>けしき</rt></ruby>は<ruby lang="ja">少<rt>すこ</rt></ruby>しずつ<ruby lang="ja">変<rt>か</rt></ruby>わりつつある。</div><div class="cn">城市景色正在逐渐变化。</div></div></div>
+<div class="note"><b>辨析／注意：</b>强调趋势，不适合单纯表示某个动作正在进行。</div>
+</div></details><details class="card" data-num="15" data-term="つつ" id="other-g15"><summary><span lang="ja">つつ</span><span class="number">原 #015</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋つつ</span></div>
+<div class="field"><b>核心意思</b><span>①一边……一边……；②虽然明知……却……。</span></div>
+<div class="field"><b>理解逻辑</b><span>①同一主体同时做两件事；②前项是已知事实，后项却与认知形成反差。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">音楽<rt>おんがく</rt></ruby>を<ruby lang="ja">聞<rt>き</rt></ruby>きつつ、レポートを<ruby lang="ja">書<rt>か</rt></ruby>いた。</div><div class="cn">一边听音乐一边写报告。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">危険<rt>きけん</rt></ruby>だと<ruby lang="ja">知<rt>し</rt></ruby>りつつ<ruby lang="ja">登<rt>のぼ</rt></ruby>った。</div><div class="cn">明知危险却爬了上去。</div></div></div>
+<div class="note"><b>辨析／注意：</b>比「ながら」书面；逆接常接「<ruby lang="ja">知<rt>し</rt></ruby>る・<ruby lang="ja">分<rt>わ</rt></ruby>かる・<ruby lang="ja">思<rt>おも</rt></ruby>う」等认知动词。</div>
+</div></details><details class="card" data-num="63" data-term="ながら（も）／つつ（も）" id="other-g63"><summary><span lang="ja">ながら（も）／つつ（も）</span><span class="number">原 #063</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます／A／N＋ながら（も）；Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋つつ（も）</span></div>
+<div class="field"><b>核心意思</b><span>虽然……却……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项和后项通常由同一主体承担，前项是背景、认知或状态，后项与其形成反差。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">悪<rt>わる</rt></ruby>いと<ruby lang="ja">分<rt>わ</rt></ruby>かっていながら、やめられない。</div><div class="cn">明知道不好，却戒不掉。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">無理<rt>むり</rt></ruby>だと<ruby lang="ja">思<rt>おも</rt></ruby>いつつも<ruby lang="ja">挑戦<rt>ちょうせん</rt></ruby>した。</div><div class="cn">虽觉得不可能，还是挑战了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「つつも」常有“明知如此仍然……”；「ながらも」可接形容词、名词等。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="conditions"><h2>条件、前提与范围 <small>· 7 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="46" data-term="はともかく（として）／はさておき" id="ha-g46"><summary><span lang="ja">はともかく（として）／はさておき</span><span class="number">原 #046</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋はともかく（として）；N＋はさておき</span></div>
+<div class="field"><b>核心意思</b><span>……暂且不论；先把……放一边。</span></div>
+<div class="field"><b>理解逻辑</b><span>说话者暂时不处理前项，把讨论重心转到后项。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">値段<rt>ねだん</rt></ruby>はともかく、<ruby lang="ja">品質<rt>ひんしつ</rt></ruby>はいい。</div><div class="cn">价格暂且不论，质量很好。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">冗談<rt>じょうだん</rt></ruby>はさておき、<ruby lang="ja">本題<rt>ほんだい</rt></ruby>に<ruby lang="ja">入<rt>はい</rt></ruby>りましょう。</div><div class="cn">玩笑先放一边，进入正题吧。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料记作「はともなく（として）」；常见标准表达是「はともかく（として）」，可能是笔误。</div>
+</div></details><details class="card" data-num="68" data-term="ものなら" id="mono-g68"><summary><span lang="ja">ものなら</span><span class="number">原 #068</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">可能形<rt>かのうけい</rt></ruby>＋ものなら（常见）；部分表达接V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby></span></div>
+<div class="field"><b>核心意思</b><span>如果能够……的话（现实上很难）；要是……就好了。</span></div>
+<div class="field"><b>理解逻辑</b><span>把难以实现的可能性拿出来假设，常表达愿望、遗憾或警告。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">行<rt>い</rt></ruby>けるものなら、<ruby lang="ja">今<rt>いま</rt></ruby>すぐ<ruby lang="ja">行<rt>い</rt></ruby>きたい。</div><div class="cn">如果能去，我现在就想去。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常接<ruby lang="ja">可能形<rt>かのうけい</rt></ruby>，不要只背成<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>。</div>
+</div></details><details class="card" data-num="69" data-term="（よ）うものなら" id="vol-g69"><summary><span lang="ja">（よ）うものなら</span><span class="number">原 #069</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">意向形<rt>いこうけい</rt></ruby>＋ものなら</span></div>
+<div class="field"><b>核心意思</b><span>一旦……就会……（通常带严重后果）。</span></div>
+<div class="field"><b>理解逻辑</b><span>假设某动作一旦发生，后项就会出现严重结果。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">ここで<ruby lang="ja">失敗<rt>しっぱい</rt></ruby>しようものなら、<ruby lang="ja">計画<rt>けいかく</rt></ruby><ruby lang="ja">全体<rt>ぜんたい</rt></ruby>が<ruby lang="ja">崩<rt>くず</rt></ruby>れる。</div><div class="cn">要是在这里失败，整个计划就会崩溃。</div></div></div>
+<div class="note"><b>辨析／注意：</b>与「ものなら」的“如果能……”不同。</div>
+</div></details><details class="card" data-num="70" data-term="ないことには" id="negative-g70"><summary><span lang="ja">ないことには</span><span class="number">原 #070</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋ことには</span></div>
+<div class="field"><b>核心意思</b><span>如果不……就……；不先……就无法……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是后项成立的必要条件，后项常是否定、无法判断或无法推进。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">実際<rt>じっさい</rt></ruby>に<ruby lang="ja">使<rt>つか</rt></ruby>ってみないことには、<ruby lang="ja">良<rt>よ</rt></ruby>さは<ruby lang="ja">分<rt>わ</rt></ruby>からない。</div><div class="cn">不实际用用看，就不知道它的好处。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常见「AないことにはBない／<ruby lang="ja">分<rt>わ</rt></ruby>からない／できない」。</div>
+</div></details><details class="card" data-num="103" data-term="以上は／上は" id="ue-g103"><summary><span lang="ja"><ruby lang="ja">以上<rt>いじょう</rt></ruby>は／<ruby lang="ja">上<rt>うえ</rt></ruby>は</span><span class="number">原 #103</span></summary><div class="copy"><div class="full">原条目：からには／<ruby lang="ja">以上<rt>いじょう</rt></ruby>は／<ruby lang="ja">上<rt>うえ</rt></ruby>は</div>
+<div class="field"><b>接续</b><span>V<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋からには／<ruby lang="ja">以上<rt>いじょう</rt></ruby>は／<ruby lang="ja">上<rt>うえ</rt></ruby>は</span></div>
+<div class="field"><b>核心意思</b><span>既然……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项一旦成立，后项就提出相应责任、决心、判断或要求。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">約束<rt>やくそく</rt></ruby>したからには、<ruby lang="ja">最後<rt>さいご</rt></ruby>まで<ruby lang="ja">守<rt>まも</rt></ruby>る。</div><div class="cn">既然约好了，就要遵守到底。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「からには」常见于决心或责任；「<ruby lang="ja">以上<rt>いじょう</rt></ruby>は／<ruby lang="ja">上<rt>うえ</rt></ruby>は」更正式。</div>
+<div class="jump"><a href="#kara-g103">去 から 组看另一写法</a></div></div></details><details class="card" data-num="104" data-term="限り：尽可能／只要／据……所知" id="limit-g104"><summary><span lang="ja"><ruby lang="ja">限<rt>かぎ</rt></ruby>り：尽可能／只要／据……所知</span><span class="number">原 #104</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>できる／<ruby lang="ja">可能形<rt>かのうけい</rt></ruby>＋<ruby lang="ja">限<rt>かぎ</rt></ruby>り；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋<ruby lang="ja">限<rt>かぎ</rt></ruby>り（は）；V<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／Nの＋<ruby lang="ja">限<rt>かぎ</rt></ruby>りでは</span></div>
+<div class="field"><b>核心意思</b><span>尽可能；只要……；据……范围而言。</span></div>
+<div class="field"><b>理解逻辑</b><span>「できる<ruby lang="ja">限<rt>かぎ</rt></ruby>り」是最大范围；「<ruby lang="ja">学生<rt>がくせい</rt></ruby>である<ruby lang="ja">限<rt>かぎ</rt></ruby>り」是条件持续；「<ruby lang="ja">知<rt>し</rt></ruby>っている<ruby lang="ja">限<rt>かぎ</rt></ruby>りでは」限定信息来源。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">できる<ruby lang="ja">限<rt>かぎ</rt></ruby>り<ruby lang="ja">努力<rt>どりょく</rt></ruby>する。</div><div class="cn">尽可能努力。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">私<rt>わたし</rt></ruby>が<ruby lang="ja">知<rt>し</rt></ruby>っている<ruby lang="ja">限<rt>かぎ</rt></ruby>りでは<ruby lang="ja">問題<rt>もんだい</rt></ruby>ない。</div><div class="cn">据我所知没有问题。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不要把所有「<ruby lang="ja">限<rt>かぎ</rt></ruby>り」都背成“仅仅”。</div>
+</div></details><details class="card" data-num="31" data-term="向けだ" id="other-g31"><summary><span lang="ja"><ruby lang="ja">向<rt>む</rt></ruby>けだ</span><span class="number">原 #031</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋<ruby lang="ja">向<rt>む</rt></ruby>けだ／<ruby lang="ja">向<rt>む</rt></ruby>けの＋N</span></div>
+<div class="field"><b>核心意思</b><span>面向……；以……为对象设计。</span></div>
+<div class="field"><b>理解逻辑</b><span>指出产品、服务或内容的目标受众。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">これは<ruby lang="ja">初心<rt>しょしん</rt></ruby><ruby lang="ja">者<rt>しゃ</rt></ruby><ruby lang="ja">向<rt>む</rt></ruby>けの<ruby lang="ja">教材<rt>きょうざい</rt></ruby>です。</div><div class="cn">这是面向初学者的教材。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「<ruby lang="ja">向<rt>む</rt></ruby>け」是目标对象；「<ruby lang="ja">向<rt>む</rt></ruby>き」是适合某类人或用途。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="addition"><h2>列举、追加与举例 <small>· 5 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="39" data-term="ばかりか／はもとより" id="ha-g39"><summary><span lang="ja">ばかりか／はもとより</span><span class="number">原 #039</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ばかりか；N＋はもとより</span></div>
+<div class="field"><b>核心意思</b><span>不但……而且……；……自不待言。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项已成立，后项再追加更进一步的信息。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>は<ruby lang="ja">英語<rt>えいご</rt></ruby>ばかりか、<ruby lang="ja">中国<rt>ちゅうごく</rt></ruby><ruby lang="ja">語<rt>ご</rt></ruby>も<ruby lang="ja">話<rt>はな</rt></ruby>せる。</div><div class="cn">他不仅会英语，还会中文。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「ばかりか」常有递进感；「はもとより」表示前项本来就不用说，较正式。</div>
+<div class="jump"></div></div></details><details class="card" data-num="42" data-term="やら～やら" id="yara-g42"><summary><span lang="ja">やら～やら</span><span class="number">原 #042</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N／V<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋やら、N／V<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋やら</span></div>
+<div class="field"><b>核心意思</b><span>又是……又是……；……啦……啦。</span></div>
+<div class="field"><b>理解逻辑</b><span>列出多个事项，常带事情繁杂或情绪复杂的语气。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">引<rt>ひ</rt></ruby>っ<ruby lang="ja">越<rt>こ</rt></ruby>しの<ruby lang="ja">準備<rt>じゅんび</rt></ruby>やら<ruby lang="ja">仕事<rt>しごと</rt></ruby>やらで<ruby lang="ja">忙<rt>いそが</rt></ruby>しい。</div><div class="cn">搬家准备、工作等等，忙得不可开交。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不只是中性列举，常有“事情一大堆”的语感。</div>
+</div></details><details class="card" data-num="47" data-term="など／なんか／なんて" id="nado-g47"><summary><span lang="ja">など／なんか／なんて</span><span class="number">原 #047</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋など／なんか／なんて；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋なんて</span></div>
+<div class="field"><b>核心意思</b><span>……之类；竟然……；像……这种。</span></div>
+<div class="field"><b>理解逻辑</b><span>可用于举例，也可表达轻视、自谦、惊讶或意外，语气依上下文而定。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">私<rt>わたし</rt></ruby>など、まだまだ<ruby lang="ja">勉強<rt>べんきょう</rt></ruby><ruby lang="ja">不足<rt>ふそく</rt></ruby>です。</div><div class="cn">像我这样的人还远远学得不够。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>が<ruby lang="ja">優勝<rt>ゆうしょう</rt></ruby>するなんて<ruby lang="ja">信<rt>しん</rt></ruby>じられない。</div><div class="cn">真不敢相信他竟然夺冠。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不能一律翻译成轻蔑；「なんて」常用于惊讶、感叹。</div>
+</div></details><details class="card" data-num="102" data-term="上に" id="ue-g102"><summary><span lang="ja"><ruby lang="ja">上<rt>うえ</rt></ruby>に</span><span class="number">原 #102</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋<ruby lang="ja">上<rt>うえ</rt></ruby>に；Aな／N＋である＋<ruby lang="ja">上<rt>うえ</rt></ruby>に</span></div>
+<div class="field"><b>核心意思</b><span>不仅……而且……；加上……。</span></div>
+<div class="field"><b>理解逻辑</b><span>把两个性质或事实累加起来，说明后项又增加一项。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">この<ruby lang="ja">店<rt>みせ</rt></ruby>は<ruby lang="ja">安<rt>やす</rt></ruby>い<ruby lang="ja">上<rt>うえ</rt></ruby>に、おいしい。</div><div class="cn">这家店不仅便宜，而且好吃。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「<ruby lang="ja">上<rt>うえ</rt></ruby>で」表示先后或前提；「<ruby lang="ja">上<rt>うえ</rt></ruby>に」表示追加。</div>
+</div></details><details class="card" data-num="106" data-term="のみならず" id="nomi-g106"><summary><span lang="ja">のみならず</span><span class="number">原 #106</span></summary><div class="copy"><div class="full">原条目：に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず／のみならず</div>
+<div class="field"><b>接续</b><span>N＋に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋のみならず</span></div>
+<div class="field"><b>核心意思</b><span>不仅限于……；不只是……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず」否定范围限制；「のみならず」在前项之外追加后项。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">若者<rt>わかもの</rt></ruby>に<ruby lang="ja">限<rt>かぎ</rt></ruby>らず、すべての<ruby lang="ja">世代<rt>せだい</rt></ruby>に<ruby lang="ja">関係<rt>かんけい</rt></ruby>する。</div><div class="cn">不只年轻人，所有世代都有关。</div></div></div>
+<div class="note"><b>辨析／注意：</b>前者重在范围不止于此；后者重在“不仅A而且B”。</div>
+<div class="jump"><a href="#ni-g106">去 に 组看另一写法</a></div></div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="degree-pair"><h2>程度、强调与对照 <small>· 12 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="38" data-term="だけ" id="degree-g38"><summary><span lang="ja">だけ</span><span class="number">原 #038</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N／A／V等＋だけ；V<ruby lang="ja">可能形<rt>かのうけい</rt></ruby>／Vたい<ruby lang="ja">形<rt>けい</rt></ruby>＋だけ</span></div>
+<div class="field"><b>核心意思</b><span>①仅仅、只有；②尽可能地、想……多少就……多少。</span></div>
+<div class="field"><b>理解逻辑</b><span>①限制范围；②把动作或程度开放到允许的范围。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">必要<rt>ひつよう</rt></ruby>なものだけ<ruby lang="ja">買<rt>か</rt></ruby>った。</div><div class="cn">只买了必要的东西。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">好<rt>す</rt></ruby>きなだけ<ruby lang="ja">食<rt>た</rt></ruby>べてください。</div><div class="cn">想吃多少就吃多少。</div></div></div>
+<div class="note"><b>辨析／注意：</b>接续随句型变化，不能用一个固定接续概括。</div>
+</div></details><details class="card" data-num="45" data-term="もかまわず" id="mo-g45"><summary><span lang="ja">もかまわず</span><span class="number">原 #045</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋もかまわず</span></div>
+<div class="field"><b>核心意思</b><span>不顾……；不在意……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项是通常会顾及的因素，后项表示主体没有顾及它而行动。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">人目<rt>ひとめ</rt></ruby>もかまわず<ruby lang="ja">泣<rt>な</rt></ruby>き<ruby lang="ja">出<rt>だ</rt></ruby>した。</div><div class="cn">不顾旁人目光哭了起来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常带不顾常规、旁人看法或环境的语气，不一定只能用于负面行为。</div>
+</div></details><details class="card" data-num="48" data-term="くらい／ぐらい" id="degree-g48"><summary><span lang="ja">くらい／ぐらい</span><span class="number">原 #048</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋くらい／ぐらい；N＋くらい</span></div>
+<div class="field"><b>核心意思</b><span>大约；……的程度；甚至……。</span></div>
+<div class="field"><b>理解逻辑</b><span>用具体程度或例子说明前项程度。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">涙<rt>なみだ</rt></ruby>が<ruby lang="ja">出<rt>で</rt></ruby>るくらいうれしかった。</div><div class="cn">高兴得都要流泪了。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">一分<rt>いっぷん</rt></ruby>ぐらい<ruby lang="ja">待<rt>ま</rt></ruby>ってください。</div><div class="cn">请等大约一分钟。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说只表示程度浅不准确，也可表示很高程度或数量估计。</div>
+</div></details><details class="card" data-num="49" data-term="まで／までして／てまで" id="made-g49"><summary><span lang="ja">まで／までして／てまで</span><span class="number">原 #049</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋まで；N＋までして；Vて<ruby lang="ja">形<rt>けい</rt></ruby>＋まで</span></div>
+<div class="field"><b>核心意思</b><span>甚至……；甚至做到……地步。</span></div>
+<div class="field"><b>理解逻辑</b><span>把行为或程度推到极端，突出它超出一般预期。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">健康<rt>けんこう</rt></ruby>を<ruby lang="ja">犠牲<rt>ぎせい</rt></ruby>にしてまで<ruby lang="ja">働<rt>はたら</rt></ruby>く<ruby lang="ja">必要<rt>ひつよう</rt></ruby>はない。</div><div class="cn">没必要工作到牺牲健康的地步。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「までして／てまで」常带“为了某目的竟做到这种程度”的评价。</div>
+<div class="jump"></div></div></details><details class="card" data-num="51" data-term="さえ" id="sae-g51"><summary><span lang="ja">さえ</span><span class="number">原 #051</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>N＋さえ；Nさえ～ば</span></div>
+<div class="field"><b>核心意思</b><span>甚至……；连……都……；只要……就……。</span></div>
+<div class="field"><b>理解逻辑</b><span>①提出极端例子，表示其他情况更不必说；②提出最低必要条件。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">名前<rt>なまえ</rt></ruby>さえ<ruby lang="ja">知<rt>し</rt></ruby>らない。</div><div class="cn">连名字都不知道。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">時間<rt>じかん</rt></ruby>さえあれば<ruby lang="ja">手伝<rt>てつだ</rt></ruby>える。</div><div class="cn">只要有时间就能帮忙。</div></div></div>
+<div class="note"><b>辨析／注意：</b>“甚至”和“只要”是两个结构，特别注意「さえ～ば」。</div>
+</div></details><details class="card" data-num="52" data-term="てでも" id="te-g52"><summary><span lang="ja">てでも</span><span class="number">原 #052</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vて<ruby lang="ja">形<rt>けい</rt></ruby>＋でも</span></div>
+<div class="field"><b>核心意思</b><span>即使……也要……；哪怕采取……手段也要实现。</span></div>
+<div class="field"><b>理解逻辑</b><span>强调为了目的愿意承受代价或采用不寻常手段。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">徹夜<rt>てつや</rt></ruby>してでも、この<ruby lang="ja">仕事<rt>しごと</rt></ruby>を<ruby lang="ja">終<rt>お</rt></ruby>わらせたい。</div><div class="cn">哪怕通宵也想完成这项工作。</div></div></div>
+<div class="note"><b>辨析／注意：</b>后项常表达强烈意志。</div>
+</div></details><details class="card" data-num="56" data-term="どころではない／どころか" id="other-g56"><summary><span lang="ja">どころではない／どころか</span><span class="number">原 #056</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／N＋どころではない；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋どころか</span></div>
+<div class="field"><b>核心意思</b><span>不是……的时候；哪里是……，甚至……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「どころではない」表示没有余力做某事；「どころか」表示实际情况远超或反转前项。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">試験<rt>しけん</rt></ruby>が<ruby lang="ja">近<rt>ちか</rt></ruby>いので<ruby lang="ja">旅行<rt>りょこう</rt></ruby>どころではない。</div><div class="cn">考试临近，根本不是旅行的时候。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">休<rt>やす</rt></ruby>むどころか<ruby lang="ja">仕事<rt>しごと</rt></ruby>が<ruby lang="ja">増<rt>ふ</rt></ruby>えた。</div><div class="cn">别说休息，工作反而增加。</div></div></div>
+<div class="note"><b>辨析／注意：</b>两者不能混为一谈：一个是“没空”，一个是“远不止/反而”。</div>
+</div></details><details class="card" data-num="62" data-term="ものの" id="mono-g62"><summary><span lang="ja">ものの</span><span class="number">原 #062</span></summary><div class="copy"><div class="full">原条目：ものの／とはいうものの</div>
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ものの；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋とはいうものの</span></div>
+<div class="field"><b>核心意思</b><span>虽然……但是……；虽说……可是……。</span></div>
+<div class="field"><b>理解逻辑</b><span>承认前项事实成立，同时指出后项仍有问题、限制或与预期不同。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">日本<rt>にほん</rt></ruby><ruby lang="ja">語<rt>ご</rt></ruby>を<ruby lang="ja">勉強<rt>べんきょう</rt></ruby>しているものの、<ruby lang="ja">会話<rt>かいわ</rt></ruby>はまだ<ruby lang="ja">苦手<rt>にがて</rt></ruby>だ。</div><div class="cn">虽然在学日语，但会话仍不擅长。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「ものの」较书面；「とはいうものの」有“话虽如此”的回转感。</div>
+<div class="jump"><a href="#to-g62">去 と 组看另一写法</a></div></div></details><details class="card" data-num="75" data-term="あまり／あまりの～に" id="other-g75"><summary><span lang="ja">あまり／あまりの～に</span><span class="number">原 #075</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋あまり；Aい＋あまり；Aな／N＋の＋あまり；あまりの＋N＋に</span></div>
+<div class="field"><b>核心意思</b><span>由于过于……，以至于……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前项程度过高，导致后项结果，常用于强烈情绪或状态。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">心配<rt>しんぱい</rt></ruby>のあまり、<ruby lang="ja">眠<rt>ねむ</rt></ruby>れなかった。</div><div class="cn">因为过于担心，睡不着。</div></div><div class="ex"><div class="jp" lang="ja">あまりの<ruby lang="ja">暑<rt>あつ</rt></ruby>さに<ruby lang="ja">外<rt>そと</rt></ruby>へ<ruby lang="ja">出<rt>で</rt></ruby>たくない。</div><div class="cn">天气实在太热，不想出门。</div></div></div>
+<div class="note"><b>辨析／注意：</b>接续要按词性变化，尤其注意名词的「の」。</div>
+</div></details><details class="card" data-num="81" data-term="わりに" id="other-g81"><summary><span lang="ja">わりに</span><span class="number">原 #081</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋わりに；N＋の＋わりに</span></div>
+<div class="field"><b>核心意思</b><span>与……相比；按……程度来说，却……。</span></div>
+<div class="field"><b>理解逻辑</b><span>先建立预期标准，再指出实际情况和预期不相称。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">この<ruby lang="ja">店<rt>みせ</rt></ruby>は<ruby lang="ja">安<rt>やす</rt></ruby>いわりに、おいしい。</div><div class="cn">这家店相对便宜，味道却不错。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常带超出或低于预期的评价。</div>
+</div></details><details class="card" data-num="97" data-term="てしかたがない／てしようがない／てたまらない" id="te-g97"><summary><span lang="ja">てしかたがない／てしようがない／てたまらない</span><span class="number">原 #097</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vて<ruby lang="ja">形<rt>けい</rt></ruby>／Aくて／Aで＋しかたがない・しようがない・たまらない</span></div>
+<div class="field"><b>核心意思</b><span>……得不得了；非常……；无法抑制。</span></div>
+<div class="field"><b>理解逻辑</b><span>表示某种感觉或情绪强烈到难以控制。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">結果<rt>けっか</rt></ruby>が<ruby lang="ja">気<rt>き</rt></ruby>になってしかたがない。</div><div class="cn">非常在意结果。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">暑<rt>あつ</rt></ruby>くてたまらない。</div><div class="cn">热得受不了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>三者接近；「たまらない」常强调强烈感受，「しかたがない」强调无法控制。</div>
+</div></details><details class="card" data-num="98" data-term="てならない" id="te-g98"><summary><span lang="ja">てならない</span><span class="number">原 #098</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vて<ruby lang="ja">形<rt>けい</rt></ruby>／Aくて／Aで＋ならない</span></div>
+<div class="field"><b>核心意思</b><span>不由得……；总觉得……；非常……。</span></div>
+<div class="field"><b>理解逻辑</b><span>表示感情、感觉或想法自然涌现，自己难以抑制。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">将来<rt>しょうらい</rt></ruby>のことが<ruby lang="ja">心配<rt>しんぱい</rt></ruby>でならない。</div><div class="cn">不由得非常担心未来。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常接心理、感受类表达。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="cause"><h2>原因、结果与相称 <small>· 4 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="73" data-term="ものだから／もので／もの" id="mono-g73"><summary><span lang="ja">ものだから／もので／もの</span><span class="number">原 #073</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ものだから／もので；<ruby lang="ja">句末<rt>くまつ</rt></ruby>＋もの</span></div>
+<div class="field"><b>核心意思</b><span>因为……；理由是……，常带解释或辩解语气。</span></div>
+<div class="field"><b>理解逻辑</b><span>把前项作为解释后项行为或结果的理由。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">道<rt>みち</rt></ruby>が<ruby lang="ja">混<rt>こ</rt></ruby>んでいたものだから、<ruby lang="ja">遅<rt>おく</rt></ruby>れてしまいました。</div><div class="cn">因为路上堵车，所以迟到了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料称“个人理由”不够准确；常用于解释自身情况，但原因不必是主观因素。</div>
+</div></details><details class="card" data-num="74" data-term="おかげだ／せいだ" id="other-g74"><summary><span lang="ja">おかげだ／せいだ</span><span class="number">原 #074</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋おかげで／せいで；N＋のおかげで／のせいで</span></div>
+<div class="field"><b>核心意思</b><span>多亏……；都怪……。</span></div>
+<div class="field"><b>理解逻辑</b><span>把前项作为后项原因，并附带说话者评价。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">先生<rt>せんせい</rt></ruby>のおかげで<ruby lang="ja">合格<rt>ごうかく</rt></ruby>できた。</div><div class="cn">多亏老师才能合格。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">寝<rt>ね</rt></ruby><ruby lang="ja">不足<rt>ふそく</rt></ruby>のせいで<ruby lang="ja">集中<rt>しゅうちゅう</rt></ruby>できない。</div><div class="cn">都怪睡眠不足，无法集中。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「おかげ」通常正面评价；「せい」通常负面评价，也可能反讽。</div>
+</div></details><details class="card" data-num="77" data-term="だけに／ばかりに" id="bakari-g77"><summary><span lang="ja">だけに／ばかりに</span><span class="number">原 #077</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋だけに；<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ばかりに</span></div>
+<div class="field"><b>核心意思</b><span>正因为……；只因为……结果却……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「だけに」强调前项使后项更有道理或更强烈；「ばかりに」常把某原因指向不理想结果。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">期待<rt>きたい</rt></ruby>していただけに、<ruby lang="ja">結果<rt>けっか</rt></ruby>が<ruby lang="ja">残念<rt>ざんねん</rt></ruby>だった。</div><div class="cn">正因为期待很高，结果才格外令人失望。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">一度<rt>いちど</rt></ruby>うそをついたばかりに<ruby lang="ja">信用<rt>しんよう</rt></ruby>を<ruby lang="ja">失<rt>うしな</rt></ruby>った。</div><div class="cn">就因为撒过一次谎，失去了信任。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「だけに」可接好坏结果；「ばかりに」常有后悔、遗憾或责怪。</div>
+<div class="jump"></div></div></details><details class="card" data-num="83" data-term="だけのことはある" id="degree-g83"><summary><span lang="ja">だけのことはある</span><span class="number">原 #083</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>／N＋だけのことはある</span></div>
+<div class="field"><b>核心意思</b><span>不愧是……；难怪……；确实值得……。</span></div>
+<div class="field"><b>理解逻辑</b><span>结果与前项的经验、努力、名声或条件相匹配。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">毎日<rt>まいにち</rt></ruby><ruby lang="ja">練習<rt>れんしゅう</rt></ruby>しているだけのことはあって、<ruby lang="ja">演奏<rt>えんそう</rt></ruby>が<ruby lang="ja">上手<rt>じょうず</rt></ruby>だ。</div><div class="cn">不愧是每天练习，演奏确实很好。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常用于正面评价，也表示前项确实有相应价值。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="modal"><h2>推测、可能与做不到 <small>· 10 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="53" data-term="わけがない" id="wake-g53"><summary><span lang="ja">わけがない</span><span class="number">原 #053</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋わけがない；N／Aな＋わけがない</span></div>
+<div class="field"><b>核心意思</b><span>不可能……；绝不会……。</span></div>
+<div class="field"><b>理解逻辑</b><span>根据常识、事实或前提，判断某个结果不成立。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">あれほど<ruby lang="ja">練習<rt>れんしゅう</rt></ruby>したのだから、<ruby lang="ja">失敗<rt>しっぱい</rt></ruby>するわけがない。</div><div class="cn">练习了那么多，不可能失败。</div></div></div>
+<div class="note"><b>辨析／注意：</b>与「はずがない」接近；「わけがない」常带较强断定。</div>
+</div></details><details class="card" data-num="54" data-term="わけではない" id="wake-g54"><summary><span lang="ja">わけではない</span><span class="number">原 #054</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋わけではない；N／Aな＋わけではない</span></div>
+<div class="field"><b>核心意思</b><span>并不是……；并非一定……。</span></div>
+<div class="field"><b>理解逻辑</b><span>否定对整个情况的概括或必然推论，不一定否定前项事实本身。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">日本<rt>にほん</rt></ruby><ruby lang="ja">語<rt>ご</rt></ruby>が<ruby lang="ja">嫌<rt>きら</rt></ruby>いなわけではない。ただ<ruby lang="ja">文法<rt>ぶんぽう</rt></ruby>が<ruby lang="ja">難<rt>むずか</rt></ruby>しい。</div><div class="cn">并不是讨厌日语，只是语法难。</div></div></div>
+<div class="note"><b>辨析／注意：</b>部分否定或解释性否定，不等于「わけがない」的不可能。</div>
+</div></details><details class="card" data-num="79" data-term="かねない／おそれがある" id="other-g79"><summary><span lang="ja">かねない／おそれがある</span><span class="number">原 #079</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋かねない；V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／N＋の＋おそれがある</span></div>
+<div class="field"><b>核心意思</b><span>有可能……；有……的危险。</span></div>
+<div class="field"><b>理解逻辑</b><span>两者都预测不良结果；「かねない」较直接，「おそれがある」更像正式风险提示。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">事故<rt>じこ</rt></ruby>を<ruby lang="ja">起<rt>お</rt></ruby>こしかねない。</div><div class="cn">有可能引发事故。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">川<rt>かわ</rt></ruby>が<ruby lang="ja">氾濫<rt>はんらん</rt></ruby>するおそれがある。</div><div class="cn">河流有泛滥的危险。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「かねない」通常接不好的结果；不要与「かねる」混淆。</div>
+</div></details><details class="card" data-num="88" data-term="がたい" id="other-g88"><summary><span lang="ja">がたい</span><span class="number">原 #088</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋がたい</span></div>
+<div class="field"><b>核心意思</b><span>难以……；难以接受、相信、理解或原谅。</span></div>
+<div class="field"><b>理解逻辑</b><span>常用于心理、判断和价值评价层面，不是单纯体力上做不到。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>の<ruby lang="ja">説明<rt>せつめい</rt></ruby>は<ruby lang="ja">理解<rt>りかい</rt></ruby>しがたい。</div><div class="cn">他的解释难以理解。</div></div><div class="ex"><div class="jp" lang="ja">その<ruby lang="ja">行為<rt>こうい</rt></ruby>は<ruby lang="ja">許<rt>ゆる</rt></ruby>しがたい。</div><div class="cn">那种行为难以原谅。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常搭配「<ruby lang="ja">信<rt>しん</rt></ruby>じる・<ruby lang="ja">理解<rt>りかい</rt></ruby>する・<ruby lang="ja">許<rt>ゆる</rt></ruby>す・<ruby lang="ja">想像<rt>そうぞう</rt></ruby>する」。</div>
+</div></details><details class="card" data-num="89" data-term="わけにはいかない" id="wake-g89"><summary><span lang="ja">わけにはいかない</span><span class="number">原 #089</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋わけにはいかない</span></div>
+<div class="field"><b>核心意思</b><span>不能……；不能不……。</span></div>
+<div class="field"><b>理解逻辑</b><span>受责任、身份、道义或现实关系约束，不是能力不足。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">試験<rt>しけん</rt></ruby>が<ruby lang="ja">近<rt>ちか</rt></ruby>いので<ruby lang="ja">遊<rt>あそ</rt></ruby>びに<ruby lang="ja">行<rt>い</rt></ruby>くわけにはいかない。</div><div class="cn">考试临近，不能出去玩。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">約束<rt>やくそく</rt></ruby>したから<ruby lang="ja">行<rt>い</rt></ruby>かないわけにはいかない。</div><div class="cn">既然约好了，就不能不去。</div></div></div>
+<div class="note"><b>辨析／注意：</b>肯定形“不能做”；否定形“不能不做”，方向相反。</div>
+</div></details><details class="card" data-num="90" data-term="かねる" id="other-g90"><summary><span lang="ja">かねる</span><span class="number">原 #090</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋かねる</span></div>
+<div class="field"><b>核心意思</b><span>难以……；不能……（婉转拒绝或表示立场上无法处理）。</span></div>
+<div class="field"><b>理解逻辑</b><span>出于立场、规则、顾虑或礼貌，表示无法接受或执行。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">そのご<ruby lang="ja">要望<rt>ようぼう</rt></ruby>にはお<ruby lang="ja">応<rt>こた</rt></ruby>えしかねます。</div><div class="cn">恕难满足您的要求。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常见于正式表达；「かねない」是“可能发生坏事”，不要混淆。</div>
+</div></details><details class="card" data-num="91" data-term="ようがない" id="other-g91"><summary><span lang="ja">ようがない</span><span class="number">原 #091</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋ようがない</span></div>
+<div class="field"><b>核心意思</b><span>没有办法……；无从……。</span></div>
+<div class="field"><b>理解逻辑</b><span>缺少方法、信息或条件，因此无法进行。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">連絡<rt>れんらく</rt></ruby><ruby lang="ja">先<rt>さき</rt></ruby>が<ruby lang="ja">分<rt>わ</rt></ruby>からず、<ruby lang="ja">確<rt>たし</rt></ruby>かめようがない。</div><div class="cn">不知道联系方式，无从确认。</div></div></div>
+<div class="note"><b>辨析／注意：</b>重点是没有办法或手段，不是道义上不允许。</div>
+</div></details><details class="card" data-num="92" data-term="得る／得ない" id="other-g92"><summary><span lang="ja"><ruby lang="ja">得<rt>う</rt></ruby>る／<ruby lang="ja">得<rt>え</rt></ruby>ない</span><span class="number">原 #092</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋<ruby lang="ja">得<rt>う</rt></ruby>る（うる／える）・<ruby lang="ja">得<rt>え</rt></ruby>ない（えない）</span></div>
+<div class="field"><b>核心意思</b><span>有可能……；不可能……。</span></div>
+<div class="field"><b>理解逻辑</b><span>讨论某事在逻辑、现实或条件上是否可能发生，不是某个人有没有技能。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">このような<ruby lang="ja">事故<rt>じこ</rt></ruby>は<ruby lang="ja">誰<rt>だれ</rt></ruby>にでも<ruby lang="ja">起<rt>お</rt></ruby>こり<ruby lang="ja">得<rt>う</rt></ruby>る。</div><div class="cn">这种事故谁都有可能遇到。</div></div></div>
+<div class="note"><b>辨析／注意：</b>「<ruby lang="ja">得<rt>う／え</rt></ruby>る」可读「うる／える」；「<ruby lang="ja">得<rt>え</rt></ruby>ない」在此通常读「えない」。</div>
+</div></details><details class="card" data-num="96" data-term="まい／ではあるまいか／ようか～まいか" id="de-g96"><summary><span lang="ja">まい／ではあるまいか／ようか～まいか</span><span class="number">原 #096</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋まい；する→するまい／すまい；V<ruby lang="ja">意向形<rt>いこうけい</rt></ruby>＋か＋V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋まいか</span></div>
+<div class="field"><b>核心意思</b><span>不打算……；大概不会……；要不要……。</span></div>
+<div class="field"><b>理解逻辑</b><span>「まい」可表示否定意志或否定推测；「ようか～まいか」把做与不做并列，表示犹豫。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">もう<ruby lang="ja">二<rt>に</rt></ruby><ruby lang="ja">度<rt>ど</rt></ruby>と<ruby lang="ja">行<rt>い</rt></ruby>くまい。</div><div class="cn">再也不去了。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>は<ruby lang="ja">言<rt>い</rt></ruby>うまい。</div><div class="cn">他大概不会说。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">留学<rt>りゅうがく</rt></ruby>しようかしまいか<ruby lang="ja">迷<rt>まよ</rt></ruby>っている。</div><div class="cn">正在犹豫要不要留学。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料把「まい」说成意志形的否定不准确；它本身就是表示否定意志或推测的表达。</div>
+<div class="jump"></div></div></details><details class="card" data-num="100" data-term="ないわけにはいかない／ざるを得ない" id="negative-g100"><summary><span lang="ja">ないわけにはいかない／ざるを<ruby lang="ja">得<rt>え</rt></ruby>ない</span><span class="number">原 #100</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋わけにはいかない；Vない<ruby lang="ja">形<rt>けい</rt></ruby>去ない＋ざるを<ruby lang="ja">得<rt>え</rt></ruby>ない（する→せざる）</span></div>
+<div class="field"><b>核心意思</b><span>不能不……；不得不……。</span></div>
+<div class="field"><b>理解逻辑</b><span>前者偏责任、社会关系或情理；后者偏外部局势逼迫、没有其他可行选择。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">お<ruby lang="ja">世話<rt>せわ</rt></ruby>になった<ruby lang="ja">人<rt>ひと</rt></ruby>には<ruby lang="ja">礼<rt>れい</rt></ruby>を<ruby lang="ja">言<rt>い</rt></ruby>わないわけにはいかない。</div><div class="cn">对帮助过自己的人不能不道谢。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">電車<rt>でんしゃ</rt></ruby>が<ruby lang="ja">止<rt>と</rt></ruby>まり、<ruby lang="ja">歩<rt>ある</rt></ruby>いて<ruby lang="ja">帰<rt>かえ</rt></ruby>らざるを<ruby lang="ja">得<rt>え</rt></ruby>なかった。</div><div class="cn">电车停运，只好走回家。</div></div></div>
+<div class="note"><b>辨析／注意：</b>两者都可译成“不得不”，但原因结构不同。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="stance"><h2>建议、义务与意愿 <small>· 8 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="93" data-term="しかない／よりほかない" id="shika-g93"><summary><span lang="ja">しかない／よりほかない</span><span class="number">原 #093</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋しかない／よりほかない</span></div>
+<div class="field"><b>核心意思</b><span>只能……；除此之外没有办法。</span></div>
+<div class="field"><b>理解逻辑</b><span>其他选项不可行，只剩前项这个选择。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">電車<rt>でんしゃ</rt></ruby>がないので、<ruby lang="ja">歩<rt>ある</rt></ruby>いて<ruby lang="ja">帰<rt>かえ</rt></ruby>るしかない。</div><div class="cn">没有电车，只能走回去。</div></div></div>
+<div class="note"><b>辨析／注意：</b>表达选择受限，不代表主体喜欢这个选择。</div>
+<div class="jump"></div></div></details><details class="card" data-num="94" data-term="べきだ／べきではない" id="other-g94"><summary><span lang="ja">べきだ／べきではない</span><span class="number">原 #094</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋べきだ／べきではない；する→すべき／するべき</span></div>
+<div class="field"><b>核心意思</b><span>应该……；不应该……。</span></div>
+<div class="field"><b>理解逻辑</b><span>基于责任、原则、规范或合理判断，认为某行为应当或不应当发生。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">約束<rt>やくそく</rt></ruby>は<ruby lang="ja">守<rt>まも</rt></ruby>るべきだ。</div><div class="cn">应该遵守约定。</div></div></div>
+<div class="note"><b>辨析／注意：</b>原资料说不能用于法律法规或具体规定过于绝对；它可以表达原则性主张，法规条文通常直接用规定表达。</div>
+</div></details><details class="card" data-num="95" data-term="（よ）うではないか" id="vol-g95"><summary><span lang="ja">（よ）うではないか</span><span class="number">原 #095</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">意向形<rt>いこうけい</rt></ruby>＋ではないか</span></div>
+<div class="field"><b>核心意思</b><span>让我们……吧；……吧。</span></div>
+<div class="field"><b>理解逻辑</b><span>向听者提出共同采取某行动的呼吁，语气较正式、有号召感。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">力<rt>ちから</rt></ruby>を<ruby lang="ja">合<rt>あ</rt></ruby>わせて<ruby lang="ja">解決<rt>かいけつ</rt></ruby>しようではないか。</div><div class="cn">让我们齐心协力解决吧。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常见于演讲、倡议或正式呼吁，不只限于面向大众。</div>
+</div></details><details class="card" data-num="99" data-term="ないではいられない／ずにはいられない" id="negative-g99"><summary><span lang="ja">ないではいられない／ずにはいられない</span><span class="number">原 #099</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋ではいられない；Vない<ruby lang="ja">形<rt>けい</rt></ruby>去ない＋ずにはいられない（する→せずには）</span></div>
+<div class="field"><b>核心意思</b><span>忍不住……；不由得……。</span></div>
+<div class="field"><b>理解逻辑</b><span>情绪、冲动或反应太强，导致主体无法克制不做该动作。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">その<ruby lang="ja">話<rt>はなし</rt></ruby>を<ruby lang="ja">聞<rt>き</rt></ruby>いて、<ruby lang="ja">笑<rt>わら</rt></ruby>わずにはいられなかった。</div><div class="cn">听了那件事，忍不住笑了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>强调内在冲动，不一定是外部责任。</div>
+</div></details><details class="card" data-num="107" data-term="ことだ：建议" id="koto-g107"><summary><span lang="ja">ことだ：建议</span><span class="number">原 #107</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋ことだ</span></div>
+<div class="field"><b>核心意思</b><span>最好……；应该……。</span></div>
+<div class="field"><b>理解逻辑</b><span>说话者给出做法或原则性建议。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">合格<rt>ごうかく</rt></ruby>したいなら、<ruby lang="ja">毎日<rt>まいにち</rt></ruby><ruby lang="ja">復習<rt>ふくしゅう</rt></ruby>することだ。</div><div class="cn">想合格的话，最好每天复习。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常用于建议，不是简单的“事情”。原资料还提到反讽、感叹语气；这类表达依赖具体上下文，不宜与「ことか」的固定感叹句型混为一谈。</div>
+</div></details><details class="card" data-num="108" data-term="ことだし" id="koto-g108"><summary><span lang="ja">ことだし</span><span class="number">原 #108</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ことだし</span></div>
+<div class="field"><b>核心意思</b><span>因为……；既然……，那么……。</span></div>
+<div class="field"><b>理解逻辑</b><span>把前项作为当前行动或判断的一个理由，后项常接提议、意志或决定。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">みんな<ruby lang="ja">集<rt>あつ</rt></ruby>まったことだし、そろそろ<ruby lang="ja">始<rt>はじ</rt></ruby>めよう。</div><div class="cn">大家都到齐了，差不多开始吧。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常含“眼下这个条件也具备了”的语气。</div>
+</div></details><details class="card" data-num="110" data-term="ことはない" id="koto-g110"><summary><span lang="ja">ことはない</span><span class="number">原 #110</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>＋ことはない</span></div>
+<div class="field"><b>核心意思</b><span>没必要……；用不着……。</span></div>
+<div class="field"><b>理解逻辑</b><span>否定某个动作的必要性，常用于安慰、劝阻或说明没有必要做到那一步。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">そんなに<ruby lang="ja">心配<rt>しんぱい</rt></ruby>することはない。</div><div class="cn">没必要那么担心。</div></div></div>
+<div class="note"><b>辨析／注意：</b>与「ないわけにはいかない」方向相反。</div>
+</div></details><details class="card" data-num="116" data-term="たいものだ／ないもの（だろう）か" id="negative-g116"><summary><span lang="ja">たいものだ／ないもの（だろう）か</span><span class="number">原 #116</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>Vます<ruby lang="ja">形<rt>けい</rt></ruby>去ます＋たいものだ；Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋もの（だろう）か</span></div>
+<div class="field"><b>核心意思</b><span>真希望……；难道不能……吗。</span></div>
+<div class="field"><b>理解逻辑</b><span>前者表达带感慨的强烈愿望；后者以否定疑问表达愿望、遗憾或寻求办法。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">いつか<ruby lang="ja">世界<rt>せかい</rt></ruby><ruby lang="ja">中<rt>ちゅう</rt></ruby>を<ruby lang="ja">旅<rt>たび</rt></ruby>してみたいものだ。</div><div class="cn">真希望有一天能环游世界。</div></div><div class="ex"><div class="jp" lang="ja">もっと<ruby lang="ja">簡単<rt>かんたん</rt></ruby>に<ruby lang="ja">説明<rt>せつめい</rt></ruby>できないものだろうか。</div><div class="cn">难道不能解释得更简单些吗？</div></div></div>
+<div class="note"><b>辨析／注意：</b>不一定是真正提问，常含愿望或不满。</div>
+<div class="jump"></div></div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><section class="chapter" id="tone"><h2>常态、反问与感叹 <small>· 5 项</small></h2><div class="fold-controls fold-group" hidden=""><button data-fold="open" type="button">展开本组</button><button data-fold="close" type="button">收起本组</button></div><details class="card" data-num="111" data-term="ことだろうか／ことか" id="koto-g111"><summary><span lang="ja">ことだろうか／ことか</span><span class="number">原 #111</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>疑问词＋<ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ことだろうか／ことか</span></div>
+<div class="field"><b>核心意思</b><span>多么……啊；不知有多么……。</span></div>
+<div class="field"><b>理解逻辑</b><span>用疑问形式加强感叹，常与「どんなに・<ruby lang="ja">何<rt>なん</rt></ruby><ruby lang="ja">度<rt>ど</rt></ruby>・どれほど」呼应。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">どんなにうれしかったことか。</div><div class="cn">当时真是高兴极了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>不是在真正提问，而是加强感情。</div>
+</div></details><details class="card" data-num="112" data-term="ものだ：一般规律、常态" id="mono-g112"><summary><span lang="ja">ものだ：一般规律、常态</span><span class="number">原 #112</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋ものだ</span></div>
+<div class="field"><b>核心意思</b><span>本来就……；一般来说……；常常……。</span></div>
+<div class="field"><b>理解逻辑</b><span>把行为或现象说成普遍规律、常见习惯或一般常识。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">人<rt>ひと</rt></ruby>は<ruby lang="ja">誰<rt>だれ</rt></ruby>でも<ruby lang="ja">失敗<rt>しっぱい</rt></ruby>するものだ。</div><div class="cn">人总是会失败的。</div></div></div>
+<div class="note"><b>辨析／注意：</b>还可表示回忆、感慨或一般规范，要看语境。</div>
+</div></details><details class="card" data-num="113" data-term="ものだ：应该／感慨" id="mono-g113"><summary><span lang="ja">ものだ：应该／感慨</span><span class="number">原 #113</span></summary><div class="copy">
+<div class="field"><b>接续</b><span>V<ruby lang="ja">辞書形<rt>じしょけい</rt></ruby>／Vない<ruby lang="ja">形<rt>けい</rt></ruby>＋ものだ；Aい／Aな＋ものだ</span></div>
+<div class="field"><b>核心意思</b><span>应该……；真是……啊。</span></div>
+<div class="field"><b>理解逻辑</b><span>可用于一般规范，也可用于强烈感叹。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">人<rt>ひと</rt></ruby>の<ruby lang="ja">悪口<rt>わるぐち</rt></ruby>を<ruby lang="ja">言<rt>い</rt></ruby>うものではない。</div><div class="cn">不应该说别人的坏话。</div></div><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">時間<rt>じかん</rt></ruby>が<ruby lang="ja">過<rt>す</rt></ruby>ぎるのは<ruby lang="ja">早<rt>はや</rt></ruby>いものだ。</div><div class="cn">时间过得真快啊。</div></div></div>
+<div class="note"><b>辨析／注意：</b>需要通过句意判断是规范、常态还是感叹。</div>
+</div></details><details class="card" data-num="115" data-term="ものか" id="mono-g115"><summary><span lang="ja">ものか</span><span class="number">原 #115</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ものか；N／Aな＋ものか</span></div>
+<div class="field"><b>核心意思</b><span>绝不……；怎么可能……！</span></div>
+<div class="field"><b>理解逻辑</b><span>用反问形式表达强烈否定或拒绝。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja">こんな<ruby lang="ja">店<rt>みせ</rt></ruby>には<ruby lang="ja">二<rt>に</rt></ruby><ruby lang="ja">度<rt>ど</rt></ruby>と<ruby lang="ja">来<rt>く</rt></ruby>るものか。</div><div class="cn">这种店我绝不会再来了。</div></div></div>
+<div class="note"><b>辨析／注意：</b>语气强烈，常带愤怒、不满或决绝。</div>
+</div></details><details class="card" data-num="117" data-term="ものがある" id="mono-g117"><summary><span lang="ja">ものがある</span><span class="number">原 #117</span></summary><div class="copy">
+<div class="field"><b>接续</b><span><ruby lang="ja">普通形<rt>ふつうけい</rt></ruby>＋ものがある；Aい／Aな＋ものがある</span></div>
+<div class="field"><b>核心意思</b><span>有……的一面；确实令人……；有某种特质。</span></div>
+<div class="field"><b>理解逻辑</b><span>说话者对事物作主观评价，指出它具有明显的感染力或特征。</span></div>
+<div class="examples"><b>例句</b><div class="ex"><div class="jp" lang="ja"><ruby lang="ja">彼<rt>かれ</rt></ruby>の<ruby lang="ja">演奏<rt>えんそう</rt></ruby>には<ruby lang="ja">人<rt>ひと</rt></ruby>を<ruby lang="ja">引<rt>ひ</rt></ruby>きつけるものがある。</div><div class="cn">他的演奏有一种吸引人的力量。</div></div></div>
+<div class="note"><b>辨析／注意：</b>常用于评价作品、行为、人物或现象。</div>
+</div></details><div class="jump"><a href="#top">回分组目录 ↑</a></div></section><footer>底本：<ruby lang="ja">完全<rt>かんぜん</rt></ruby>マスターN2<ruby lang="ja">文法<rt>ぶんぽう</rt></ruby><ruby lang="ja">総<rt>そう</rt></ruby>まとめ；保留原整理编号及中文释义。</footer>
+</main></div></div><script>
+const q=document.querySelector('#search'), status=document.querySelector('#results');
+const cards=[...document.querySelectorAll('details.card')], secs=[...document.querySelectorAll('section.chapter')];
+q.parentElement.hidden=false;
+const norm=s=>s.normalize('NFKC').replace(/[\s~〜～#]/g,'').toLowerCase();
+function search(){
+ const x=norm(q.value);
+ for(const c of cards)c.hidden=!!x && (/^\d+$/.test(x)?Number(c.dataset.num)!==Number(x):!norm(c.dataset.term).includes(x));
+
+ for(const s of secs)s.hidden=![...s.querySelectorAll('.card')].some(c=>!c.hidden);
+ status.textContent=x?'找到 '+cards.filter(c=>!c.hidden).length+' 个索引项':'';
+}
+function openTarget(){
+ const el=document.getElementById(location.hash.slice(1));
+ if(!el)return;
+ if(el.hidden||el.closest('section[hidden]')){q.value='';search();}
+ if(el.matches('details')){el.open=true;el.scrollIntoView({block:'start'});}
+}
+q.addEventListener('input',search);window.addEventListener('hashchange',openTarget);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const target=document.querySelector(a.getAttribute('href'));if(target&&(target.hidden||target.closest('section[hidden]'))){q.value='';search();}});
+openTarget();
+
+for(const group of document.querySelectorAll('.fold-controls'))group.hidden=false;
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-fold]');if(!btn)return;
+ const section=btn.closest('.chapter');
+ for(const card of cards)if(!card.hidden && (!section||section.contains(card)))card.open=btn.dataset.fold==='open';
+});
+const rubyToggle=document.querySelector('#ruby-toggle');
+rubyToggle.addEventListener('click',()=>{
+ const hidden=document.body.classList.toggle('hide-ruby');
+ rubyToggle.setAttribute('aria-pressed',String(!hidden));
+ rubyToggle.textContent=hidden?'显示假名':'隐藏假名';
+});
+let printState;
+window.addEventListener('beforeprint',()=>{printState=cards.map(c=>c.open);cards.forEach(c=>c.open=true);});
+window.addEventListener('afterprint',()=>{if(printState)cards.forEach((c,i)=>c.open=printState[i]);});
+</script></body></html>
