@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N2 考前单词 · 背词版</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --background:#f5f3ee; --surface:#fffefa; --text:#242838; --muted:#626575;
+  --line:#dededc; --accent:#3b4e92; --accent-text:#fff; --wash:#edf0fb;
+  --gold:#775014; --gold-wash:#f9efd8; --shadow:0 12px 38px #24283809;
+  font-family:system-ui,"Microsoft YaHei",sans-serif;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --background:#17191e; --surface:#20232b; --text:#f0f0f5; --muted:#b1b4c4;
+    --line:#3a3e4a; --accent:#b8c6ff; --accent-text:#191e32; --wash:#2d354f;
+    --gold:#f2ca82; --gold-wash:#3b3122; --shadow:none;
+  }
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--background); color:var(--text); line-height:1.55 }
+button,input,select { font:inherit; color:inherit }
+button,summary,select { cursor:pointer }
+button { border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:8px 12px }
+button:hover:not(:disabled), summary:hover { background:var(--wash) }
+button:disabled { cursor:default; opacity:.45 }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+h1,h2,h3,p { margin:0 }
+[lang="ja"] { font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif }
+.shell { max-width:1120px; margin:auto; padding:38px 32px 55px }
+.masthead { display:flex; justify-content:space-between; align-items:baseline; gap:18px; padding-bottom:20px; border-bottom:1px solid var(--line) }
+h1 { font-size:clamp(25px,4vw,38px); font-weight:750; line-height:1.2; letter-spacing:-.035em }
+.total { color:var(--muted); font-size:13px; white-space:nowrap }
+.workspace { display:grid; grid-template-columns:218px minmax(0,1fr); align-items:start; gap:32px; margin-top:24px }
+.sidebar { display:grid; gap:20px; position:sticky; top:20px }
+.searchbox { display:flex; gap:7px; align-items:center; min-height:44px; padding:0 10px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--muted) }
+.searchbox:focus-within { outline:2px solid var(--accent); outline-offset:2px }
+.searchbox input { width:100%; min-width:0; padding:9px 0; outline:none; background:none; border:none; color:var(--text); font-size:14px }
+.searchbox input::placeholder { color:var(--muted); opacity:1 }
+.side-title { margin:0 0 6px 10px; color:var(--muted); font-size:12px; font-weight:620 }
+.category { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:42px; text-align:left; font-size:14px; padding:7px 10px; border:1px solid transparent; background:transparent }
+.category span:last-child { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums }
+.category[aria-pressed="true"] { background:var(--wash); color:var(--accent); font-weight:690 }
+.category[aria-pressed="true"] span:last-child { color:inherit }
+.review-filter { border-top:1px solid var(--line); padding-top:11px }
+.mobile-category { display:none }
+.toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-bottom:16px }
+.segment { display:inline-flex; padding:3px; gap:3px; border:1px solid var(--line); border-radius:10px }
+.segment button { background:transparent; border:1px solid transparent; padding:5px 11px; color:var(--muted); font-size:14px }
+.segment button[aria-pressed="true"] { border-color:var(--line); background:var(--surface); color:var(--text); font-weight:680 }
+.context { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.study-card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow) }
+.card-top { display:flex; justify-content:space-between; align-items:center; padding:16px 22px 0; gap:12px }
+.category-tag { color:var(--muted); font-size:13px }
+.mark { color:var(--muted); white-space:nowrap; font-size:13px }
+.mark[aria-pressed="true"], .mark[aria-pressed="true"]:hover { border-color:transparent; color:var(--gold); background:var(--gold-wash) }
+.mark-star { margin-right:4px; font-size:17px; line-height:1; vertical-align:-1px }
+.word-stage { display:grid; align-content:center; justify-items:center; min-height:184px; padding:24px 20px 35px; text-align:center }
+.study-word { font-size:clamp(38px,7vw,68px); line-height:1.15; font-weight:730; letter-spacing:-.035em; overflow-wrap:anywhere }
+.study-word.long { font-size:clamp(27px,5vw,49px) }
+.reveals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 22px }
+.reveal { display:flex; align-items:center; justify-content:center; gap:9px; min-height:45px; font-size:14px; font-weight:650 }
+.reveal[aria-expanded="true"], .bulk[aria-pressed="true"] { background:var(--wash); color:var(--accent); border-color:var(--accent) }
+kbd { display:inline-block; padding:0 4px; min-width:17px; border:1px solid var(--line); border-radius:4px; color:var(--muted); font:11px/17px system-ui,sans-serif; text-align:center }
+.answers { padding:0 22px }
+.answer { display:grid; grid-template-columns:76px minmax(0,1fr); gap:10px; padding:12px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+.answer:first-of-type { margin-top:8px }
+.answer-label { color:var(--muted); font-size:13px; font-weight:640; padding-top:3px }
+.kana { color:var(--accent); font-size:20px; font-weight:650 }
+.mean-list { margin:0; padding-inline-start:1.25em }
+.mean-list li+li { margin-top:3px }
+.sense+.sense { margin-top:10px }
+.sense-label { color:var(--muted); font-size:12px }
+.sentence { font-size:17px; margin-top:2px }
+.source { white-space:pre-wrap; overflow-wrap:anywhere }
+.note-example { border-left:2px solid var(--line); margin-top:12px; padding-left:10px }
+.extra { display:flex; flex-wrap:wrap; align-items:start; gap:6px 16px; min-height:53px; padding:10px 22px }
+.extra details { min-width:0 }
+.extra details[open] { flex-basis:100% }
+.extra summary,.row-panel summary { color:var(--muted); font-size:13px; padding:5px 0 }
+.extra details>div { font-size:14px; padding:3px 0 8px }
+.navigation { display:grid; grid-template-columns:1fr minmax(0,1.45fr) 1fr; gap:14px; align-items:center; padding:16px 22px; border-top:1px solid var(--line) }
+.navigation button { font-weight:630; font-size:14px; min-height:44px; white-space:nowrap }
+.prev { justify-self:start }
+.next { justify-self:end; background:var(--accent); border-color:var(--accent); color:var(--accent-text) }
+.next:hover:not(:disabled) { background:var(--accent); filter:brightness(.9) }
+.position { text-align:center; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.position progress { width:100%; max-width:126px; height:4px; display:block; margin:6px auto 0; border:0; border-radius:5px; background:var(--line); overflow:hidden; accent-color:var(--accent) }
+progress::-webkit-progress-bar { background:var(--line) }
+progress::-webkit-progress-value { background:var(--accent) }
+.shortcuts { color:var(--muted); font-size:12px; text-align:center; margin-top:13px }
+.shortcuts span { display:inline-block; margin:2px 5px }
+.list-actions { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 15px }
+.list-actions button { font-size:13px; min-height:38px }
+.word-group + .word-group { margin-top:18px }
+.list-heading { font-size:14px; font-weight:680; color:var(--muted); margin:0 0 6px }
+.word-group h2 small { font-size:12px; font-weight:500; margin-left:7px }
+.list-rows { background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+.word-row + .word-row { border-top:1px solid var(--line) }
+.row-head { display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:9px; padding:8px 12px }
+.row-word { justify-self:start; text-align:left; min-width:0; max-width:100%; color:var(--text); border:0; padding:4px 6px; font-size:19px; font-weight:720; overflow-wrap:anywhere }
+.row-head .mark { padding:4px 7px }
+.row-panels { padding:0 16px 8px; display:flex; gap:5px 15px; flex-wrap:wrap }
+.row-panel { min-width:0 }
+.row-panel[open] { flex-basis:100% }
+.row-panel>div { padding:3px 0 8px; overflow-wrap:anywhere }
+.empty { padding:42px 20px; border:1px dashed var(--line); border-radius:12px; text-align:center; color:var(--muted) }
+.empty button { margin-top:14px }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+@media(max-width:760px) {
+  .shell { padding:22px 15px 35px }
+  .masthead { padding-bottom:14px }
+  .workspace { grid-template-columns:minmax(0,1fr); gap:14px; margin-top:14px }
+  .sidebar { position:static; grid-template-columns:minmax(0,1fr) auto; gap:8px }
+  .searchbox { grid-column:1 / -1 }
+  .sidebar nav { display:none }
+  .mobile-category { display:block; min-width:0; padding:7px 6px; border-radius:8px; border:1px solid var(--line); background:var(--surface); font-size:14px }
+  .review-filter { border:0; padding:0 }
+  .review-filter button { border-color:var(--line); background:var(--surface); padding:6px 8px; min-height:39px; gap:5px }
+  .toolbar { margin-bottom:10px }
+  .card-top { padding:13px 13px 0 }
+  .word-stage { min-height:144px }
+  .reveals { margin:0 12px; gap:5px }
+  .answers,.extra,.navigation { padding-left:12px; padding-right:12px }
+  .answer { grid-template-columns:54px minmax(0,1fr) }
+  .navigation { gap:8px }
+  kbd,.shortcuts { display:none }
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <h1>N2 考前单词</h1>
+    <p id="total" class="total"></p>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="查找词条和分类">
+      <label class="searchbox"><span class="sr-only">搜索词条</span><input id="search" type="search" autocomplete="off" placeholder="搜日文、读音或中文"><kbd aria-hidden="true">/</kbd></label>
+      <nav aria-label="词汇分类">
+        <h2 class="side-title">分类</h2>
+        <div id="categories"></div>
+      </nav>
+      <select id="mobile-category" class="mobile-category" aria-label="选择分类"></select>
+      <div class="review-filter"><button id="review-filter" class="category" type="button" aria-pressed="false"><span>☆ 待复习</span><span id="review-count">0</span></button></div>
+    </aside>
+    <div class="main-content">
+      <div class="toolbar">
+        <div class="segment" role="group" aria-label="复习视图">
+          <button type="button" id="study-mode" aria-pressed="true">逐词背诵</button>
+          <button type="button" id="list-mode" aria-pressed="false">词汇列表</button>
+        </div>
+        <p id="context" class="context" role="status"></p>
+      </div>
+      <section id="study" aria-label="逐词背诵" hidden>
+        <article class="study-card" aria-labelledby="study-word">
+          <div class="card-top"><span class="category-tag" id="card-category"></span><button type="button" class="mark" id="study-mark"></button></div>
+          <div class="word-stage"><h2 class="study-word" lang="ja" id="study-word"></h2></div>
+          <div class="reveals" id="reveals" role="group" aria-label="揭晓答案"></div>
+          <div class="answers" id="answers"></div>
+          <div class="extra" id="extra"></div>
+          <div class="navigation">
+            <button type="button" class="prev" id="prev">← 上一词</button>
+            <div class="position"><span id="position"></span><progress id="progress" aria-label="当前词在筛选结果中的位置"></progress></div>
+            <button type="button" class="next" id="next">下一词 →</button>
+          </div>
+        </article>
+        <p class="shortcuts"><span><kbd>←</kbd> <kbd>→</kbd> 翻词</span><span><kbd>空格</kbd> 词义</span><span><kbd>M</kbd> 标记待复习</span></p>
+      </section>
+      <section id="list" aria-label="词汇列表" hidden>
+        <div class="list-actions" id="list-actions" role="group" aria-label="批量揭晓当前结果"></div>
+        <div id="list-groups"></div>
+      </section>
+      <div id="empty" class="empty" hidden><p id="empty-message"></p><button type="button" id="clear">清除筛选</button></div>
+      <p id="announce" class="sr-only" role="status"></p>
+      <noscript>请在启用 JavaScript 的浏览器中打开此文件。</noscript>
+    </div>
+  </div>
+</main>
+<script type="application/json" id="vocabulary">[["一、必备名词",[["経過","けいか",[["经过・进展","事故の経過を詳しく説明してください。"],["（时间）经过","手術から三日が経過した。"]],"",[],""],["要旨","ようし",[["要旨・主旨","講演の要旨を三行でまとめた。"]],"",[],""],["施設","しせつ",[["设施","町に子ども向けの施設ができた。"]],"",[],""],["傾向","けいこう",[["倾向","最近は現金を使わない人が増える傾向にある。"]],"",[],""],["責任","せきにん",[["责任","最後まで自分の仕事に責任を持つ。"]],"",[],""],["本音","ほんね",[["真心话","二人きりになって、ようやく本音を話してくれた。"]],"本音 （ほんね）   真心话",[],""],["建前","たてまえ",[["社交辞令・公开立场","「いつでも遊びに来て」と言ったけれど、あれは建前だよ。"],["公开立场・原则","会社は実力主義を建前としているが、実際には年功序列だ。"]],"建前    たてまえ    社交辞令",[],"本条例句按笔记的「社交辞令」处理。"],["集団","しゅうだん",[["集体","旅行中は集団で行動してください。"]],"",[],""],["節約","せつやく",[["节省","電気代を節約するため、使わない部屋の明かりを消す。"]],"節約　せつやく",[],""],["対策","たいさく",[["对应的方案・对策","熱中症対策として、こまめに水を飲む。"]],"対策　たいさく　对应的方案",[],""],["見積もり","みつもり",[["预算・估价","修理の費用について、店に見積もりをお願いした。"]],"見積もり　预算",[],""],["領収書","りょうしゅうしょ",[["发票（收款凭证）","会社に提出するので、領収書をください。"],["レシート：小票","コンビニでもらったレシートを財布に入れた。"]],"領収書　りょうしゅうしょ　发票（レシート　小票）",[],"按笔记记作「发票」；在日本，它是收款凭证，并不等同于中国的税务发票。"],["起床","きしょう",[["起床","試験の日は六時に起床する。"]],"起床　きしょう",[],""],["ふもと","ふもと",[["山脚","山のふもとに小さな村がある。"]],"ふもと    麓　山脚",[],""],["きっかけ","きっかけ",[["契机","友達の誘いがきっかけで、バイオリンを習い始めた。"]],"きっかけ    契机",[],""],["評判","ひょうばん",[["好评・口碑","あの店は料理が安くておいしいと評判だ。"],["评价（也可不好）","対応が遅く、客の間で評判が悪い。"]],"評判    ひょうばん　好评",[],""],["昼間","ひるま",[["白天","昼間は学校にいるので、連絡は夜にお願いします。"]],"昼間    白天",[],""],["粗筋","あらすじ",[["梗概・概要","映画を見る前に、あらすじだけ読んだ。"]],"粗筋    あらすじ　梗概 大概 概要",[],""],["湿気","しっけ",[["潮湿的空气・湿气","雨の日は部屋に湿気がこもりやすい。"]],"湿気　しっけ　潮湿的空气",[],""]]],["二、必备形容词",[["粗末","そまつ",[["粗糙・简陋的","この椅子は作りが粗末で、少し揺れる。"],["随便对待・糟蹋","食べ物を粗末にしてはいけない。"]],"粗末　そまつ　粗糙的",[],""],["重大","じゅうだい",[["重大的","この判断は今後に重大な影響を与える。"]],"重大　じゅうだい",[],""],["一時的","いちじてき",[["临时的","工事のため、入口を一時的に閉めます。"]],"一時的　いちじてき　临时的",[],""],["危険","きけん",[["危险（な形容词）","雨の日にこの道を通るのは危険だ。"],["危险（名词）","ここには落石の危険がある。"]],"危険　きけん　な形容词/名词",[],""],["楽","らく",[["轻松的・舒服的","この靴なら長時間歩いても楽だ。"]],"楽　らく　轻松的",[],""],["快適","かいてき",[["舒服的・让人放松的","冷房が効いていて、快適に過ごせた。"]],"快適　かいてき　愉快的 放松的 舒服的",[],""],["大まか","おおまか",[["大致的・粗略的","まず旅行のおおまかな日程を決めよう。"]],"大まか　おおまか　大致的 粗略的",[],""],["おおげさ","おおげさ",[["夸张的","少し転んだだけなのに、大げさに騒がないで。"]],"おおげさ　夸张的",[],""],["おおざっぱ","おおざっぱ",[["粗枝大叶的","彼はおおざっぱで、細かいところをよく見落とす。"],["大致的","おおざっぱに計算すると、全部で一万円ぐらいだ。"]],"おおざっぱ　大雑把　粗枝大叶的 丢三落四的",[],""],["おおいに","おおいに",[["大大地（积极语境）","この経験は今後の仕事に大いに役立つだろう。"]],"おおいに　大大的（好）",[],""],["鮮やか","あざやか",[["鲜艳的","窓の外に鮮やかな赤い花が咲いている。"],["鲜活清晰的","あの日の光景は今も鮮やかに思い出せる。"],["漂亮利落的","選手は鮮やかな逆転勝利を収めた。"]],"鮮やか　あざやか　新鲜的 鲜活的 鲜艳的",[],"说颜色或印象鲜明；食材「新鲜」通常用「新鮮」。"],["和やか","なごやか",[["和谐融洽的","食事会は和やかな雰囲気で進んだ。"]],"和やか　なごやか　和谐的",[],""],["清らか","きよらか",[["清澈的","山の奥では清らかな水が流れている。"],["纯洁的","祖母はその子の清らかな心をほめた。"]],"清らか　きよらか　清澈的",[],""],["軽やか","かろやか",[["轻盈的","踊り手は軽やかな足取りで舞台に出てきた。"],["関連：軽い（かるい）","このかばんは見た目より軽い。"]],"軽やか　かろやか　轻松的 轻盈的　（軽い　かるい）",[],""],["穏やか","おだやか",[["平静的","今日は風もなく、海は穏やかだ。"],["温和的","先生は穏やかな口調で話した。"]],"穏やか　おだやか",[],""],["独特","どくとく",[["独特的","この店のカレーには独特の香りがある。"]],"独特　どくとく",[],""],["簡潔","かんけつ",[["简洁的","結論を先に、簡潔に説明してください。"]],"簡潔　かんけつ",[],""],["手軽","てがる",[["简易的・方便的","この料理は材料が少なく、手軽に作れる。"]],"手軽　てがる　简易的",[],""],["恐ろしい","おそろしい",[["可怕的","真夜中に恐ろしい夢を見た。"]],"恐ろしい　おそろしい",[],""],["険しい","けわしい",[["陡峭的","山頂に向かう道は想像以上に険しかった。"],["严峻的・表情严厉","知らせを聞いて、父の表情が険しくなった。"]],"険しい　けわしい　陡峭的",[],""],["逞しい","たくましい",[["坚强的","失敗しても挑戦を続ける彼は、精神的にたくましい。"],["健壮的","彼はたくましい腕で荷物を持ち上げた。"]],"逞しい　たくましい　坚强的",[],""],["勇ましい","いさましい",[["勇敢的・英勇的","彼女は勇ましく先頭に立ち、皆を導いた。"]],"勇ましい　いさましい　勇敢的",[],""],["喧しい","やかましい",[["吵闹的","外がやかましくて勉強に集中できない。"],["讲究、管得严","祖父は食事の作法にやかましい。"]],"喧しい　やかましい",[],""],["騒がしい","さわがしい",[["吵闹、不得安静","休み時間になると廊下が騒がしくなる。"]],"騒がしい　さわがしい",[],""],["騒々しい","そうぞうしい",[["嘈杂的","店内が騒々しくて、相手の声が聞こえない。"]],"騒々しい　そうぞうしい",[],""],["著しい","いちじるしい",[["显著的","今年は売上の伸びが著しい。"]],"著しい　いちじるしい",[],""],["鋭い","するどい",[["尖锐锋利的","刃先が鋭いので、手を切らないように。"],["敏锐的","彼女は矛盾に気づき、鋭い質問をした。"]],"鋭い　するどい",[],""],["くどい","くどい",[["麻烦得让人嫌烦（说得太多）","同じ説明を何度も繰り返すと、くどく感じる。"],["口味过浓腻","このソースは味がくどくて、少しで十分だ。"]],"くどい　麻烦的",[],""],["やっかい","やっかい",[["繁琐的・棘手的","手続きがやっかいで、書類を集めるだけで一週間かかった。"]],"やっかい     繁琐的",[],""],["面倒くさい","めんどうくさい",[["麻烦的","毎回パスワードを入力するのは面倒くさい。"]],"面倒くさい    麻烦的",[],""],["余計","よけい",[["额外的・另外的","交通費が予定より千円余計にかかった。"],["多余的","余計なことまで言わないで。"],["反而更加","説明を聞いて余計に分からなくなった。"]],"余計　よけい　额外的 另外的",[],""],["相応しい","ふさわしい",[["合适的","式にふさわしい服を選んだ。"]],"相応しい　ふさわしい　合适的",[],""],["図々しい","ずうずうしい",[["厚脸皮的・臭不要脸的","遅刻したのに席まで取っておけと言うなんて、図々しい。"]],"図々しい　ずずしい　厚脸皮的 臭不要脸的",[],"读音用「ずうずうしい」，原笔记照录。"],["厚かましい","あつかましい",[["厚脸皮的・臭不要脸的","初対面でお金を貸してくれと言うなんて、厚かましい。"]],"厚かましい　あつかましい　厚脸皮的 臭不要脸的",[],""],["しつこい","しつこい",[["纠缠不休的","断ったのに何度も誘ってくるなんて、しつこい。"],["难以消除","この汚れはしつこくて、一度洗っただけでは落ちない。"]],"しつこい　纠缠不休的",[],""],["激しい","はげしい",[["激烈的","両チームは最後まで激しい攻防を続けた。"],["风势猛烈","夜になって風がますます激しくなった。"]],"激しい　はげしい　激烈     风大（つよい）",[],""],["軽い","かるい",[["轻的","この荷物は軽いから一人で運べる。"],["轻微的","転んだが、軽いけがで済んだ。"],["简单、不费力","夕方に軽い運動をする。"]],"軽い　かるい",[],""],["丁寧","ていねい",[["仔细地","先生が答え方を丁寧に説明してくれた。"],["礼貌的","店員の丁寧な対応が印象に残った。"]],"丁寧　仔细地 礼貌的",[],""],["細かい","こまかい",[["零碎的・细小的","細かいお金がなくて、自販機が使えなかった。"],["细致的","先生は間違いの原因を細かく説明してくれた。"],["細い（ほそい）：细的","細い糸が途中で切れた。"]],"細かい　こまかい　零碎的    細い（ほそい） 细的",[],""],["心細い","こころぼそい",[["心里没底的","初めての土地で一人きりになり、心細かった。"],["参考：心強い（こころづよい）","一緒に来てくれるなら心強い。"]],"心細い　こころぼそい　心里没底的       心図良い  心里有底气的",[],"原笔记的「心図良い」不作背诵词形；想表达有依靠、心里有底，可以用「心強い」。"]]],["三、必备副词",[["おそらく","おそらく",[["恐怕・大概","この雲なら、おそらく夕方には雨が降るだろう。"]],"おそらく　恐怕",[],""],["かえって","かえって",[["反而","早く終わらせようと急いだら、かえって時間がかかった。"]],"かえって    反而",[],""],["あえて","あえて",[["敢于、明知不易仍做","反対されると分かっていたが、あえて意見を言った。"],["特意","あえて一つ選ぶなら、この案だ。"]],"あえて    敢于...",[],""],["つい","つい",[["不小心・不经意地","試験前なのに、ついスマホを見てしまった。"]],"つい    不小心的 不经意的",[],""],["ついに","ついに",[["终于","何度も失敗したが、ついに実験に成功した。"]],"ついに    终于",[],""],["もともと","もともと",[["本来","もともと甘い物が好きではない。"]],"もともと    本来",[],""],["いっそう","いっそう",[["更加","練習を続けると、いっそう自信がついた。"]],"いっそう    更加  =もっと",[],""],["いっそ","いっそ",[["干脆","どうせ直らないなら、いっそ新しいのを買おう。"]],"いっそ　干脆",[],""],["むしろ","むしろ",[["与其说……不如说……","彼はおとなしいというより、むしろ慎重だ。"]],"むしろ    ~というより~むしろ     与其说 不如说",[],""],["必ずしも","かならずしも",[["不见得（とは限らない）","高い物が必ずしも長持ちするとは限らない。"],["不一定（わけではない）","反対した人が必ずしも計画に不満なわけではない。"]],"必ずしも    一般呼应 とは限らない/わけではない",[],""],["さっと","さっと",[["一下子、迅速地","机の上をさっと拭いて、客を迎えた。"],["突然、忽地","さっと風が吹いて、紙が飛んだ。"]],"さっと　一下子的 突然的",[],""],["少なくとも","すくなくとも",[["至少","駅まで歩いて少なくとも二十分はかかる。"]],"少なくとも    至少",[],""],["とっくに","とっくに",[["早就","バスはとっくに出てしまったよ。"]],"とっくに    早就...",[],""],["とりわけ","とりわけ",[["特别、尤其","春の花はどれも好きだが、とりわけ桜が好きだ。"]],"とりわけ    特别",[],""],["ちっとも","ちっとも",[["一点也不","何度聞いても、ちっとも分からない。"]],"ちっとも    ない　一点也不",[],""],["なるべく","なるべく",[["尽可能地","なるべく早く返事をください。"]],"なるべく    ≈　できるだけ　尽可能地",[],""],["なんとなく","なんとなく",[["总觉得","なんとなく今日はいいことがありそうだ。"],["没什么特别理由","なんとなくその店に入った。"]],"なんとなく　总觉得",[],""],["なにげなく","なにげなく",[["无意间、不经意地","何気なく開いた本に、探していた答えが載っていた。"]],"なにげなく    何気なく　无意间的 不经意的",[],""],["案の定","あんのじょう",[["果然、意料之中","雲行きが怪しかったが、案の定、帰り道で雨に降られた。"]],"案の定    意料之中",[],""],["たちまち","たちまち",[["不一会儿、立刻","その知らせはたちまち町中に広まった。"]],"たちまち    不一会 立刻 马上",[],""],["着々と","ちゃくちゃくと",[["有条不紊地","新しいホールの建設は着々と進んでいる。"]],"着々と   ちゃくちゃくと　　有条不紊地",[],""]]],["四、必备动词",[["逃げる","にげる",[["逃跑","猫は物音を聞いてすぐに逃げた。"],["逃避","失敗が怖いからといって、責任から逃げてはいけない。"]],"逃げる    にげる",[],""],["逃す","のがす",[["放跑","捕まえた魚を川に逃した。"],["错过","迷っているうちに、応募するチャンスを逃した。"],["関連：見逃す","チャンスを見逃さないように、毎日募集情報を確認する。"]],"逃す　のがす　放跑　　チャンスを見逃す",["チャンスを見逃す"],""],["備える","そなえる",[["为……做准备","台風に備えて水を買っておいた。"],["配备","この部屋には非常用のライトが備えてある。"]],"備える　そなえる",[],""],["争う","あらそう",[["争抢","二人は土地の所有権を争っている。"],["争执","ささいなことで兄弟が争った。"]],"",[],""],["競う","きそう",[["较量","二人の選手が金メダルを目指して競い合った。"]],"",[],""],["戦う","たたかう",[["作战、交战","兵士たちは村を守るために戦った。"]],"",[],""],["奪う","うばう",[["夺走","男は鞄を奪って逃げた。"],["吸引、占据","見事な演奏に心を奪われた。"]],"奪う　うばう",[],""],["庇う","かばう",[["庇护","自分のせいなのに、姉が私をかばってくれた。"],["保护伤处","痛めた足をかばいながらゆっくり歩いた。"]],"庇う　かばう　庇护",[],""],["担う","になう",[["承担、担任","若い世代が地域の未来を担う。"]],"担う　になう　担任 承担",[],""],["揃う","そろう",[["集齐了","これで料理に必要な材料が全部揃った。"],["整齐一致","並んだ子どもたちの足並みが揃っている。"]],"揃う　そろう　集齐了",[],""],["扱う","あつかう",[["处理","この窓口では個人情報を慎重に扱う。"],["当成……对待","この店は小学生まで子供として扱います。"],["经营、销售","この店では中古の楽器を扱っている。"]],"扱う　あつかう　处理　　子供としてあつかります",["子供としてあつかいます"],""],["従う","したがう",[["跟从","犬は飼い主に従って歩いた。"],["听从","係員の指示に従ってください。"],["したがって：因此","雨が強まってきた。したがって、試合は中止とします。"],["随着、伴随（に従って）","山を登るに従って、気温が下がってきた。"]],"従う　したがう　跟从 听从 （したがって　因此（因为所以的所以））",[],""],["促す＝催促する","うながす／さいそくする",[["促使、敦促（促す）","先生は生徒に自分の意見を言うよう促した。"],["催促（催促する）","締切が過ぎたので、書類の提出を催促した。"]],"促す＝催促する　うながす　=　さいそくする",[],"笔记的并列保留；「促す」范围更广，后者常用于催对方做尚未做的事。"],["催す＝開催する","もよおす／かいさいする",[["举办（催す）","卒業生のために歓迎会を催した。"],["举办（開催する）","来月、この会場で写真展を開催する。"],["产生感觉（催す）","暖かい部屋に入ると眠気を催した。"]],"催す＝開催する　もよおす　行う（おこなう） 举办",[],""],["省く","はぶく",[["省去","時間がないので、細かい説明は省きます。"],["去除","手順を減らせば無駄な作業を省ける。"]],"省く    はぶく",[],""],["略す","りゃくす",[["略去","同じ名前が続くので、二回目から姓を略す。"]],"略す　りゃくす",[],""],["省略する","しょうりゃくする",[["省略","字数が足りないので、不要な例を省略した。"]],"",[],""],["抱える","かかえる",[["有负面问题在身","あの会社は深刻な人手不足を抱えている。"],["抱在怀里","子どもは大きなぬいぐるみを抱えて眠った。"]],"抱える　かかえる　通常 有负面问题",[],""],["抱く","だく／いだく",[["抱着（だく）","母親は泣いている赤ちゃんを抱いた。"],["心怀（いだく）","彼は子どものころから宇宙への憧れを抱いていた。"]],"抱く　だく / いだく",[],""],["辿り着く","たどりつく",[["历经艰难终于到达","地図を頼りに、暗くなる前に山小屋に辿り着いた。"],["终于得出","何度も検討を重ね、ようやく結論に辿り着いた。"]],"辿り着く　たどりつく　历经艰难 终于到达",[],""],["取り上げる","とりあげる",[["刊登、作为话题报道","地元の新聞がこの問題を取り上げた。"],["提起并强调","会議では特に安全性の問題を取り上げた。"],["夺走、没收","授業中に使ったスマホを先生に取り上げられた。"]],"取り上げる　とりあげる　刊登 强调",[],""],["取り組む","とりくむ",[["致力于、认真处理","地域全体でごみの削減に取り組んでいる。"],["関連：力を入れる","この学校は音楽教育に力を入れている。"]],"取り組む　とりくむ　致力于　力を入れる　（ちから）",["力を入れる"],""],["取り掛かる","とりかかる",[["着手做","材料がそろったので、さっそく作業に取り掛かった。"]],"取り掛かる　着手做...",[],""],["追い出す","おいだす",[["驱逐、赶出去","店員は騒いでいた客を店から追い出した。"]],"追い出す    おいだす　驱逐 追赶",[],""],["問い合わせる","といあわせる",[["咨询","料金については、直接事務局に問い合わせてください。"]],"問い合わせる　といあわせる　咨询",[],""],["振り向く","ふりむく",[["转向、回头","名前を呼ばれて、思わず振り向いた。"]],"振り向く　ふりむく　转向",[],""],["振り返る","ふりかえる",[["回顾","卒業式で三年間の学校生活を振り返った。"],["回头看","駅の出口で一度振り返り、友達に手を振った。"]],"振り返る　ふりかえる　回顾",[],""],["打ち合わせる","うちあわせる",[["商议、事先商量","本番の段取りを明日スタッフと打ち合わせる。"]],"打ち合わせる　うちあわせる　商议",[],""],["打ち明ける","うちあける",[["吐露、倾诉、坦白","長い間隠していた悩みを親友に打ち明けた。"]],"打ち明ける　うちあける    吐露 倾诉 坦白",[],""],["打ち消す","うちけす",[["否认，打消","本人はそのうわさをすぐに打ち消した。"],["抵消","逆向きの波が重なると、互いに打ち消し合うことがある。"]],"打ち消す　うちけす　打消",[],""],["思いかける","おもいかける／おもいがけない",[["没想到、出乎意料的（常见形：思いがけない）","旅行先で思いがけない再会があった。"]],"思いかける　おもいかける　一般情况下是　思いがけない　没想到 出乎意料的    肯定形式常见下一条",[],""],["思いつく","おもいつく",[["想得到，想到","散歩をしているうちに、新しい方法を思いついた。"]],"思いつく    想得到",[],""],["思い込む","おもいこむ",[["深深地以为、误以为","今日が休みだと思い込んで、店に行かなかった。"]],"思い込む　深深的以为  误会",[],""],["削る","けずる",[["削减","予算が足りないので、広告費を少し削った。"],["刮削","木を削って、小さな笛を作った。"]],"削る    けずる　削减",[],""],["傾く","かたむく",[["倾倒、倾斜","強い風で家の前の木が傾いた。"],["倾向某方","説明を聞いて、気持ちが賛成の方に傾いた。"]],"傾く　かたむく　倾倒",[],""],["偏る","かたよる",[["偏颇、不均衡","好きな物だけ食べると栄養が偏る。"]],"偏る　かたよる　偏颇",[],""],["重ねる","かさねる",[["重叠、叠放","読み終えた本を机の上に重ねた。"],["多次积累","何度も実験を重ね、ようやく原因が分かった。"]],"重ねる　かさねる　重叠",[],""],["まとめる","まとめる",[["总结","聞き取った内容を短くまとめてください。"],["归拢在一起","必要な書類を一つのファイルにまとめた。"]],"まとめる　纏める　总结",[],""],["認める","みとめる",[["承认","自分の間違いを認めて、みんなに謝った。"],["认可、准许","学校は特別な場合に限り、早退を認めている。"]],"認める　みとめる",[],""],["求める","もとめる",[["寻求","一人で決めずに、先生に助言を求めた。"],["要求","係員は全員に身分証の提示を求めた。"],["求得","三角形の面積を求めなさい。"]],"求める　もとめる",[],""],["務める","つとめる",[["担任","次の会議では私が司会を務める。"]],"務める　つとめる",[],""],["保つ","たもつ",[["保持","この装置は室内を一定の温度に保つ。"]],"保つ　たもつ　保持",[],""],["もたらす","もたらす",[["带来（影响）","新しい制度は地域に大きな影響をもたらした。"],["带来好处","観光客の増加は町に利益をもたらした。"]],"もたらす　带来       影響をもたらす",["影響をもたらす"],""],["来たす","きたす",[["带来不利影响、造成阻碍","睡眠不足は翌日の勉強に支障をきたす。"]],"来たす　きたす　带来...的影响（阻碍）  支障（ししょう）をきたす",["支障（ししょう）をきたす"],""],["基づく","もとづく",[["基于","その結論は実際のデータに基づいている。"]],"基づく  　もとずく　基于",[],"假名写作「もとづく」，保留「づ」。"],["防ぐ","ふせぐ",[["预防、阻止","事故を防ぐために、作業前に道具を点検する。"]],"防ぐ　ふせぐ　预防",[],""],["妨げる","さまたげる",[["妨碍","工事の音が集中を妨げる。"]],"妨げる　さまたげる　妨碍",[],""],["捉える","とらえる",[["捕捉","カメラが鳥の飛び立つ瞬間を捉えた。"],["理解、把握","筆者が一番言いたいことを正確に捉える。"]],"捉える　とらえる　捕捉 更多的是理解",[],""],["掴む","つかむ",[["握紧","転ばないように手すりをしっかり掴んだ。"],["把握、掌握","何度か練習して、弓の持ち方のこつを掴んだ。"]],"掴む　つかむ　握紧",[],""],["控える","ひかえる",[["控制、节制","医師に言われて甘い物を控えている。"],["临近","本番を明日に控え、最後の練習をした。"],["记下来","予約番号を手帳に控えておいた。"]],"控える　ひかえる　控制",[],""],["抑える","おさえる",[["压抑、抑制","彼女は怒りを抑えて冷静に答えた。"],["控制在某范围","今月は外食を減らして出費を抑えた。"]],"抑える　おさえる　压抑",[],""],["救う","すくう",[["救助","消防士が火事の現場から子どもを救った。"],["使感到宽慰","友達の言葉に救われた。"]],"救う　すくう",[],""],["狂う＝乱れる","くるう／みだれる",[["失常、不准（狂う）","温度の変化で時計が狂った。"],["变乱、紊乱（乱れる）","大雪で電車のダイヤが乱れた。"]],"狂う＝乱れる　くるう　みだれる",[],""],["除く","のぞく",[["排除、不包括","日曜日を除く毎日、図書館は開いている。"],["去除","水に浮かんだごみをすくって除く。"]],"除く　のぞく",[],""],["探る","さぐる",[["摸索","暗い部屋で壁を探ってスイッチを見つけた。"],["探查","まず話を聞いて、問題の原因を探った。"]],"探る　さぐる",[],""],["整える","ととのえる",[["整备、使就绪","本番に向けて機材を整えた。"],["整理好","鏡の前で髪を整えた。"]],"整える　ととのえる    整备",[],""],["衰える","おとろえる",[["衰老、衰退","運動をしないと年齢とともに筋力が衰える。"]],"衰える　おとろえる　衰老",[],""]]],["五、必备外来语",[["シリーズ","シリーズ",[["系列","この小説は全部で五冊のシリーズだ。"]],"",[],""],["ブランド","ブランド",[["品牌","このブランドの靴は長時間歩いても疲れにくい。"]],"",[],""],["チャージ","チャージ",[["充值","改札を通る前にICカードに千円チャージした。"],["附加费用","この店では夜八時以降、席のチャージがかかる。"]],"",[],""],["チャレンジ","チャレンジ",[["挑战、尝试","今年は初めて作曲にチャレンジする。"]],"",[],""],["シンボル","シンボル",[["象征、标志","この塔は町のシンボルになっている。"]],"",[],""],["シンプル","シンプル",[["简单、简洁","説明はもっとシンプルでいい。"]],"",[],""],["インパクト","インパクト",[["冲击力、留下强烈印象","曲の冒頭は短いのにインパクトがある。"]],"",[],""],["リスク","リスク",[["风险","悪天候で出発するのはリスクが高い。"]],"",[],""],["プロジェクト","プロジェクト",[["项目","新しい商品を開発するプロジェクトに参加した。"]],"",[],""],["コメント","コメント",[["评论、意见","動画に感想のコメントを残した。"],["回应、表态","会社はこの件についてコメントを控えた。"]],"",[],""],["メッセージ","メッセージ",[["消息","着いたらメッセージを送ってね。"],["传达的信息","この映画には平和を願うメッセージが込められている。"]],"",[],""],["カリキュラム","カリキュラム",[["课程安排、课程体系","入学前に一年目のカリキュラムを確認した。"]],"",[],""]]],["六、拟声拟态词",[["じめじめ","じめじめ",[["湿漉漉、潮乎乎","梅雨の時期は部屋がじめじめする。"]],"",[],""],["びしょびしょ","びしょびしょ",[["湿透","急な雨で靴下までびしょびしょになった。"]],"",[],""],["じっと","じっと",[["一动不动","写真を撮るから、そこでじっとしていて。"],["目不转睛","猫が窓の外をじっと見つめている。"]],"",[],""],["ぼんやり","ぼんやり",[["模模糊糊","霧の向こうに山がぼんやりと見えた。"],["发呆、走神","寝不足で授業中ずっとぼんやりしていた。"]],"",[],""],["のんびり","のんびり",[["悠闲地","休みの日は家でのんびり本を読む。"]],"",[],""],["たっぷり","たっぷり",[["充足、满满地","お湯をたっぷり沸かしておいた。"]],"",[],""],["すっかり","すっかり",[["完全、彻底","約束の時間をすっかり忘れていた。"]],"",[],""],["べたべた","べたべた",[["黏糊糊","ジュースをこぼして机がべたべただ。"],["亲昵地黏着","子犬は飼い主にべたべた甘えている。"]],"",[],""],["くたくた","くたくた",[["累瘫","一日中歩いてくたくたになった。"],["煮得软烂","野菜をくたくたになるまで煮込んだ。"]],"",[],""],["ぎっしり","ぎっしり",[["塞得满满当当","棚には本がぎっしり並んでいる。"]],"",[],""],["かさかさ","かさかさ",[["干燥、粗糙","冬になると手がかさかさになる。"],["窸窣声","庭の落ち葉が風でかさかさ鳴っている。"]],"",[],""],["ぎりぎり","ぎりぎり",[["险些来不及、踩线","提出期限ぎりぎりにレポートを出した。"],["勉强够用、到极限","今月は生活費がぎりぎりだ。"],["嘎吱声（咬紧）","悔しくて歯をぎりぎりと鳴らした。"]],"",[],""],["そろそろ","そろそろ",[["差不多该……了","もう十時だし、そろそろ帰ろう。"],["小心慢慢地","床がぬれているので、そろそろと歩いた。"]],"",[],""],["うろうろ","うろうろ",[["来回徘徊、瞎转","出口が見つからず、駅の中をうろうろした。"]],"",[],""],["ぶらぶら","ぶらぶら",[["随便逛","予定が空いたので、商店街をぶらぶら歩いた。"],["晃荡","椅子に座って足をぶらぶらさせた。"]],"",[],""],["ねばねば","ねばねば",[["黏稠、拉丝","納豆を混ぜるとねばねばする。"]],"",[],""],["からから","からから",[["干透、干渴","水を飲まずに歩いたので、喉がからからだ。"],["干物哗啦的轻响","空き缶が風でからからと転がった。"]],"",[],""],["ぴりぴり","ぴりぴり",[["刺痛、火辣辣","辛いスープで舌がぴりぴりする。"],["气氛紧张","本番の直前で楽屋の空気がぴりぴりしていた。"]],"",[],""],["ぺらぺら","ぺらぺら",[["流利地","彼女はフランス語をぺらぺら話す。"],["薄得没质感","このバッグは生地がぺらぺらだ。"],["随口说漏","秘密を人前でぺらぺらしゃべらないで。"]],"",[],""],["わくわく","わくわく",[["期待得兴奋","初めての海外旅行を前にわくわくしている。"]],"",[],""]]],["七、阅读逻辑词汇（考前补充）",[["つまり","つまり",[["也就是说：换一种说法","彼は母の弟だ。つまり、私のおじに当たる。"],["总结","値段も安く駅からも近い。つまり、ここが一番条件に合っている。"]],"つまり　也就是说（换一种说法、总结）",[],""],["要するに","ようするに",[["总而言之，归纳重点","時間も人手も足りない。要するに、今のやり方では間に合わない。"]],"要するに　ようするに　总而言之（归纳重点）",[],""],["そもそも","そもそも",[["说到底，从根本上说","使い方の前に、そもそもこの機能が必要なのか考えよう。"]],"そもそも　说到底、从根本上说（回到问题起点）",[],""],["もっとも","もっとも",[["不过（补充限制）","誰でも参加できる。もっとも、会場に入れるのは先着五十名までだ。"]],"もっとも　不过、话虽如此（补充限制或例外）",[],""],["ただし","ただし",[["但是、但须注意（条件或例外）","資料は自由に使ってよい。ただし、外部には公開しないこと。"]],"ただし　但是、但须注意（附加条件或例外）",[],""],["とはいえ","とはいえ",[["虽说如此，承认后转折","駅から近いとはいえ、雨の日に歩くのは大変だ。"]],"とはいえ　虽说如此、不过（承认前文后转折）",[],""],["ところが","ところが",[["然而、没想到","すぐに直ると思っていた。ところが、修理に一週間もかかった。"]],"ところが　然而、没想到（与预期相反）",[],""],["それにもかかわらず","それにもかかわらず",[["尽管如此、却","彼には十分な時間があった。それにもかかわらず、準備をしなかった。"]],"それにもかかわらず　尽管如此、却（让步转折）",[],""],["一方","いっぽう",[["另一方面（对照）","兄は計画を立ててから動く。一方、弟はまず行動する。"],["补充：持续朝一个方向","この町の人口は減る一方だ。"]],"一方　いっぽう　另一方面（对照或补充另一面）",[],"本组背「另一方面」。同一个写法也见于「増える一方だ」，表示持续往一个方向变化。"],["逆に","ぎゃくに",[["反过来、相反","静かにしてほしくて注意したら、逆に部屋が騒がしくなった。"]],"逆に　ぎゃくに　反过来、相反",[],""],["なお","なお",[["另外（接续词）","受付は五時で終了します。なお、電話での予約は四時までです。"],["仍然、尚且（副词）","火は消えたが、周辺にはなお煙が残っている。"]],"なお　另外、尚且（接续词用法：补充说明；副词用法：仍然）",[],""],["しかも","しかも",[["而且（进一步补充）","この店は安い。しかも、駅に近い。"]],"しかも　而且（进一步补充）",[],""],["さらに","さらに",[["更进一步","夜になって、風がさらに強まった。"],["此外","会場には休憩室がある。さらに、無料の給水所も利用できる。"]],"さらに　更进一步、此外",[],""],["そのため","そのため",[["因此（结果）","大雪で道路が閉鎖された。そのため、到着が遅れた。"],["为此（目的）","来年は留学したい。そのために、毎日日本語を勉強している。"]],"そのため　因此、为此（由前文引出结果或目的）",[],""],["その結果","そのけっか",[["结果、因此（实际结果）","毎日短い文章を読んだ。その結果、読む速度が上がった。"]],"その結果　そのけっか　结果、因此（引出实际结果）",[],""],["あくまで","あくまで",[["始终坚持（立场）","彼はあくまで自分の意見を曲げなかった。"],["仅限于（范围）","これはあくまで参考資料で、正式な通知ではありません。"]],"あくまで　始终坚持、仅限于（限定立场或范围）",[],""],["単に","たんに",[["仅仅、单纯地","単に安いという理由だけで選んだわけではない。"]],"単に　たんに　仅仅、单纯地",[],""],["あらかじめ","あらかじめ",[["事先、预先","当日慌てないように、あらかじめ地図を確認しておいた。"]],"あらかじめ　事先、预先",[],""],["いわば","いわば",[["可以说是、打个比方","指揮者は、いわばオーケストラ全体の案内役だ。"]],"いわば　可以说是、打个比方说",[],""],["いわゆる","いわゆる",[["所谓的","彼は、いわゆる「完璧主義者」だ。"]],"いわゆる　所谓的",[],""],["実際","じっさい",[["实际上、事实上","簡単そうに見えたが、実際にやってみると難しかった。"]],"実際　じっさい　实际上、事实上",[],""],["むやみに","むやみに",[["不加考虑地、盲目地","むやみに答えを変えると、かえって間違えることがある。"]],"むやみに　不加考虑地、盲目地",[],""],["すら","すら",[["连……都（举极端例子，加强语气）","急いで家を出たので、水を飲む時間すらなかった。"]],"すら　连……都（举极端例子，加强语气）",[],""],["ほとんど","ほとんど",[["几乎","レポートはほとんど書き終わった。"],["大部分","参加者のほとんどが高校生だった。"],["ほとんど～ない：几乎不……","この辺りでは冬でも雪がほとんど降らない。"]],"ほとんど　几乎、大部分；ほとんど～ない：几乎不……",[],""],["望ましい","のぞましい",[["理想的、值得提倡的","面接には、開始時刻の十分前に着くのが望ましい。"]],"望ましい　のぞましい　理想的、值得提倡的",[],""],["からといって","からといって",[["不能仅凭A就推出B（常与否定呼应）","単語をたくさん知っているからといって、文章の内容がすぐに理解できるとは限らない。"]],"からといって　不能仅凭A就推出B（常与否定呼应）",[],""],["一応","いちおう",[["姑且、暂且先……","雨は降らないと思うけど、一応、傘を持っていこう。"],["大致","仕事の流れは一応理解したが、細かい手順はまだよく分からない。"]],"一応　いちおう　姑且、大致、暂且先……",[],""],["せいぜい","せいぜい",[["充其量、至多","駅から学校までは、歩いてもせいぜい十分だ。"]],"せいぜい　充其量、至多",[],""],["たとえ","たとえ",[["即使（常与ても、でも呼应）","たとえ一度失敗しても、次の機会にもう一度挑戦したい。"]],"たとえ　即使（常与ても、でも呼应）",[],""],["仮に","かりに",[["假设、假如","仮に電車が止まった場合、代わりにバスで会場まで行けますか。"]],"仮に　かりに　假设、假如",[],""],["たまたま","たまたま",[["偶然、碰巧","帰りの電車で、たまたま高校の同級生に会った。"]],"たまたま　偶然、碰巧",[],""],["あまりにも","あまりにも",[["实在太……、过于……","説明があまりにも長くて、何が大事なのか分からなくなった。"]],"あまりにも　实在太……、过于……",[],""]]]]</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+const searchText = value => value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60));
+const sets = JSON.parse($('vocabulary').textContent).map(([title, entries], group) => ({
+  title,
+  label:title.replace(/^[一二三四五六七]、|（考前补充）$/g, ''),
+  words:entries.map(([word, kana, senses, note, examples, tip], index) => ({
+    id:`${group}:${index}`, group, word, kana, senses, note, examples, tip,
+    search:searchText([word, kana, ...senses.map(([meaning]) => meaning), note].join(' '))
+  }))
+}));
+const words = sets.flatMap(set => set.words);
+const validIds = new Set(words.map(word => word.id));
+const markedKey = 'n2-vocab-2026-12-04/marked';
+const sessionKey = 'n2-vocab-2026-12-04/study-v2';
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch { /* The page can still be used when browser storage is unavailable. */ }
+}
+const wordIds = value => new Set(Array.isArray(value) ? value.filter(id => validIds.has(id)) : []);
+const marks = wordIds(load(markedKey, []));
+const saved = load(sessionKey, {});
+const seen = wordIds(saved.seen);
+const panels = [['read','标音','1'], ['mean','词义','2'], ['ex','例句','3']];
+const state = {
+  mode:saved.mode === 'list' ? 'list' : 'study',
+  group:Number.isInteger(saved.group) && sets[saved.group] ? saved.group : -1,
+  only:saved.only === true,
+  current:validIds.has(saved.current) ? saved.current : null,
+  results:[]
+};
+function remember() {
+  save(sessionKey, {mode:state.mode, group:state.group, only:state.only, current:state.current, seen:[...seen]});
+}
+function markButton(button, word) {
+  const marked = marks.has(word.id);
+  button.setAttribute('aria-pressed', marked);
+  button.setAttribute('aria-label', `${marked ? '取消待复习' : '标为待复习'}：${word.word}`);
+  button.innerHTML = `<span class="mark-star" aria-hidden="true">${marked ? '★' : '☆'}</span>${marked ? '已标记' : '待复习'}`;
+}
+function updateCounts() {
+  $('review-count').textContent = marks.size;
+  $('context').textContent = `${state.results.length} 词 · 已翻 ${state.results.filter(word => seen.has(word.id)).length}`;
+}
+function see(word) {
+  if (seen.has(word.id)) return;
+  seen.add(word.id);
+  updateCounts();
+  remember();
+}
+function toggleMark(word, button) {
+  if (marks.has(word.id)) marks.delete(word.id);
+  else marks.add(word.id);
+  save(markedKey, [...marks]);
+  $('announce').textContent = `${word.word}${marks.has(word.id) ? '已标为待复习' : '已移出待复习'}`;
+  if (state.only && !marks.has(word.id)) {
+    const index = state.results.indexOf(word);
+    if (word.id === state.current) state.current = (state.results[index + 1] ?? state.results[index - 1])?.id ?? null;
+    refresh();
+    (state.mode === 'study' && ! $('study').hidden ? $('study-word') : $('review-filter')).focus({preventScroll:true});
+    return;
+  }
+  markButton(button, word);
+  updateCounts();
+}
+function answerContent(word, kind) {
+  if (kind === 'read') return `<p class="kana" lang="ja">${escapeHTML(word.kana)}</p>`;
+  if (kind === 'mean') {
+    const meanings = word.senses.map(([meaning]) => escapeHTML(meaning));
+    return meanings.length === 1 ? `<p>${meanings[0]}</p>` : `<ul class="mean-list">${meanings.map(meaning => `<li>${meaning}</li>`).join('')}</ul>`;
+  }
+  if (kind === 'note' || kind === 'tip') return `<p class="source">${escapeHTML(word[kind])}</p>`;
+  const senseExamples = word.senses.map(([, example], index) => {
+    const label = word.senses.length > 1 ? `<p class="sense-label">义项 ${index + 1}</p>` : '';
+    return `<div class="sense">${label}<p class="sentence" lang="ja">${escapeHTML(example)}</p></div>`;
+  }).join('');
+  const original = word.examples.length ? `<div class="note-example"><p class="sense-label">笔记原有例句／搭配</p>${word.examples.map(example => `<p class="sentence source" lang="ja">${escapeHTML(example)}</p>`).join('')}</div>` : '';
+  return senseExamples + original;
+}
+function detail(word, kind, label, className = '') {
+  return `<details class="${className}" data-kind="${kind}"><summary>${label}</summary><div>${answerContent(word, kind)}</div></details>`;
+}
+function extras(word, className) {
+  return (word.note ? detail(word, 'note', '原笔记', className) : '') + (word.tip ? detail(word, 'tip', '背诵提示', className) : '');
+}
+const currentWord = () => state.results.find(word => word.id === state.current);
+function renderStudy() {
+  const word = currentWord();
+  if (!word) return;
+  const index = state.results.indexOf(word);
+  $('card-category').textContent = sets[word.group].label;
+  const heading = $('study-word');
+  heading.textContent = word.word;
+  heading.tabIndex = -1;
+  heading.classList.toggle('long', [...word.word].length > 8);
+  markButton($('study-mark'), word);
+  $('reveals').innerHTML = panels.map(([kind, label, key]) => `<button type="button" class="reveal" data-kind="${kind}" aria-expanded="false" aria-controls="answer-${kind}">${label}<kbd aria-hidden="true">${key}</kbd></button>`).join('');
+  $('answers').innerHTML = panels.map(([kind, label]) => `<div class="answer" id="answer-${kind}" hidden><span class="answer-label">${label}</span><div>${answerContent(word, kind)}</div></div>`).join('');
+  $('extra').innerHTML = extras(word, '');
+  $('position').textContent = `${index + 1} / ${state.results.length}`;
+  $('progress').max = state.results.length;
+  $('progress').value = index + 1;
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === state.results.length - 1;
+}
+function reveal(kind) {
+  const button = $('reveals').querySelector(`[data-kind="${kind}"]`);
+  const answer = $(`answer-${kind}`);
+  const open = answer.hidden;
+  answer.hidden = !open;
+  button.setAttribute('aria-expanded', open);
+  if (open) see(currentWord());
+}
+function showStudyWord(id) {
+  state.current = id;
+  state.mode = 'study';
+  refresh();
+  $('study-word').focus({preventScroll:true});
+  $('study').scrollIntoView({block:'nearest'});
+}
+function flipWord(direction) {
+  const index = state.results.indexOf(currentWord()) + direction;
+  const word = state.results[index];
+  if (!word) return;
+  state.current = word.id;
+  renderStudy();
+  remember();
+  $('announce').textContent = `${index + 1} / ${state.results.length}，${word.word}`;
+  $('study-word').focus({preventScroll:true});
+  if ($('study-word').getBoundingClientRect().top < 0) $('study').scrollIntoView({block:'start'});
+}
+function renderList() {
+  const groups = $('list-groups');
+  const openPanels = new Map([...groups.querySelectorAll('.word-row')].map(row => [row.dataset.id, new Set([...row.querySelectorAll('details[open]')].map(panel => panel.dataset.kind))]));
+  const fragment = document.createDocumentFragment();
+  sets.forEach((set, group) => {
+    const entries = state.results.filter(word => word.group === group);
+    if (!entries.length) return;
+    const section = document.createElement('section');
+    section.className = 'word-group';
+    section.innerHTML = `<h2 class="list-heading">${escapeHTML(set.label)} <small>${entries.length} 词</small></h2><div class="list-rows"></div>`;
+    const rows = section.querySelector('.list-rows');
+    for (const word of entries) {
+      const row = document.createElement('article');
+      row.className = 'word-row';
+      row.dataset.id = word.id;
+      row.innerHTML = `<div class="row-head"><button type="button" class="row-word" lang="ja" data-action="study">${escapeHTML(word.word)}</button><button type="button" class="mark" data-action="mark"></button></div><div class="row-panels">${panels.map(([kind, label]) => detail(word, kind, label, 'row-panel')).join('')}${extras(word, 'row-panel')}</div>`;
+      markButton(row.querySelector('.mark'), word);
+      row.querySelectorAll('details').forEach(panel => { panel.open = openPanels.get(word.id)?.has(panel.dataset.kind) ?? false; });
+      rows.append(row);
+    }
+    fragment.append(section);
+  });
+  groups.replaceChildren(fragment);
+  updateBulk();
+}
+function updateBulk() {
+  $('list-actions').querySelectorAll('.bulk').forEach(button => {
+    const matching = [...$('list-groups').querySelectorAll(`details[data-kind="${button.dataset.kind}"]`)];
+    const open = matching.length > 0 && matching.every(panel => panel.open);
+    button.setAttribute('aria-pressed', open);
+    button.textContent = `${open ? '收起' : '展开'}${button.dataset.label}`;
+  });
+}
+let bulkUpdatePending = false;
+function scheduleBulkUpdate() {
+  if (bulkUpdatePending) return;
+  bulkUpdatePending = true;
+  requestAnimationFrame(() => { bulkUpdatePending = false; updateBulk(); });
+}
+function refresh() {
+  const query = searchText($('search').value).trim().split(/\s+/).filter(Boolean);
+  state.results = words.filter(word => (state.group === -1 || word.group === state.group) && (!state.only || marks.has(word.id)) && query.every(term => word.search.includes(term)));
+  if (!currentWord() && state.results.length) state.current = state.results[0].id;
+  $('categories').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.group) === state.group));
+  $('mobile-category').value = state.group;
+  $('review-filter').setAttribute('aria-pressed', state.only);
+  $('study-mode').setAttribute('aria-pressed', state.mode === 'study');
+  $('list-mode').setAttribute('aria-pressed', state.mode === 'list');
+  $('study').hidden = state.mode !== 'study' || !state.results.length;
+  $('list').hidden = state.mode !== 'list' || !state.results.length;
+  $('empty').hidden = !!state.results.length;
+  $('empty-message').textContent = state.only && !marks.size ? '还没有标为待复习的词。' : '没有符合当前筛选的词条。';
+  updateCounts();
+  if (!$('study').hidden) renderStudy();
+  if (!$('list').hidden) renderList();
+  remember();
+}
+function setGroup(value) { state.group = Number(value); refresh(); }
+const categories = [{label:'全部词汇', words}, ...sets];
+$('total').textContent = `${sets.length} 组 · ${words.length} 词`;
+categories.forEach(({label, words:entries}, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'category';
+  button.dataset.group = index - 1;
+  button.innerHTML = `<span>${escapeHTML(label)}</span><span>${entries.length}</span>`;
+  $('categories').append(button);
+  $('mobile-category').append(new Option(label, index - 1));
+});
+$('list-actions').innerHTML = panels.map(([kind, label]) => `<button type="button" class="bulk" data-kind="${kind}" data-label="${label}" aria-pressed="false">展开${label}</button>`).join('') + '<button type="button" id="fold">全部遮住</button>';
+$('categories').addEventListener('click', event => { const button = event.target.closest('button'); if (button) setGroup(button.dataset.group); });
+$('mobile-category').addEventListener('change', event => setGroup(event.target.value));
+$('search').addEventListener('input', refresh);
+$('review-filter').addEventListener('click', () => { state.only = !state.only; refresh(); });
+$('study-mode').addEventListener('click', () => { if (state.mode !== 'study') { state.mode = 'study'; refresh(); } });
+$('list-mode').addEventListener('click', () => { if (state.mode !== 'list') { state.mode = 'list'; refresh(); } });
+$('clear').addEventListener('click', () => { $('search').value = ''; state.group = -1; state.only = false; refresh(); $('search').focus(); });
+$('reveals').addEventListener('click', event => { const button = event.target.closest('button'); if (button) reveal(button.dataset.kind); });
+$('study-mark').addEventListener('click', event => toggleMark(currentWord(), event.currentTarget));
+$('prev').addEventListener('click', () => flipWord(-1));
+$('next').addEventListener('click', () => flipWord(1));
+$('list-groups').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const word = state.results.find(item => item.id === button.closest('.word-row').dataset.id);
+  if (button.dataset.action === 'study') showStudyWord(word.id);
+  else toggleMark(word, button);
+});
+$('list-groups').addEventListener('toggle', event => {
+  if (!event.target.matches('details[data-kind]')) return;
+  if (event.target.open && panels.some(([kind]) => kind === event.target.dataset.kind)) {
+    const word = state.results.find(item => item.id === event.target.closest('.word-row').dataset.id);
+    if (word) see(word);
+  }
+  scheduleBulkUpdate();
+}, true);
+$('list-actions').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.id === 'fold') {
+    $('list-groups').querySelectorAll('details[open]').forEach(panel => { panel.open = false; });
+  } else {
+    const open = button.getAttribute('aria-pressed') === 'false';
+    $('list-groups').querySelectorAll(`details[data-kind="${button.dataset.kind}"]`).forEach(panel => { panel.open = open; });
+    if (open) { state.results.forEach(word => seen.add(word.id)); updateCounts(); remember(); }
+  }
+  updateBulk();
+});
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || event.defaultPrevented) return;
+  const target = event.target;
+  if (event.key === 'Escape' && target === $('search')) {
+    if ($('search').value) { event.preventDefault(); $('search').value = ''; refresh(); }
+    else $('search').blur();
+    return;
+  }
+  if (target.closest('input,select,textarea,[contenteditable]')) return;
+  if (event.key === '/') { event.preventDefault(); $('search').focus(); return; }
+  if ($('study').hidden) return;
+  const panel = panels.find(([, , key]) => key === event.key);
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    flipWord(event.key === 'ArrowLeft' ? -1 : 1);
+  } else if (event.key === ' ' && !target.closest('button,summary,a')) {
+    event.preventDefault();
+    if (!event.repeat) reveal('mean');
+  } else if (panel && !event.repeat) {
+    reveal(panel[0]);
+  } else if (event.key.toLowerCase() === 'm' && !event.repeat) {
+    toggleMark(currentWord(), $('study-mark'));
+  }
+});
+refresh();
+</script>
+</body>
+</html>
