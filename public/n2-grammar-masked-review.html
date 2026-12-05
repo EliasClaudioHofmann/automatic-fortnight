@@ -1,0 +1,2359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新完全掌握 N2 · 文法自测</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f3ee;
+  --card: #fffefa;
+  --ink: #222631;
+  --muted: #606675;
+  --line: #ddd9d1;
+  --blue: #354f83;
+  --wash: #ecf0fa;
+  --note: #f2efe9;
+  --jp: "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+  font-family: system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(100% - 40px, 880px); margin-inline: auto; }
+.masthead { padding: 34px 0 19px; }
+.home-link { display: inline-block; margin-bottom: 10px; color: var(--blue); font-size: .88rem; text-underline-offset: 3px; }
+h1 { margin: 0; font-size: clamp(1.65rem, 4.4vw, 2.4rem); letter-spacing: -.035em; line-height: 1.2; }
+.masthead p { margin: 11px 0 0; color: var(--muted); line-height: 1.55; font-size: .94rem; }
+.toolbar { position: sticky; z-index: 1; top: 0; background: var(--paper); border-block: 1px solid var(--line); }
+.controls { display: grid; grid-template-columns: 1fr minmax(11rem, 15rem); gap: 10px 14px; align-items: center; padding-block: 10px; }
+.views, .ordering { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.pill { border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--muted); min-height: 34px; padding: 4px 9px; font-size: .87rem; white-space: nowrap; }
+.pill:hover { background: var(--note); color: var(--ink); }
+.pill[aria-pressed="true"] { border-color: #d0d9ec; color: var(--blue); background: var(--wash); font-weight: 650; }
+.views .pill { padding-inline: 10px; }
+.count { margin-left: 4px; font-variant-numeric: tabular-nums; font-size: .76rem; }
+.ordering { grid-column: 1 / -1; }
+.ordering button:last-child { color: var(--blue); }
+#query { min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; background: var(--card); color: var(--ink); font-size: .88rem; }
+#list { padding: 8px 0 38px; }
+.page-marker, .series-marker { margin: 23px 0 8px; color: var(--muted); font-size: .8rem; font-weight: 650; display: flex; align-items: center; gap: 10px; }
+.page-marker::after, .series-marker::after { content: ""; border-top: 1px solid var(--line); flex: 1; }
+.series-marker { margin-top: 18px; }
+.card {
+  display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 9px;
+  margin-top: 8px; padding: 12px 16px 11px 7px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+}
+.mark { display: grid; place-items: center; width: 38px; height: 38px; cursor: pointer; }
+.mark input { width: 20px; height: 20px; margin: 0; cursor: pointer; accent-color: var(--blue); }
+.grammar { font-family: var(--jp); font-size: 1.08rem; font-weight: 720; line-height: 1.55; margin: 4px 0 6px; overflow-wrap: anywhere; }
+.examples { font-family: var(--jp); font-size: 1rem; line-height: 1.65; margin: 0; padding: 0 0 0 1.5em; }
+.examples:has(li:only-child) { list-style: none; padding: 0; }
+.examples li + li { margin-top: 2px; }
+.examples li::marker { color: var(--muted); font-size: .79em; }
+details { margin-top: 4px; }
+summary { cursor: pointer; color: var(--blue); width: fit-content; padding-block: 4px; font-size: .8rem; line-height: 1.4; }
+summary:hover { text-decoration: underline; }
+.open-text { display: none; }
+details[open] .open-text { display: inline; }
+details[open] .closed-text { display: none; }
+.detail { background: var(--note); padding: 10px 12px; border-radius: 7px; margin: 4px 0; font-size: .88rem; line-height: 1.72; overflow-wrap: anywhere; }
+.detail div + div, .detail figure { margin-top: 8px; }
+.detail strong { font-weight: 650; }
+.pdf-note span { display: block; white-space: pre-line; }
+figure { margin: 0; }
+figure img { display: block; width: min(100%, 425px); height: auto; border-radius: 5px; }
+figcaption { color: var(--muted); margin-top: 3px; font-size: .77rem; }
+.empty, #storage-alert { color: var(--muted); padding: 16px 0; }
+footer { padding: 15px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .81rem; line-height: 1.55; }
+footer a { color: var(--blue); }
+@media (max-width: 590px) {
+  .wrap { width: calc(100% - 22px); }
+  .masthead { padding-top: 23px; }
+  .controls { grid-template-columns: 1fr; gap: 7px; }
+  .ordering { grid-column: auto; }
+  #query { grid-row: 3; }
+  .card { grid-template-columns: 32px minmax(0, 1fr); padding: 9px 10px 8px 4px; gap: 6px; }
+  .mark { width: 32px; }
+  .examples { font-size: .98rem; }
+}
+@media print {
+  .toolbar, .mark, details { display: none; }
+  .card { display: block; border: 0; margin: 0; padding: 5px 0; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="masthead wrap">
+  <a class="home-link" href="/">返回日语学习手帖</a>
+  <h1>新完全掌握 N2 · 文法自测</h1>
+  <p>先看文法和例句。想得起用法就勾左侧，拿不准就展开讲解。</p>
+</header>
+<div class="toolbar">
+  <div class="controls wrap">
+    <nav class="views" aria-label="掌握情况">
+      <button type="button" class="pill" id="review" aria-pressed="true">待复习 <span class="count" id="review-count"></span></button>
+      <button type="button" class="pill" id="mastered" aria-pressed="false">已掌握 <span class="count" id="mastered-count"></span></button>
+    </nav>
+    <input id="query" type="search" aria-label="查找文法" placeholder="查找文法，如 限り" autocomplete="off">
+    <nav class="ordering" aria-label="条目顺序">
+      <button type="button" class="pill" id="original" aria-pressed="true">PDF 原顺序</button>
+      <button type="button" class="pill" id="last-shuffle" aria-pressed="false" hidden>恢复上次乱序</button>
+      <button type="button" class="pill" id="shuffle">随机打乱</button>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <p id="storage-alert" role="status" hidden>浏览器未能保存进度，此次勾选和顺序只保留到页面关闭前。</p>
+  <div id="list">
+<h2 class="page-marker" data-page="1">原 PDF 第 1 页</h2>
+    <article class="card" id="grammar-001" data-search="〜際に 〜際に" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜際に" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜際に</h3>
+        <ol class="examples" lang="ja"><li>お申し込みの際に、本人確認書類をご提示ください。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>与相对时态相关，动词辞書形・た形・名詞＋の＋際に 生硬</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-002" data-search="〜に際して・にあたって 〜に際して・にあたって" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に際して・にあたって" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に際して・にあたって</h3>
+        <ol class="examples" lang="ja"><li>新事業を始めるにあたって、まず利用者の要望を調べた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞書形・名詞+に際して     值此~~之际，「にあたって」用于一次性的好事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-003" data-search="〜たとたん（に） 〜たとたん（に）" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜たとたん（に）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜たとたん（に）</h3>
+        <ol class="examples" lang="ja"><li>夫は結婚前は優しかったが、結婚したとたんに、態度が変わった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>一~~就~~；强调意外的结果。
+【夫は結婚前は優しかったが、結婚したとたんに、態度が変わった。】</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-004" data-search="〜（か）と思うと・〜（か）と思ったら 〜（か）と思うと・〜（か）と思ったら" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜（か）と思うと・〜（か）と思ったら" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜（か）と思うと・〜（か）と思ったら</h3>
+        <ol class="examples" lang="ja"><li>子どもは泣いたかと思うと、もう笑っていた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>一~~就~~；第三人称</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-005" data-search="〜か〜ないかのうちに 〜か〜ないかのうちに" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜か〜ないかのうちに" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜か〜ないかのうちに</h3>
+        <ol class="examples" lang="ja"><li>チャイムが鳴るか鳴らないかのうちに、生徒たちは席を立った。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>一~~就~~；强调几乎同时</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-006" data-search="〜最中だ 〜最中だ" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜最中だ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜最中だ</h3>
+        <ol class="examples" lang="ja"><li>夕食を作っている最中に、突然停電した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>常说「〜最中に」发生另一件事。B 常打断 A，也可以只表示恰在进行中。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词ている・名詞＋の＋最中だ 在做 A 的时候发生了 B，B 打扰了 A</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-007" data-search="〜うちに 〜うちに" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜うちに" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜うちに</h3>
+        <ol class="examples" lang="ja"><li>毎日ニュースを聞いているうちに、少しずつ内容が聞き取れるようになった。</li><li>忘れないうちに、聞いたことをメモしておこう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① A 持续时逐渐发生变化。② 趁 A 仍然成立时做 B，也可接「動詞ない形」「い形容詞」「な形容詞＋な」「名詞＋の」等。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①动词ない形・ている+うちに     在~~期间，发生人为不可控的变化
+②除た形外的名词接续，表示趁着</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-008" data-search="〜ばかりだ・一方だ 〜ばかりだ・一方だ" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ばかりだ・一方だ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ばかりだ・一方だ</h3>
+        <ol class="examples" lang="ja"><li>修理しても故障が増えるばかりだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>接动词辞书形，表示趋势一直延续，可描述已经在发生的变化。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形接续（将来）；一个劲向某个方向发展，ばかりだ多为不好的方向</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-009" data-search="〜（よ）うとしている 〜（よ）うとしている" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜（よ）うとしている" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜（よ）うとしている</h3>
+        <ol class="examples" lang="ja"><li>長かった一日が、ようやく終わろうとしている。</li><li>子どもが自分で靴ひもを結ぼうとしている。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>非意志动词接此式表示变化迫近。意志动词也能接，表示正在试图做某事。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>非意志动词的意志形接续，马上就要，很生硬。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-010" data-search="〜つつある 〜つつある" data-page="1" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜つつある" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜つつある</h3>
+        <ol class="examples" lang="ja"><li>次第に暖かくなりつつあります。春はもうすぐです。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词ます形接续，向某个趋势发展
+【次第に暖かくなりつつあります。春はもうすぐです。】</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="2">原 PDF 第 2 页</h2>
+    <article class="card" id="grammar-011" data-search="〜つつ 〜つつ（动词ます形接续≈ながら）" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜つつ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜つつ</h3>
+        <ol class="examples" lang="ja"><li>昼は働きつつ、夜は専門学校で勉強している。</li><li>危険だと知りつつ、山道を登り続けた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>原笔记把「ます形」作为简写，实际接去掉「ます」后的词干。后文的同类标注也按这个意思读。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词ます形接续≈ながら
+①一边...一边...（不能用于短时间的动作）働きつつ勉強する。
+②虽然...但是...（多为知る・わかる・気がする等表示思考感知的词汇）
+【危険だと知りつつ、山道を登り続けた。】</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-012" data-search="〜てはじめて 〜てはじめて" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜てはじめて" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜てはじめて</h3>
+        <ol class="examples" lang="ja"><li>一人で暮らしてはじめて、家事の大変さが分かった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>只有经历了~~才能~~（养儿方知父母恩）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-013" data-search="〜次第 〜次第" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜次第" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜次第</h3>
+        <ol class="examples" lang="ja"><li>夕方になると、風は次第に弱くなった。</li><li>詳しいことが分かり次第、ご連絡します。</li><li>N2に合格できるかどうかは、君の努力次第だ。</li><li>天候次第では、試合を中止することもある。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① 次第に，渐渐。② V 词干＋次第，一……就……。③ N＋次第だ，取决于 N。④ N＋次第では，视 N 而定，后接可能结果。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①副词：次第に    渐渐地   次第に暖かくなる。
+②动词ます形接续；一~~就~~ 詳しいことが分かり次第、ご連絡します。
+③名词+ 次第だ   全靠，全凭 N２に合格できるかどうかは、君の努力次第だ。
+次第では后接众多可能性的一种</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-014" data-search="〜て以来・てこのかた 〜て以来・てこのかた" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜て以来・てこのかた" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜て以来・てこのかた</h3>
+        <ol class="examples" lang="ja"><li>この町に引っ越して以来、毎朝川沿いを散歩している。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>原文的「自从~~一来」读作「自从……以来」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>自从~~一来，不用于短时间表达</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-015" data-search="〜てからでないと・〜てからでなければ 〜てからでないと・〜てからでなければ" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜てからでないと・〜てからでなければ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜てからでないと・〜てからでなければ</h3>
+        <ol class="examples" lang="ja"><li>実際に試してからでないと、自分に合うかどうかは分からない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>分成「てから/でない/と」来看，表示如果不在~~之后就无法~~，后接否定句</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-016" data-search="〜をはじめ（として） 〜をはじめ（として）" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜をはじめ（として）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜をはじめ（として）</h3>
+        <ol class="examples" lang="ja"><li>京都をはじめ、関西のいくつかの都市を訪ねた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>以~~为代表</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-017" data-search="〜からして 〜からして" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜からして" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜からして</h3>
+        <ol class="examples" lang="ja"><li>店の入口からして、普通のパン屋とは雰囲気が違う。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>从细枝末节就能看出~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-018" data-search="〜にわたって 〜にわたって" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にわたって" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にわたって</h3>
+        <ol class="examples" lang="ja"><li>この工事は三年にわたって続いた。</li><li>この鉄道は三つの県にわたって走っている。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>表示时间或空间的跨度，注意にわたって修饰动词，にわたる・にわたった修饰
+名词</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-019" data-search="〜を通じて・を通して 〜を通じて・を通して" data-page="2" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜を通じて・を通して" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜を通じて・を通して</h3>
+        <ol class="examples" lang="ja"><li>留学を通じて、さまざまな国の友人ができた。</li><li>この町には四季を通じて観光客が訪れる。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①通过，不能用于直接的方法手段
+②整个期间都~~【この町には四季を通じて観光客が訪れる。】</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="3">原 PDF 第 3 页</h2>
+    <article class="card" id="grammar-020" data-search="〜だけ 〜だけ" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜だけ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜だけ</h3>
+        <ol class="examples" lang="ja"><li>今日は単語を五つだけ覚えた。</li><li>好きなだけ食べてください。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>② 接い形容詞普通形、な形容詞＋な，或动词辞书形等。例句中的「好き」是な形容詞。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①仅仅~~
+②尽~的可能，A1/A2+な/动词辞书形（多为可能态）接续
+食べたい・好きなだけ食べてください。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-021" data-search="〜ばかりか 〜ばかりか" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ばかりか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ばかりか</h3>
+        <ol class="examples" lang="ja"><li>この店は味がいいばかりか、値段も手頃だ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>比「不光……而且……」更有强调感。后项可好可坏。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>岂止是~~还有更严重的情况发生</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-022" data-search="〜はもとより 〜はもとより" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜はもとより" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜はもとより</h3>
+        <ol class="examples" lang="ja"><li>この教室では、小学生はもとより、大人もバイオリンを習える。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>PDF 紧接的「〜自不待言（≈はもちろん）」是这一条的中文释义。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>〜自不待言（≈はもちろん）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-024" data-search="〜に関して 〜に関して" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に関して" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に関して</h3>
+        <ol class="examples" lang="ja"><li>申込方法に関して、いくつか質問があります。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>关于~~（大方向）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-025" data-search="〜をめぐって 〜をめぐって" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜をめぐって" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜をめぐって</h3>
+        <ol class="examples" lang="ja"><li>駅前の再開発をめぐって、住民と市の間で意見が分かれている。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>围绕某个问题产生了分歧或讨论</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-026" data-search="〜にかけては 〜にかけては" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にかけては" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にかけては</h3>
+        <ol class="examples" lang="ja"><li>曲を耳で覚えることにかけては、彼の右に出る者はいない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>惯用说法是「〜さんの右に出る者はいない」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>在某一方面最厉害，〜にかけては、XX さんの右に出るものはいない</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-027" data-search="〜に対して 〜に対して" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に対して" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に対して</h3>
+        <ol class="examples" lang="ja"><li>先生の提案に対して、生徒からいくつも質問が出た。</li><li>兄は慎重なのに対して、弟は思い立ったらすぐ行動する。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①对于~~的态度，想法（≈に）
+②与~~形成鲜明对比</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-028" data-search="〜にこたえて 〜にこたえて" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にこたえて" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にこたえて</h3>
+        <ol class="examples" lang="ja"><li>観客のアンコールにこたえて、もう一曲演奏した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>为了回报~~，前面的名词多为「期待、要望、アンコール」等特定词汇</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-029" data-search="〜をもとに（して） 〜をもとに（して）" data-page="3" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜をもとに（して）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜をもとに（して）</h3>
+        <ol class="examples" lang="ja"><li>祖母の日記をもとにして、短編小説を書いた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>突出「拿 A 当素材或原型做出 B」。A 可以是日记、手稿等具体资料。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>以~~为蓝本，创造文学作品（有新事物的产生），不能用于具体的材料</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="4">原 PDF 第 4 页</h2>
+    <article class="card" id="grammar-030" data-search="〜に基づいて 〜に基づいて" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に基づいて" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に基づいて</h3>
+        <ol class="examples" lang="ja"><li>調査結果に基づいて、新しい交通計画を立てた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>突出「以 A 作为依据」。B 可以是新制定的方案、作出的判断或采取的行动。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>基于~~，后面没有新事物</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-031" data-search="〜に沿って 〜に沿って" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に沿って" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に沿って</h3>
+        <ol class="examples" lang="ja"><li>川に沿って散歩するのが好きです。</li><li>学校の方針に沿って、授業の進め方を見直した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①沿着~ 川に沿って散歩するのが好きです。
+②按照~~（抽象）前面多为「政策・方針・考え」等词</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-032" data-search="〜のもとで・〜のもとに 〜のもとで・〜のもとに" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜のもとで・〜のもとに" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜のもとで・〜のもとに</h3>
+        <ol class="examples" lang="ja"><li>指導教員のもとで、室内音響を研究している。</li><li>全員の合意のもとに、新しい委員会が発足した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>①「のもとで」常用于在某人的指导、管理下。②「のもとに」也可用于在共识或条件下。两式都可用于中性语境。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>这里的「もと」对应日汉字是“下”，在~~好的影响之下~~
+先生のもとで勉強させていただきまして、ありがとうございました。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-033" data-search="〜向けだ 〜向けだ" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜向けだ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜向けだ</h3>
+        <ol class="examples" lang="ja"><li>この講座は、楽譜を読むのが初めての人向けだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>面向~~（某些特定人群）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-034" data-search="〜につれて・にしたがって 〜につれて・にしたがって" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜につれて・にしたがって" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜につれて・にしたがって</h3>
+        <ol class="examples" lang="ja"><li>気温が下がるにつれて、暖房を使う家庭が増えてきた。</li><li>町の人口が増えるにしたがって、通勤時の混雑もひどくなった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>两项变化联动即可，增减方向可以相反。第一句就是气温下降、开暖气的家庭增加。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>随着~~；「につれて」必须是同向变化；「にしたがって」则无要求</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-035" data-search="〜とともに・に伴って 〜とともに・に伴って" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜とともに・に伴って" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜とともに・に伴って</h3>
+        <ol class="examples" lang="ja"><li>日が沈むとともに、気温が下がった。</li><li>利用者の増加に伴って、窓口の受付時間を延長した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>「とともに」可强调两事同时或同进程发生，变化方向可以相反。「に伴って」常写由 A 的变化带出的 B。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>随着~~同时变化；「とともに」必须是同向变化；「に伴って」则无要求</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-036" data-search="〜に応じて 〜に応じて" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に応じて" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に応じて</h3>
+        <ol class="examples" lang="ja"><li>参加人数に応じて、会場の広さを決める。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>根据~~的变化而变化~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-037" data-search="〜につけて 〜につけて" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜につけて" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜につけて</h3>
+        <ol class="examples" lang="ja"><li>この曲を聴くにつけて、初めて舞台に立った日のことを思い出す。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形接续，每当~~都会有~~的心情</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-038" data-search="〜やら〜やら 〜やら〜やら" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜やら〜やら" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜やら〜やら</h3>
+        <ol class="examples" lang="ja"><li>引っ越しの準備では、荷造りやら手続きやらで一日中忙しかった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>既有~也有~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-039" data-search="〜というか〜というか 〜というか・というか" data-page="4" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜というか〜というか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜というか〜というか</h3>
+        <ol class="examples" lang="ja"><li>あの映画の結末は、意外というか、納得がいかないというか、何とも言えない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>格式是「AというかBというか」，说话人试着换一种说法。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>说不清是 A 还是 B</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="5">原 PDF 第 5 页</h2>
+    <article class="card" id="grammar-040" data-search="〜にしても〜にしても・〜にしろ〜にしろ・〜にせよ〜にせよ 〜にしても・にしろ・にせよ" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にしても〜にしても・〜にしろ〜にしろ・〜にせよ〜にせよ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にしても〜にしても・〜にしろ〜にしろ・〜にせよ〜にせよ</h3>
+        <ol class="examples" lang="ja"><li>進学するにしても、就職するにしても、まず自分が何をしたいか考えよう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>这里是两项并列，「AにしてもBにしても」「AにしろBにしろ」「AにせよBにせよ」。三个形式可分别替换。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>无论是~还是什么~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-041" data-search="〜といった 〜といった" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜といった" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜といった</h3>
+        <ol class="examples" lang="ja"><li>ケーキやポテトチップスといったカロリーの高いものは、夜遅くには食べない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>前面是同一类型的例子，后面是该例子的总称
+【ケーキ、ポテトチップス、ハンバーガーといったカロリーの高い物】</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-042" data-search="〜を問わず 〜を問わず" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜を問わず" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜を問わず</h3>
+        <ol class="examples" lang="ja"><li>年齢や経験を問わず、どなたでも参加できます。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>前项常是年龄、国籍、经验等可区分对象的维度，也可以列举多个条件。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>不论~~，前面一般是二选一的选项</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-043" data-search="〜にかかわりなく・にかかわらず 〜にかかわりなく・にかかわらず" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にかかわりなく・にかかわらず" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にかかわりなく・にかかわらず</h3>
+        <ol class="examples" lang="ja"><li>天候にかかわらず、試合は予定どおり行います。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>该文法从「 関 わる」这个单词演化而来，与~~无关，无论~~；前面的选项既可
+以是二选一也可以是多选一。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-044" data-search="〜もかまわず 〜もかまわず" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜もかまわず" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜もかまわず</h3>
+        <ol class="examples" lang="ja"><li>彼女は人目もかまわず、駅のホームで泣き出した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>不顾~~；多为负面说法</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-045" data-search="〜はともかく（として） 〜はともなく（として）" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜はともかく（として）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜はともかく（として）</h3>
+        <ol class="examples" lang="ja"><li>見た目はともかくとして、この椅子は長時間座っても疲れない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>PDF 将「はともかく」写成了「はともなく」。采用教材目录里的「〜はともかく（として）」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>原条目 〜はともなく（として）
+先不说~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-046" data-search="〜はさておき 〜はさておき" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜はさておき" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜はさておき</h3>
+        <ol class="examples" lang="ja"><li>細かい日程はさておき、今日は会場だけ決めよう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>（由于还有别的更为重要的事情所以）……姑且不论。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-047" data-search="〜わけがない 〜わけがない" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜わけがない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜わけがない</h3>
+        <ol class="examples" lang="ja"><li>こんなに複雑な曲が、一日で弾けるようになるわけがない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>（≈はずがない）不可能</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-048" data-search="〜どころではない・〜どころか 〜どころではない・・どころか" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜どころではない・〜どころか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜どころではない・〜どころか</h3>
+        <ol class="examples" lang="ja"><li>少しの雨どころではない。道が川のようになっている。</li><li>静かになるどころか、外の騒音はますますひどくなった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① Aどころではない，把说成 A 的程度强烈否定。② AどころかB，情况远超 A 或和 A 相反。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>哪里是~（实际上更严重）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-049" data-search="〜（という）わけではない 〜（という）わけではない" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜（という）わけではない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜（という）わけではない</h3>
+        <ol class="examples" lang="ja"><li>辛いものが嫌いというわけではないが、今日は控えておく。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>并非</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-050" data-search="〜というものでは（も）ない 〜というものでは（も）ない" data-page="5" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜というものでは（も）ない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜というものでは（も）ない</h3>
+        <ol class="examples" lang="ja"><li>医師の仕事は資格を取ればできるというものではない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>并不是具备了某一条件就可以~~
+【医師の仕事は資格をとればできるというものではない。】</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="6">原 PDF 第 6 页</h2>
+    <article class="card" id="grammar-051" data-search="〜とは 〜とは" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜とは" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜とは</h3>
+        <ol class="examples" lang="ja"><li>残響とは、音が止まったあとも、反射した音がしばらく聞こえる現象のことだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>「〜とは〜ことだ」下定义</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-052" data-search="〜といえば 〜といえば" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜といえば" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜といえば</h3>
+        <ol class="examples" lang="ja"><li>京都といえば、先週、田中さんが京都に引っ越したそうですよ。</li><li>日本語クラスはいいといえばいいですが、学費が高いです。</li><li>夏といえば、やはりスイカだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① 由前面话题联想到一件相关的事。②「XといえばX」有限度地承认 X。③ 说到某类事，提出典型联想。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①说到~~，想起一个相关事件
+②对于某一事物的肯定，但是~~
+日本語クラスはいいといえばいいですが、学費が高いです。
+③说起~~立刻能想到~
+夏といえば、やはりスイカだ。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-053" data-search="〜というと・といったら・といえば 〜というと・といったら・といえば" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜というと・といったら・といえば" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜というと・といったら・といえば</h3>
+        <ol class="examples" lang="ja"><li>冬のスポーツというと、まずスキーが思い浮かぶ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>说起~~立刻能想到~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-054" data-search="〜（のこと）となると 〜（のこと）となると" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜（のこと）となると" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜（のこと）となると</h3>
+        <ol class="examples" lang="ja"><li>人の相談にはよく乗る彼だが、自分の進路のこととなると、急に口が重くなる。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>一提到~~，就立刻发生变化</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-055" data-search="〜といったら 〜といったら" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜といったら" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜といったら</h3>
+        <ol class="examples" lang="ja"><li>山頂から見た朝焼けの美しさといったら、今でも忘れられない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>提起~~，不是一般的程度。（也可以用省略号结句【富士山の頂上から見た景色
+といったら…】）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-056" data-search="〜にもかかわらず 〜にもかかわらず" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にもかかわらず" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にもかかわらず</h3>
+        <ol class="examples" lang="ja"><li>大雨にもかかわらず、多くの人が会場に集まった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>前后出现违反预期的结果，结果可以是正面的，也可以是负面的。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>尽管~~也还~~（多用于表扬）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-057" data-search="〜ものの・とはいうものの 〜ものの・とはいうものの" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ものの・とはいうものの" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ものの・とはいうものの</h3>
+        <ol class="examples" lang="ja"><li>部屋は借りたものの、まだ家具が何もない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>虽然...但是...（还有遗留问题）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-058" data-search="〜ながら（も） 〜ながら（も）" data-page="6" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ながら（も）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ながら（も）</h3>
+        <ol class="examples" lang="ja"><li>このホールは狭いながらも、音がよく響く。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>虽然...但是...（多用于虽然负面但是正面的例子）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="7">原 PDF 第 7 页</h2>
+    <article class="card" id="grammar-059" data-search="〜つつ（も） 〜つつ（も）" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜つつ（も）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜つつ（も）</h3>
+        <ol class="examples" lang="ja"><li>体に悪いと分かりつつも、つい夜更かししてしまう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>虽然...但是...（虽然知道，了解~，但是）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-060" data-search="〜といっても 〜といっても" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜といっても" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜といっても</h3>
+        <ol class="examples" lang="ja"><li>駅から近いといっても、歩いて十五分はかかる。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>虽说...但是（和想象不符）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-061" data-search="〜からといって 〜からといって" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜からといって" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜からといって</h3>
+        <ol class="examples" lang="ja"><li>値段が高いからといって、必ず長持ちするわけではない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>虽然...但是（不能成为~~的理由）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-062" data-search="〜としたら・とすれば・とすると・となったら・となれば・となると 〜としたたら・とすれば・とすると・となったら・となれば・となると" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜としたら・とすれば・とすると・となったら・となれば・となると" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜としたら・とすれば・とすると・となったら・となれば・となると</h3>
+        <ol class="examples" lang="ja"><li>明日が休みだとしたら、何をしますか。</li><li>明日の便が欠航となると、会議には間に合いそうにない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>PDF 的「としたたら」改为「としたら」。前一组假定 A 为真，后一组假定情况变成 A。「とすると／となると」常接由条件推出来的结果。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>原条目 〜としたたら・とすれば・とすると・となったら・となれば・となると
+如果...「とすると・となると」后不接说话者意志</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-063" data-search="〜ものなら 〜ものなら" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ものなら" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ものなら</h3>
+        <ol class="examples" lang="ja"><li>やり直せるものなら、あの日に戻ってもう一度やり直したい。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形（多为可能态）接续；如果~~的话（用于不切实际的假设）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-064" data-search="〜（よ）うものなら 〜（よ）うものなら" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜（よ）うものなら" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜（よ）うものなら</h3>
+        <ol class="examples" lang="ja"><li>締切に一日でも遅れようものなら、申請は受理されない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词意志形接续；一旦~~就会有不好的结果。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-065" data-search="〜ないことには 〜ないことには" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ないことには" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ないことには</h3>
+        <ol class="examples" lang="ja"><li>本人に聞いてみないことには、参加できるかどうか分からない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>如果没有~~的话，就不会~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-066" data-search="〜を抜きにしては 〜を抜きにしては" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜を抜きにしては" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜を抜きにしては</h3>
+        <ol class="examples" lang="ja"><li>彼女の協力を抜きにしては、この企画の成功は語れない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>如果没有~~的话，多用于高度评价</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-067" data-search="〜としても・にしても・にしろ・にせよ 〜としても・にしても・にしろ・にせよ" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜としても・にしても・にしろ・にせよ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜としても・にしても・にしろ・にせよ</h3>
+        <ol class="examples" lang="ja"><li>たとえ雨が降ったとしても、予定どおり会場へ向かう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>就算是~~也要~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-068" data-search="〜によって 〜によって" data-page="7" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜によって" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜によって</h3>
+        <ol class="examples" lang="ja"><li>同じ料理でも、地域によって味付けが違う。</li><li>大雪によって、道路が通行止めになった。</li><li>インターネットによって、離れた場所にも資料を送れる。</li><li>この建物は、市の条例によって保存の対象に指定されている。</li><li>この壁画は、地元の調査隊によって発見された。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①因〜而（不同）
+②表示原因（非个人）
+③表示方法，手段（非个人）
+④根据~~
+⑤表示被动主体（知名事物·新发现）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="8">原 PDF 第 8 页</h2>
+    <article class="card" id="grammar-069" data-search="〜ものだから・もので・もの 〜ものだから・もので・もの" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ものだから・もので・もの" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ものだから・もので・もの</h3>
+        <ol class="examples" lang="ja"><li>道に迷ったものですから、到着が遅くなりました。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>个人理由</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-070" data-search="〜おかげだ・せいだ 〜おかげだ・せいだ" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜おかげだ・せいだ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜おかげだ・せいだ</h3>
+        <ol class="examples" lang="ja"><li>友達が手伝ってくれたおかげで、引っ越しが一日で終わった。</li><li>寝不足のせいで、授業中に集中できなかった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① おかげで，归功于。② せいで，归咎于。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>多亏了~~（好的理由）；都怪~~（坏的原因）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-071" data-search="〜あまり・あまりの〜に 〜あまり・あまりの〜に" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜あまり・あまりの〜に" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜あまり・あまりの〜に</h3>
+        <ol class="examples" lang="ja"><li>緊張のあまり、用意していた言葉が全部頭から飛んでしまった。</li><li>あまりの寒さに、指が動かなくなった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① Nの／动词连体形等＋あまり。② あまりの＋N＋に。两式都强调程度过高产生的结果。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>名词+の/动词/形容词肯定的普通形+あまり/あまりの＋名词+に（注意接续）
+太~~以至于~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-072" data-search="〜につき 〜につき" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜につき" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜につき</h3>
+        <ol class="examples" lang="ja"><li>設備点検につき、本日は休館いたします。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>公事化的原因告知，多用于贴纸。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-073" data-search="〜だけに 〜だけに" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜だけに" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜だけに</h3>
+        <ol class="examples" lang="ja"><li>長く練習してきただけに、本番で納得のいく演奏ができてうれしかった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>强调前项使后项格外明显。后项也可以是失望等负面结果。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>正因为~~（多为好的原因）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-074" data-search="〜ばかりに 〜ばかりに" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ばかりに" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ばかりに</h3>
+        <ol class="examples" lang="ja"><li>地図を確認しなかったばかりに、最終バスに乗り遅れた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>正因为~~（多为坏的原因）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-075" data-search="〜がたい 〜がたい" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜がたい" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜がたい</h3>
+        <ol class="examples" lang="ja"><li>あれほど親切な人がだましたなんて、信じがたい。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词ます形接续，难以做某事，前面的动词多为信じる等表示感情的词</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-076" data-search="〜わけにはいかない 〜わけにはいかない" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜わけにはいかない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜わけにはいかない</h3>
+        <ol class="examples" lang="ja"><li>明日は大事な試験があるから、今夜は遊びに行くわけにはいかない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>情理上的不能做某事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-077" data-search="〜かねる 〜かねる" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜かねる" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜かねる</h3>
+        <ol class="examples" lang="ja"><li>申し訳ありませんが、そのご要望にはお応えしかねます。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词ます形接续，难以做某事，多用于婉转地拒绝他人</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-078" data-search="〜ようがない 〜ようがない" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ようがない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ようがない</h3>
+        <ol class="examples" lang="ja"><li>相手の連絡先が分からないので、知らせようがない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词ます形接续，物理上的无法做某事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-079" data-search="〜どころではない 〜どころではない" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜どころではない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜どころではない</h3>
+        <ol class="examples" lang="ja"><li>締切まであと一時間で、昼ご飯どころではない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>不是~~的时候，没有心情上或时间上的充裕做某事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-080" data-search="〜得る・得ない 〜得る・得ない" data-page="8" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜得る・得ない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜得る・得ない</h3>
+        <ol class="examples" lang="ja"><li>誰にでも起こり得る事故だ。</li><li>記録が正しければ、二人が同じ場所にいたことはあり得ない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① 〜得る，事情有可能发生。② 〜得ない，事情不可能发生。这里谈发生的可能性。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>能做某事，不能~~（不能用于能力上的可能）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="9">原 PDF 第 9 页</h2>
+    <article class="card" id="grammar-081" data-search="〜わりに 〜わりに" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜わりに" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜わりに</h3>
+        <ol class="examples" lang="ja"><li>この店は値段が安いわりに、料理がしっかりしている。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>和预想不相符</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-082" data-search="〜にしては 〜にしては" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にしては" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にしては</h3>
+        <ol class="examples" lang="ja"><li>彼女は初めてにしては、落ち着いて発表できた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>从~~的标准来看</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-083" data-search="〜だけ（のことは）ある 〜だけ（のことは）ある" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜だけ（のことは）ある" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜だけ（のことは）ある</h3>
+        <ol class="examples" lang="ja"><li>さすが毎日練習しているだけのことはある。音程が安定している。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>不愧是~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-084" data-search="〜として 〜として" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜として" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜として</h3>
+        <ol class="examples" lang="ja"><li>私はボランティアとして、会場の案内を担当した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>作为~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-085" data-search="〜にとって 〜にとって" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にとって" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にとって</h3>
+        <ol class="examples" lang="ja"><li>毎日電車で通う私にとって、駅の近さは大事だ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>对~~而言</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-086" data-search="〜にしたら・にすれば・にしてみれば・にしても 〜にしたら・にすれば・にしてみれば・にしても" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にしたら・にすれば・にしてみれば・にしても" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にしたら・にすれば・にしてみれば・にしても</h3>
+        <ol class="examples" lang="ja"><li>毎朝ここを通る住民にしてみれば、歩道が狭いのは困るだろう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>从~~的角度来看（表示说话人以外的人的词语。后续表示站在此人的立场上推测
+此人心情的句子。)</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-087" data-search="〜たところ 〜たところ" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜たところ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜たところ</h3>
+        <ol class="examples" lang="ja"><li>店に電話してみたところ、忘れた傘を預かってくれていた。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>PDF 的「以外」是「意外」的笔误。这个句型报告做了 A 后实际发现的 B，也可以是符合预期的结果。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>尝试做某事却有以外的结果。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-088" data-search="〜きり 〜きり" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜きり" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜きり</h3>
+        <ol class="examples" lang="ja"><li>彼とは卒業式で会ったきり、一度も会っていない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>自从~~就再也（没...)</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-089" data-search="〜あげく 〜あげく" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜あげく" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜あげく</h3>
+        <ol class="examples" lang="ja"><li>何時間も道に迷ったあげく、目的地に着けずに引き返した。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>接续是 Vた形／Nの＋あげく。原文的「名词た形」指「动词た形」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>名词た形/名词+の+あげく
+多番~~之后有个不好的结果</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-090" data-search="〜末に 〜末に" data-page="9" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜末に" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜末に</h3>
+        <ol class="examples" lang="ja"><li>何度も話し合った末に、全員が納得できる案がまとまった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>接续是 Vた形／Nの＋末に。原文的「名词た形」指「动词た形」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>名词た形/名词+の+末に
+最终~~（结果无论好坏）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="10">原 PDF 第 10 页</h2>
+    <article class="card" id="grammar-091" data-search="〜ところだった 〜ところだった" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ところだった" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ところだった</h3>
+        <ol class="examples" lang="ja"><li>もう少しで終電に乗り遅れるところだった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形・ない形；差一点就~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-092" data-search="〜ずじまいだ 〜ずじまいだ" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ずじまいだ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ずじまいだ</h3>
+        <ol class="examples" lang="ja"><li>滞在中は毎日雨で、結局、一度も海に入れずじまいだった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>表示最后都没能做到，机会可以是这一次结束，也可以是此后一直没有。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>没~~就~~（没能~~就结束了并且之后再也没有机会做某事）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-093" data-search="〜くらい・ぐらい 〜くらい・ぐらい" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜くらい・ぐらい" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜くらい・ぐらい</h3>
+        <ol class="examples" lang="ja"><li>駅までの地図くらい、手元になくても描けるよ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>表示程度浅</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-094" data-search="〜など・なんか・なんて 〜など・なんか・なんて" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜など・なんか・なんて" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜など・なんか・なんて</h3>
+        <ol class="examples" lang="ja"><li>あんな言い訳なんか、誰も信じないよ。</li><li>私なんかにこんな大役が務まるでしょうか。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① 「あんな言い訳なんか」带轻蔑。②「私なんか」把自己放低。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>表示轻蔑或自谦</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-095" data-search="〜まで・までして・てまで 〜まで・までして・てまで" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜まで・までして・てまで" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜まで・までして・てまで</h3>
+        <ol class="examples" lang="ja"><li>棚が倒れて、床まで傷ついた。</li><li>貯金を取り崩してまで、今すぐ買い替えたいとは思わない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>①「まで」把前项包括到出乎意料的范围。②「てまで／までして」强调为做某事付出的程度。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>甚至~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-096" data-search="〜として〜ない 〜として〜ない" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜として〜ない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜として〜ない</h3>
+        <ol class="examples" lang="ja"><li>客席には一人として残っていなかった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>常见「一人として〜ない」「一つとして〜ない」，强调最小单位也没有。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>最小单位+として〜ない；连~~都不能</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-097" data-search="〜さえ 〜さえ" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜さえ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜さえ</h3>
+        <ol class="examples" lang="ja"><li>忙しくて、今日は水を飲む時間さえなかった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>甚至，表下限</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-098" data-search="〜てでも 〜てでも" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜てでも" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜てでも</h3>
+        <ol class="examples" lang="ja"><li>徹夜してでも、明日の朝までに完成させたい。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>就算是~~也要做某事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-099" data-search="〜とみえる 〜とみえる" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜とみえる" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜とみえる</h3>
+        <ol class="examples" lang="ja"><li>部屋の電気が消えている。もう寝たとみえる。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>可以看出</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-100" data-search="〜かねない 〜かねない" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜かねない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜かねない</h3>
+        <ol class="examples" lang="ja"><li>このまま作業を急がせると、事故が起きかねない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>可能，恐怕~~（后接不好的可能性）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-101" data-search="〜おそれがある 〜おそれがある" data-page="10" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜おそれがある" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜おそれがある</h3>
+        <ol class="examples" lang="ja"><li>強風のため、倒木で道路がふさがれるおそれがある。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>例句是 V 辞书形＋おそれがある。还可用 N＋の＋おそれがある。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形/名词+の+おそれがある（原形「恐る」）
+恐怕~~（结果不好的可能）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="11">原 PDF 第 11 页</h2>
+    <article class="card" id="grammar-102" data-search="〜まい・ではあるまいか 〜まい・ではあるまいか" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜まい・ではあるまいか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜まい・ではあるまいか</h3>
+        <ol class="examples" lang="ja"><li>夜も遅いし、今から電話しても彼は出るまい。</li><li>この静けさは、嵐の前触れではあるまいか。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>这一页对应推测。①「V＋まい」推测多半不会。②「〜ではあるまいか」可委婉提出「会不会是……」。表示不做的意志见后面的「まい」条。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形+まい＝意志形的否定（表示否定的推测）
+する＋まい＝するまい・すまい</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-103" data-search="〜に違いない・に相違ない 〜に違いない・に相違ない" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に違いない・に相違ない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に違いない・に相違ない</h3>
+        <ol class="examples" lang="ja"><li>玄関に靴がある。兄はもう帰っているに違いない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>根据证据进行的推测，多与きっと呼应使用</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-104" data-search="〜にきまっている 〜にきまっている" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にきまっている" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にきまっている</h3>
+        <ol class="examples" lang="ja"><li>辛い料理が大好きな彼なら、気に入るにきまっている。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>表示说话人主观上确信。可根据人的性格、过往经验或当下情况来判断。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>一定~~（根据某人的性格对结果进行推测）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-105" data-search="〜にすぎない 〜にすぎない" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にすぎない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にすぎない</h3>
+        <ol class="examples" lang="ja"><li>これは私個人の感想にすぎない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>不过是~~，表示程度低</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-106" data-search="〜にほかならない 〜にほかならない" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜にほかならない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜にほかならない</h3>
+        <ol class="examples" lang="ja"><li>この成功は、仲間が地道に努力した結果にほかならない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>强调「正是 A」，常把某种结果归结到一个明确的原因或本质。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>≈です</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-107" data-search="〜に越したことはない 〜に越したことはない" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に越したことはない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に越したことはない</h3>
+        <ol class="examples" lang="ja"><li>乗り換えが多いから、荷物は軽いに越したことはない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>最好是~~（不是也没关系）
+将来の結婚相手はお金持ちに越したことはない。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-108" data-search="〜しかない・よりほかない 〜しかない・よりほかない" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜しかない・よりほかない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜しかない・よりほかない</h3>
+        <ol class="examples" lang="ja"><li>最終バスが出てしまったので、歩いて帰るしかない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>只能~~（没有其他办法）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-109" data-search="〜べきだ・べきではない 〜べきだ・べきではない" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜べきだ・べきではない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜べきだ・べきではない</h3>
+        <ol class="examples" lang="ja"><li>変更があるなら、なるべく早く参加者に知らせるべきだ。</li><li>本人の同意なしに、写真を公開するべきではない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① べきだ，应该。② べきではない，不应该。两式都表示发言人的判断，也可用于讨论制度或规定是否合理。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形接续（する＋べき→すべき・するべき）
+（基于常识应该做某事，不能用于法律法规或具体规定）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-110" data-search="〜（よ）うではないか 〜（よ）うではないか" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜（よ）うではないか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜（よ）うではないか</h3>
+        <ol class="examples" lang="ja"><li>もっと多くの人が音楽を楽しめるよう、みんなで工夫しようではないか。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词意志形接续，用于呼吁大众，比较生硬。</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-111" data-search="〜まい・〜（よ）うか〜まいか 〜まい・〜（よ）うか〜まいか" data-page="11" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜まい・〜（よ）うか〜まいか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜まい・〜（よ）うか〜まいか</h3>
+        <ol class="examples" lang="ja"><li>もう二度と同じ失敗はするまいと心に決めた。</li><li>留学に行こうか行くまいか、毎晩考えてしまう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>①「V＋まい」表示决意不做。②「VようかVまいか」表示犹豫做还是不做。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>要不要做~/是做还是不做~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="12">原 PDF 第 12 页</h2>
+    <article class="card" id="grammar-112" data-search="〜てしかたがない・てしようがない・てたまらない 〜てしかたがない・てしようがない・てたまらない" data-page="12" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜てしかたがない・てしようがない・てたまらない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜てしかたがない・てしようがない・てたまらない</h3>
+        <ol class="examples" lang="ja"><li>試験の結果が気になってしかたがない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>「てしょうがない」是「てしようがない」的口语变体。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>~~得不得了，非常~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-113" data-search="〜てならない 〜てならない" data-page="12" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜てならない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜てならない</h3>
+        <ol class="examples" lang="ja"><li>あのとき別の言い方をすればよかったと、悔やまれてならない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>非常~~（多用于表达感情的词）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-114" data-search="〜ないではいられない・ずにはいられない 〜ないではいられない・ずにはいられない" data-page="12" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ないではいられない・ずにはいられない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ないではいられない・ずにはいられない</h3>
+        <ol class="examples" lang="ja"><li>あの場面を思い出すと、笑わずにはいられない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>忍不住~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-115" data-search="〜ないわけにはいかない 〜ないわけにはいかない" data-page="12" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ないわけにはいかない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ないわけにはいかない</h3>
+        <ol class="examples" lang="ja"><li>引き受けた以上は、最後までやらないわけにはいかない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>情理上必须做某事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-116" data-search="〜ざるを得ない 〜ざるを得ない" data-page="12" data-series="">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ざるを得ない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ざるを得ない</h3>
+        <ol class="examples" lang="ja"><li>会場が使えなくなり、日程を変更せざるを得なかった。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>接 Vない形去掉「ない」后的部分。「する」变成「せざる」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词ない形接续，する＋ざる→せざる
+不得不〜〜</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="series-marker" data-series="「上」系列">「上」系列</h2>
+    <article class="card" id="grammar-117" data-search="〜上（で） 〜上（で）" data-page="12" data-series="「上」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜上（で）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜上（で）</h3>
+        <ol class="examples" lang="ja"><li>利用規約を確認した上で、申し込んでください。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>名词+の/动词た形+上で
+在 A 之后做 B，A 是 B 的准备（「上」比「上で」更加正式）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-118" data-search="〜上（に） 〜上（に）" data-page="12" data-series="「上」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜上（に）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜上（に）</h3>
+        <ol class="examples" lang="ja"><li>この部屋は日当たりがいい上に、風通しもいい。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>可接用言普通形的连体形式，也可接名词等。例句是「いい＋上に」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>名词接续+うえに，不仅~~而且~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-119" data-search="〜からには・以上は・上は 〜からには・以上は・上は" data-page="12" data-series="「上」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜からには・以上は・上は" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜からには・以上は・上は</h3>
+        <ol class="examples" lang="ja"><li>舞台に立つからには、最後まで集中して弾きたい。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形/た形接续，既然~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="series-marker" data-series="「限」系列">「限」系列</h2>
+    <article class="card" id="grammar-120" data-search="〜限り 〜限り（≈だけ）尽~~的可能" data-page="12" data-series="「限」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜限り" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜限り</h3>
+        <ol class="examples" lang="ja"><li>助けを呼ぼうと、声の限り叫んだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>图景是「把 A 用到极限」，例如「力の限り」「声の限り」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>（≈だけ）尽~~的可能</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-121" data-search="〜に限り 〜に限り（≈だけ）仅限~~（强调例外）" data-page="12" data-series="「限」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に限り" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に限り</h3>
+        <ol class="examples" lang="ja"><li>本日に限り、入場料は無料です。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>（≈だけ）仅限~~（强调例外）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-122" data-search="〜限り（は） 〜限り（は）（只要~~就~~）" data-page="12" data-series="「限」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜限り（は）" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜限り（は）</h3>
+        <ol class="examples" lang="ja"><li>この仕事を続ける限り、新しい知識を学び続けたい。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>（只要~~就~~）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="13">原 PDF 第 13 页</h2>
+    <article class="card" id="grammar-123" data-search="〜限りでは 〜限りでは 据~~（【私が知っている限りでは…】据我所知）" data-page="13" data-series="「限」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜限りでは" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜限りでは</h3>
+        <ol class="examples" lang="ja"><li>私が調べた限りでは、その店は月曜日が定休日だ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>据~~（【私が知っている限りでは…】据我所知）</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-124" data-search="〜に限って 〜に限って" data-page="13" data-series="「限」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に限って" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に限って</h3>
+        <ol class="examples" lang="ja"><li>いつもは早く来る彼が、今日に限ってまだ来ない。</li><li>急いでいるときに限って、信号が全部赤になる。</li><li>うちの子に限って、そんなことをするはずがない。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① 这一天、这一次不同于平常。② 事情偏偏发生在最不想遇到它的时候。③ 确信某人绝不会做某事。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①和平时不同
+②偏偏
+③特别信任</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-125" data-search="〜に限らず 〜に限らず" data-page="13" data-series="「限」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜に限らず" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜に限らず</h3>
+        <ol class="examples" lang="ja"><li>週末に限らず、平日も図書館は開いている。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>按原图理解，「週末」在更大的开放范围内，平日也包括进去。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>不仅~而且~</span></div>
+            <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAD0AiMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKglvbSA4muoYz/tyAfzqNdV05jhb+1J9BMv+NK6LVObV0mW6KajpIu5GVh6g5p1MgKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKK57V/FKWt5/Zml2zajqpH+ojOFj95G6KP1qZSUVdmtGhUrS5YK/6ebfRG7NPFbQtNPKkUSDLO7BQB7k1zUvjSO7lMHh/T7nVpQcGWMbIF+sh4/LNNg8JTalKl34nvDfyg7ltEytvGf93+L6muoiijgjWOKNI41GAqDAH4VHvy8l+J02w1Df8AeS+6P+b/AA+ZzH2DxfqfN3qtrpUR/wCWVlF5j49C79PwFL/wgenT86le6lqJ7i4umA/JcV1NFP2UeuvqL+0K6/h2h/hSX47/AInPReBPC8IwujWx/wB/L/zJqRvBfhphg6JZfhGBW7RT9lDsiHjsU3d1JfezmH+H3hotvhsXtpOzwXEiEfk2KYfCuqWfzaV4nv48dI7sLOh9uRn9a6qil7GHRW9NC1mOJ+1Pm/xe9+dzlDq/ijSOdU0eO/tx1n01iXA9425P4GtXSfEmk63lbO7UzL96B/kkX6qea1qyNY8NaZrWHuIDHcpzHcwnZKh9Qw5pcs4/C7+v+Y/a4erpUhyvvH9Yv9GvQ16K5A32ueFGxqe/VtJH/L5Gn76Ef7aj7w9xXT2V9a6jaR3VnOk0Egyrocg1UZqWmzMq2FlSSmnzRezW3/Afk9SxRRRVnMFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUVyuv6hdarqP8AwjWkSFJWUNfXS/8ALvGew/22HSpnJRVzfD0HWnyp2S1b6Jd/632G6hq99r2oy6N4flEUcR23uo4yIv8AYT1f+VbejaJY6FZ/Z7OPGTukkY5eVu7Me5qbTNNtNI0+KysohHBGMADv6k+pNW6mMNeaW5pXxCcfY0dIfi/N/otl+LKKKK0OQKKKKACiiigAooooAKKKKAAjIwa5K/0K80K6l1bw0owx3XOmk4jm9Sn91/511tFTKCkb0MROi3bVPdPZ+v8AV10M/RtZs9d09byzclc7XRhho2HVWHYitCuT13TbjRtRPiTRoi74xf2if8vEf94D++P1ro9P1C21TT4b20kEkEy7lYf561MJO/LLc0xFCKiq1L4H96fZ/o+q+ZZooorQ5AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAx/EusnRNJMsKebeTOIbWL+/K3Qf1/Cjw3og0TTdkr+dezsZbqc9ZJD1/AdBWVZD/hIfGtzfv81jpH+j247NORl2/AcVpa54kt9IeO1iie81Kb/U2cP3m9yf4V9zWKkructlsenKlNQjhaSvJ6y/NL0S1fm9djaZlVSzEADqSelc9eeNtEtpjbwTyX9wDjybGMzNn8OP1qpH4Z1DXGFx4nvWaM8rp1sxSFPZiOXP6V0llp9np0AhsrWG3jHRYkCj9Kd5y20MnDC0dJtzflovv1v8l6M5//AISXW7jmz8JXhU9DczJD+hzR/bfixeX8JJt/2NRQn8sV1NFPkl/M/wAP8hfWqK2ox++X/wAkjlj4xntf+Qp4d1W1UdZI4xMg9yVrW0vxFpGsg/YL+GVx1jzhx9VPNadY+q+F9I1g77m0VZx924h/dyqfZhzStUWzv/X9dA58JU0lFw807r7nr/5MbFFce1xr3hP5rxpNZ0des4H+kQD1Yfxj3611FjfWupWcd3ZzpNBIMq6Hg1UZqWmzM62GlTSmnzRfVbenk/JliiiirOYKKKKACiiigArj4AfCXihbUcaPq0hMQ7W9x3X6N2967CszxBpEeuaLcWLna7DdE46pIOVYfQ1nUi2rrdHXhKsYScKnwS0f6P1W/wCHU06KxfCurSavoMMtwMXcJMFyvcSIcN+fX8a2quMlJJowrUpUqjpy3TsFFFFMzCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKo6jrOm6RHv1C+gtx2DuAT9B1NJtJXZUISnLlgrvyL1Fct/wAJ3YT/APIO0/VL9f78FowU/i2KP+EuvBy3hXWgvr5an9N1R7aHc6/7OxPWNvVpP7mzqaK5dfHukRuEv477TmPA+12rqP8AvoAiugs7601CETWdzFPGf4o3DD9KcZxlszGrha9FXqQaXe2n37FiiiirMAooooAKKKKACiiigAooooAKKjlnihXdLKkY9XYCqn9uaQG2/wBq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" width="547" height="244" alt="に限らず图中 A 包含于更大范围，のみならず图中 A 与 B 并列"><figcaption>原 PDF 第 13 页示意</figcaption></figure>
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-126" data-search="〜のみならず 〜のみならず" data-page="13" data-series="「限」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜のみならず" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜のみならず</h3>
+        <ol class="examples" lang="ja"><li>彼は日本語のみならず、韓国語も話せる。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>按原图理解，把「日本語」和「韓国語」两项并列加上。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>不仅~而且~</span></div>
+            <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAD0AiMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKglvbSA4muoYz/tyAfzqNdV05jhb+1J9BMv+NK6LVObV0mW6KajpIu5GVh6g5p1MgKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKK57V/FKWt5/Zml2zajqpH+ojOFj95G6KP1qZSUVdmtGhUrS5YK/6ebfRG7NPFbQtNPKkUSDLO7BQB7k1zUvjSO7lMHh/T7nVpQcGWMbIF+sh4/LNNg8JTalKl34nvDfyg7ltEytvGf93+L6muoiijgjWOKNI41GAqDAH4VHvy8l+J02w1Df8AeS+6P+b/AA+ZzH2DxfqfN3qtrpUR/wCWVlF5j49C79PwFL/wgenT86le6lqJ7i4umA/JcV1NFP2UeuvqL+0K6/h2h/hSX47/AInPReBPC8IwujWx/wB/L/zJqRvBfhphg6JZfhGBW7RT9lDsiHjsU3d1JfezmH+H3hotvhsXtpOzwXEiEfk2KYfCuqWfzaV4nv48dI7sLOh9uRn9a6qil7GHRW9NC1mOJ+1Pm/xe9+dzlDq/ijSOdU0eO/tx1n01iXA9425P4GtXSfEmk63lbO7UzL96B/kkX6qea1qyNY8NaZrWHuIDHcpzHcwnZKh9Qw5pcs4/C7+v+Y/a4erpUhyvvH9Yv9GvQ16K5A32ueFGxqe/VtJH/L5Gn76Ef7aj7w9xXT2V9a6jaR3VnOk0Egyrocg1UZqWmzMq2FlSSmnzRezW3/Afk9SxRRRVnMFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUVyuv6hdarqP8AwjWkSFJWUNfXS/8ALvGew/22HSpnJRVzfD0HWnyp2S1b6Jd/632G6hq99r2oy6N4flEUcR23uo4yIv8AYT1f+VbejaJY6FZ/Z7OPGTukkY5eVu7Me5qbTNNtNI0+KysohHBGMADv6k+pNW6mMNeaW5pXxCcfY0dIfi/N/otl+LKKKK0OQKKKKACiiigAooooAKKKKAAjIwa5K/0K80K6l1bw0owx3XOmk4jm9Sn91/511tFTKCkb0MROi3bVPdPZ+v8AV10M/RtZs9d09byzclc7XRhho2HVWHYitCuT13TbjRtRPiTRoi74xf2if8vEf94D++P1ro9P1C21TT4b20kEkEy7lYf561MJO/LLc0xFCKiq1L4H96fZ/o+q+ZZooorQ5AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAx/EusnRNJMsKebeTOIbWL+/K3Qf1/Cjw3og0TTdkr+dezsZbqc9ZJD1/AdBWVZD/hIfGtzfv81jpH+j247NORl2/AcVpa54kt9IeO1iie81Kb/U2cP3m9yf4V9zWKkructlsenKlNQjhaSvJ6y/NL0S1fm9djaZlVSzEADqSelc9eeNtEtpjbwTyX9wDjybGMzNn8OP1qpH4Z1DXGFx4nvWaM8rp1sxSFPZiOXP6V0llp9np0AhsrWG3jHRYkCj9Kd5y20MnDC0dJtzflovv1v8l6M5//AISXW7jmz8JXhU9DczJD+hzR/bfixeX8JJt/2NRQn8sV1NFPkl/M/wAP8hfWqK2ox++X/wAkjlj4xntf+Qp4d1W1UdZI4xMg9yVrW0vxFpGsg/YL+GVx1jzhx9VPNadY+q+F9I1g77m0VZx924h/dyqfZhzStUWzv/X9dA58JU0lFw807r7nr/5MbFFce1xr3hP5rxpNZ0des4H+kQD1Yfxj3611FjfWupWcd3ZzpNBIMq6Hg1UZqWmzM62GlTSmnzRfVbenk/JliiiirOYKKKKACiiigArj4AfCXihbUcaPq0hMQ7W9x3X6N2967CszxBpEeuaLcWLna7DdE46pIOVYfQ1nUi2rrdHXhKsYScKnwS0f6P1W/wCHU06KxfCurSavoMMtwMXcJMFyvcSIcN+fX8a2quMlJJowrUpUqjpy3TsFFFFMzCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKo6jrOm6RHv1C+gtx2DuAT9B1NJtJXZUISnLlgrvyL1Fct/wAJ3YT/APIO0/VL9f78FowU/i2KP+EuvBy3hXWgvr5an9N1R7aHc6/7OxPWNvVpP7mzqaK5dfHukRuEv477TmPA+12rqP8AvoAiugs7601CETWdzFPGf4o3DD9KcZxlszGrha9FXqQaXe2n37FiiiirMAooooAKKKKACiiigAooooAKKjlnihXdLKkY9XYCqn9uaQG2/wBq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" width="547" height="244" alt="に限らず图中 A 包含于更大范围，のみならず图中 A 与 B 并列"><figcaption>原 PDF 第 13 页示意</figcaption></figure>
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="series-marker" data-series="「こと」系列">「こと」系列</h2>
+    <article class="card" id="grammar-127" data-search="〜ことだ 〜ことだ" data-page="13" data-series="「こと」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ことだ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ことだ</h3>
+        <ol class="examples" lang="ja"><li>上達したいなら、毎日少しずつでも練習することだ。</li><li>連絡もせず一時間も待たせるとは、ずいぶん結構なことだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① 建议。② 用语气和上下文表达感叹，第二句是反讽。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①（≈したほうがいい）大众的建议，最好~~
+②表示反讽，感叹等</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-128" data-search="〜ことだし 〜ことだし" data-page="13" data-series="「こと」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ことだし" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ことだし</h3>
+        <ol class="examples" lang="ja"><li>ちょうど全員そろったことだし、そろそろ始めましょう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>因为~~，后多跟说话者意志</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-129" data-search="〜のことだから 〜のことだから" data-page="13" data-series="「こと」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜のことだから" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜のことだから</h3>
+        <ol class="examples" lang="ja"><li>慎重な田中さんのことだから、もう予備の計画を立てているだろう。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>名词（人名）+のことだから   因为是~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-130" data-search="〜ことはない 〜ことはない" data-page="13" data-series="「こと」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ことはない" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ことはない</h3>
+        <ol class="examples" lang="ja"><li>一回失敗しただけで、そんなに落ち込むことはないよ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>动词辞书形接续，没必要做某事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-131" data-search="〜ことだろう・ことか 〜ことだろうか・ことか" data-page="13" data-series="「こと」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ことだろう・ことか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ことだろう・ことか</h3>
+        <ol class="examples" lang="ja"><li>無事に帰ってくるまで、どれほど心配したことか。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>感叹式常用「〜ことだろう／〜ことか」。PDF 将两个形式连写成了「ことだろうか・ことか」。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>原条目 〜ことだろうか・ことか
+多么地~~用于感叹，前面多加疑问词呼应使用，表示强烈的肯定</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="series-marker" data-series="「もの」系列">「もの」系列</h2>
+    <article class="card" id="grammar-132" data-search="〜ものだ 〜ものだ" data-page="13" data-series="「もの」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ものだ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ものだ</h3>
+        <ol class="examples" lang="ja"><li>人は誰でも、慣れない仕事では失敗するものだ。</li><li>人に助けてもらったら、きちんとお礼を言うものだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+            <div><strong>校注</strong><br>① 概括普遍现象。② 用公认的规范或常识劝人。</div>
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>①辞书形或ない形接续，表示大道理
+②一般常识上应该作某事或不应该做某事</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-133" data-search="〜というものだ 〜というものだ" data-page="13" data-series="「もの」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜というものだ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜というものだ</h3>
+        <ol class="examples" lang="ja"><li>一度の失敗で全部諦めるなんて、もったいないというものだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>表示感叹，这才是~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+<h2 class="page-marker" data-page="14">原 PDF 第 14 页</h2>
+    <article class="card" id="grammar-134" data-search="〜ものか 〜ものか" data-page="14" data-series="「もの」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ものか" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ものか</h3>
+        <ol class="examples" lang="ja"><li>こんなまずい店は二度と来るものか。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>表示强烈否定
+【こんなまずい店は 2 度と来るものか。】</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-135" data-search="〜たいものだ 〜たいものだ" data-page="14" data-series="「もの」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜たいものだ" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜たいものだ</h3>
+        <ol class="examples" lang="ja"><li>いつか生でマーラーの交響曲を聴きたいものだ。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>表示强烈的愿望</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-136" data-search="〜ないもの（だろう）か 〜ないもの（だろう）か" data-page="14" data-series="「もの」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ないもの（だろう）か" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ないもの（だろう）か</h3>
+        <ol class="examples" lang="ja"><li>混雑を避けて、もっと早く入場できないものだろうか。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>难道不能~~</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="grammar-137" data-search="〜ものがある 〜ものがある" data-page="14" data-series="「もの」系列">
+      <label class="mark"><input type="checkbox" aria-label="标记掌握 〜ものがある" autocomplete="off"></label>
+      <div>
+        <h3 class="grammar" lang="ja">〜ものがある</h3>
+        <ol class="examples" lang="ja"><li>長い沈黙のあとに静かに始まるこの曲には、心を揺さぶるものがある。</li></ol>
+        <details>
+          <summary><span class="closed-text">显示示意与讲解</span><span class="open-text">收起讲解</span></summary>
+          <div class="detail">
+
+            <div class="pdf-note"><strong>PDF 笔记</strong><span>用于评价，有~~的一面</span></div>
+
+          </div>
+        </details>
+      </div>
+    </article>
+  </div>
+  <p class="empty" id="empty" role="status" hidden></p>
+  <noscript><p>浏览器需要启用 JavaScript 才能保存勾选和切换顺序。</p></noscript>
+</main>
+<footer class="wrap">
+  按《完全マスターN2 文法総まとめ》整理版 PDF 第 1–14 页编排。第 13 页示意图来自 PDF。<br>
+  展开可查原笔记与校注。文法拼写参考<a href="https://www.3anet.co.jp/np/books/3602/">教材出版社目录</a>。
+</footer>
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+const list = byId("list");
+const originalNodes = Array.from(list.children);
+const cards = originalNodes.filter((node) => node.classList.contains("card"));
+const cardsById = new Map(cards.map((card) => [card.id, card]));
+const review = byId("review");
+const mastered = byId("mastered");
+const original = byId("original");
+const lastShuffle = byId("last-shuffle");
+const shuffle = byId("shuffle");
+const query = byId("query");
+const empty = byId("empty");
+const storageKey = "kanzen-n2-pdf-review-v1";
+
+function readState() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    byId("storage-alert").hidden = false;
+    return {};
+  }
+}
+
+const saved = readState();
+const known = new Set(Array.isArray(saved.known) ? saved.known.filter((id) => cardsById.has(id)) : []);
+let order = Array.isArray(saved.order) && saved.order.length === cards.length &&
+    new Set(saved.order).size === cards.length && saved.order.every((id) => cardsById.has(id))
+    ? saved.order : null;
+let shuffled = Boolean(order && saved.shuffled);
+let showKnown = false;
+
+function saveState() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ known: [...known], order, shuffled }));
+  } catch {
+    byId("storage-alert").hidden = false;
+  }
+}
+
+function normalize(value) {
+  return value.normalize("NFKC").replace(/[〜～\s]/g, "").toLowerCase();
+}
+
+function render() {
+  const search = normalize(query.value);
+  let visibleCount = 0;
+  for (const card of cards) {
+    const checked = known.has(card.id);
+    card.querySelector("input").checked = checked;
+    card.hidden = checked !== showKnown || !normalize(card.dataset.search).includes(search);
+    if (!card.hidden) visibleCount++;
+  }
+  for (const node of originalNodes) {
+    if (node.classList.contains("page-marker")) {
+      node.hidden = shuffled || !cards.some((card) => !card.hidden && card.dataset.page === node.dataset.page);
+    }
+    if (node.classList.contains("series-marker")) {
+      node.hidden = shuffled || !cards.some((card) => !card.hidden && card.dataset.series === node.dataset.series);
+    }
+  }
+  byId("review-count").textContent = cards.length - known.size;
+  byId("mastered-count").textContent = known.size;
+  review.setAttribute("aria-pressed", String(!showKnown));
+  mastered.setAttribute("aria-pressed", String(showKnown));
+  original.setAttribute("aria-pressed", String(!shuffled));
+  lastShuffle.hidden = !order;
+  lastShuffle.setAttribute("aria-pressed", String(shuffled));
+  lastShuffle.textContent = shuffled ? "乱序中" : "恢复上次乱序";
+  shuffle.textContent = order ? "重新打乱" : "随机打乱";
+  empty.hidden = visibleCount > 0;
+  empty.textContent = search ? "没有找到匹配的文法。" : showKnown ? "已掌握的文法会出现在这里。" : "待复习条目已全部勾完。";
+}
+
+function placeCards() {
+  if (shuffled) {
+    list.append(...order.map((id) => cardsById.get(id)));
+  } else {
+    list.append(...originalNodes);
+  }
+  render();
+}
+
+function changeOrder(useShuffle) {
+  shuffled = useShuffle;
+  placeCards();
+  saveState();
+  window.scrollTo(0, 0);
+}
+
+function shuffleAll() {
+  const next = cards.map((card) => card.id);
+  for (let i = next.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [next[i], next[j]] = [next[j], next[i]];
+  }
+  order = next;
+  changeOrder(true);
+}
+
+function selectView(masteredView) {
+  showKnown = masteredView;
+  render();
+  window.scrollTo(0, 0);
+}
+
+review.addEventListener("click", () => selectView(false));
+mastered.addEventListener("click", () => selectView(true));
+original.addEventListener("click", () => changeOrder(false));
+lastShuffle.addEventListener("click", () => changeOrder(true));
+shuffle.addEventListener("click", shuffleAll);
+query.addEventListener("input", render);
+
+list.addEventListener("change", (event) => {
+  const checkbox = event.target;
+  if (checkbox.type !== "checkbox") return;
+  const card = checkbox.closest(".card");
+  const visible = Array.from(list.querySelectorAll(".card:not([hidden])"));
+  const index = visible.indexOf(card);
+  const nextCard = visible[index + 1] || visible[index - 1];
+  const hadFocus = document.activeElement === checkbox;
+  if (checkbox.checked) known.add(card.id);
+  else known.delete(card.id);
+  card.querySelector("details").open = false;
+  render();
+  saveState();
+  if (hadFocus) (nextCard?.querySelector("input") || (showKnown ? mastered : review)).focus({ preventScroll: true });
+});
+
+placeCards();
+</script>
+</body>
+</html>
